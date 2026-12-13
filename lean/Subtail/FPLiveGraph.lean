@@ -84,6 +84,21 @@ theorem subset : nodes B S (model I T B a Q S) ⊆ nodes B S (Trim.model I T B a
   obtain ⟨i,q,r,ht,hf,_,rfl⟩ := (exact_nodes I T B a Q S sub v).mp hv
   exact Trim.present I T B a S ht hf
 
+/-- No later refinement of an absent class can be reached, even via a
+different legal suffix that once gave the same sampled responses. -/
+theorem absent_forever (i : Pos B) (q : Fin k) (r : List (Bool × Fin k))
+    (missing : vertex I T B a S i q r ∉ nodes B S (model I T B a Q S)) (xs : List D) :
+    vertex I T B a (xs ++ S) i q r ∉ nodes B (xs ++ S) (model I T B a Q (xs ++ S)) := by
+  induction xs with
+  | nil => exact missing
+  | cons x xs ih =>
+    intro hv
+    obtain ⟨j,p,s,ht,hf,hq,eq⟩ :=
+      (exact_nodes I T B a Q (x :: (xs ++ S)) sub _).mp hv
+    have proj : vertex I T B a (xs ++ S) j p s = vertex I T B a (xs ++ S) i q r :=
+      congrArg (Recover.project B (xs ++ S) x) eq
+    exact ih (proj ▸ present I T B a Q _ ht hf hq)
+
 theorem refine_eq (x : D) :
     refineGraph I T B a S x (model I T B a Q S) = model I T B a Q (x::S) := by
   have hs : (roots I T B a Q S).map (extendStop I T B a S x (Recover.cut I T B a x)) =

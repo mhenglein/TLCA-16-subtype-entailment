@@ -37,7 +37,7 @@ run_cmd do
   let env ← getEnv
   for n in [``Trim.leaf_spec, ``Live.leaf_spec, ``Trim.check_correct, ``Live.check_correct,
             ``Trim.finish_spec, ``Live.finish_spec, ``Live.savings, ``Live.uniform,
-            ``Live.select_cover, ``Live.refine_eq, ``Live.same_trim] do
+            ``Live.select_cover, ``Live.refine_eq, ``Live.absent_forever, ``Live.same_trim] do
     let all := visit env [n]
     if all.contains ``sorryAx then throwError "Placeholder in {n}"
     logInfo m!"{n} {(all.toList.filter fun c => c.getRoot == `Subtail).length}"
@@ -57,6 +57,7 @@ run_cmd do
 #print axioms Live.select
 #print axioms Live.uniform
 #print axioms Live.refine_eq
+#print axioms Live.absent_forever
 #print axioms Live.savings
 #print axioms Live.check_correct
 #print axioms Live.same_trim
