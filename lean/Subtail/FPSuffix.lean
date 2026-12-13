@@ -72,7 +72,7 @@ theorem valid : Valid I T B (sol I T B) := by
   · have hc : (oldColour I B i).isEnd = false := decide_eq_false he
     simp only [scan, hc, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true,
       someF_iff, beq_iff_eq, decide_eq_true_eq] at hs
-    obtain ⟨cl,b,p,st,t,hit,le⟩ := hs
+    obtain ⟨cl,b,p,st,t,le,hit⟩ := hs
     obtain ⟨rest,ht,hsub⟩ := hvalid (adv B i b) a p t hit
     exact ⟨(b,p)::rest, .more he cl st ht,
       Dom.trans le (next_mono I T _ _ _ _ hu hsub)⟩
@@ -96,7 +96,7 @@ theorem exact_pair {i : Pos B} {q : Fin k} {rest : List (Bool × Fin k)}
     rw [scan_eq]
     simp only [scan,hc,he,Bool.false_eq_true, ↓reduceIte, read_base, Bool.and_eq_true,
       someF_iff, beq_iff_eq, decide_eq_true_eq]
-    exact ⟨trivial,b,p,hst,_,ih,Dom.refl _⟩
+    exact ⟨trivial,b,p,hst,_,Dom.refl _,ih⟩
 
 def result (a : Bool) (p : Fin k) (rest : List (Bool × Fin k)) :=
   pair I T B a (adv B (parent B) a) p rest

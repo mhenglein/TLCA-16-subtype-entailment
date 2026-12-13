@@ -8,7 +8,7 @@ open RankQuery RankQueryCompiler
 variable {k : Nat} {D : Type} [Dom D]
 
 instance : EnumF Label where
-  all := labels
+  generate _ := labels
   mem := mem_labels
   decEq := inferInstance
 
@@ -51,12 +51,14 @@ theorem value_eq (G : Graph k) (i : At G) :
   congrFun (mu_eq (T.sys_mono G)) i
 
 def check (G : Graph k) : Bool :=
-  (List.finRange G.size).any fun i => (G.colour i).isEnd && T.ok (T.value G i)
+  let solved := settle (T.sys G) (T.sys_mono G) 0 (Nat.zero_le _)
+  (List.finRange G.size).any fun i => (G.colour i).isEnd && T.ok (solved.val i)
 
 theorem check_prefix (I : Instance k) (B : Reference k) :
     T.check (prefixGraph I B) = true ↔
     T.ok (T.value (prefixGraph I B) ⟨B.word.length, Nat.lt_succ_self _⟩) = true := by
-  simp only [check, List.any_eq_true, List.mem_finRange, Bool.and_eq_true,
+  simp only [check, value, (settle (T.sys (prefixGraph I B)) (T.sys_mono _) 0 (Nat.zero_le _)).property]
+  simp only [List.any_eq_true, List.mem_finRange, Bool.and_eq_true,
     true_and]
   constructor
   · rintro ⟨i, hi, h⟩

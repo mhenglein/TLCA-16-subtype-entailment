@@ -18,7 +18,7 @@ def someF {A : Type} [EnumF A] (p : A → Bool) : Bool :=
 
 @[simp] theorem someF_iff {A : Type} [EnumF A] {p : A → Bool} :
     someF p = true ↔ ∃ a, p a = true := by
-  simp only [someF, List.any_eq_true, EnumF.mem, true_and]
+  simp only [someF, List.any_eq_true, EnumF.all, EnumF.mem, true_and]
 
 def atOld (z : Label → Layer k D) (a : Bool) (x : D) : Label → D :=
   fun l => (z l).1 a x
@@ -73,8 +73,8 @@ def scan (c : Colour k) (z : Label → Layer k D) (a : Bool) (q : Fin k)
     (s : PairT D) : Bool :=
   clear I c q && if c.isEnd then decide (s ⊑ lastT I T c a q (atOld z a))
   else someF fun b => someF fun p => (step I p b == some q) &&
-    someF fun t => (z (.K b)).2.1 a p t &&
-      decide (s ⊑ nextT I T c a q b (atOld z a) t)
+    someF fun t => decide (s ⊑ nextT I T c a q b (atOld z a) t) &&
+      (z (.K b)).2.1 a p t
 
 def wins (s : PairT D) := T.ok (s.2 (mu s.1))
 
@@ -93,9 +93,9 @@ theorem scan_mono (c : Colour k) {z w : Label → Layer k D} (h : z ⊑ w)
   unfold scan
   cases he : c.isEnd <;>
     simp only [Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, someF_iff, decide_eq_true_eq]
-  · rintro ⟨hc,b,p,hd,t,ht,hs⟩
-    exact ⟨hc,b,p,hd,t,(h _).2.1 a p t ht,
-      Dom.trans hs (next_mono _ _ _ _ _ _ ho (Dom.refl _))⟩
+  · rintro ⟨hc,b,p,hd,t,hs,ht⟩
+    exact ⟨hc,b,p,hd,t,Dom.trans hs (next_mono _ _ _ _ _ _ ho (Dom.refl _)),
+      (h _).2.1 a p t ht⟩
   · exact fun ⟨hc,hs⟩ => ⟨hc,Dom.trans hs (last_mono _ _ _ _ _ ho)⟩
 
 def pre : Test k (Layer k D) where

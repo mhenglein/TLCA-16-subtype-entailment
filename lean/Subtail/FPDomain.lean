@@ -16,19 +16,21 @@ infix:50 " ⊑ " => Dom.le
 instance {D : Type} [Dom D] (a b : D) : Decidable (a ⊑ b) := Dom.dec a b
 
 class EnumF (D : Type) where
-  all : List D
-  mem : ∀ a, a ∈ all
+  generate : Unit → List D
+  mem : ∀ a, a ∈ generate ()
   decEq : DecidableEq D
+
+abbrev EnumF.all {D : Type} [EnumF D] := EnumF.generate (D := D) ()
 
 variable {D E : Type}
 
 abbrev Mono [Dom D] [Dom E] (f : D → E) := ∀ ⦃a b⦄, a ⊑ b → f a ⊑ f b
 
-instance : EnumF Bool := ⟨[false,true], by intro a; cases a <;> simp, inferInstance⟩
-instance (n : Nat) : EnumF (Fin n) := ⟨List.finRange n, List.mem_finRange, inferInstance⟩
+instance : EnumF Bool := ⟨fun _ => [false,true], by intro a; cases a <;> simp, inferInstance⟩
+instance (n : Nat) : EnumF (Fin n) := ⟨fun _ => List.finRange n, List.mem_finRange, inferInstance⟩
 
 instance [EnumF D] [EnumF E] : EnumF (D × E) where
-  all := EnumF.all.flatMap fun a => EnumF.all.map fun b => (a,b)
+  generate _ := EnumF.all.flatMap fun a => EnumF.all.map fun b => (a,b)
   mem := by
     rintro ⟨a,b⟩
     exact List.mem_flatMap.mpr ⟨a,EnumF.mem _,List.mem_map.mpr ⟨b,EnumF.mem _,rfl⟩⟩
@@ -38,7 +40,7 @@ instance [EnumF D] [EnumF E] : EnumF (D × E) where
     infer_instance
 
 def allDec [EnumF D] (p : D → Prop) [DecidablePred p] : Decidable (∀ x, p x) :=
-  decidable_of_iff (EnumF.all.all (fun x => decide (p x)) = true) (by simp [EnumF.mem])
+  decidable_of_iff (EnumF.all.all (fun x => decide (p x)) = true) (by simp [EnumF.all, EnumF.mem])
 
 instance : Dom Bool where
   le a b := a = true → b = true
@@ -90,7 +92,7 @@ theorem on_list (f : D → E) (xs : List D) :
       exact h j ((List.mem_cons.mp hj).resolve_left he)
 
 instance : EnumF (D → E) where
-  all := tables EnumF.all
+  generate _ := tables EnumF.all
   mem := by
     intro f
     obtain ⟨g,hg,h⟩ := on_list f EnumF.all
@@ -102,9 +104,8 @@ instance : EnumF (D → E) where
     exact decidable_of_iff (∀ i, f i = g i)
       (Iff.intro funext (fun e i => congrFun e i))
 end Tables
-end Subtail.FP
-namespace Subtail.FP
-variable {D : Type} [Dom D] [EnumF D]
+
+variable [Dom D] [EnumF D]
 
 def seq (f : D → D) : Nat → D
   | 0 => Dom.bot
@@ -128,39 +129,87 @@ theorem mu_bound {z : D} (hz : ∀ x, x ⊑ z → f x ⊑ z) : mu f ⊑ z :=
 theorem mu_le {z : D} (hf : Mono f) (hz : f z ⊑ z) : mu f ⊑ z :=
   mu_bound fun _ h => Dom.trans (hf h) hz
 
+/-- Count entries at or above x. Duplicates are harmless. -/
+def above (x : D) : List D → Nat
+  | [] => 0
+  | y :: ys => above x ys + if x ⊑ y then 1 else 0
+
+omit [EnumF D] in
+theorem above_length (x : D) (l : List D) : above x l ≤ l.length := by
+  induction l with
+  | nil => exact Nat.le_refl _
+  | cons y ys ih => rw [above, List.length_cons]; split <;> omega
+
+theorem above_step {x y : D} (h : x ⊑ y) (hne : x ≠ y) (l : List D) :
+    above y l ≤ above x l ∧ (x ∈ l → above y l < above x l) := by
+  letI : DecidableEq D := EnumF.decEq
+  induction l with
+  | nil => simp [above]
+  | cons z zs ih =>
+    rw [above, above]
+    rcases Decidable.em (x = z) with eq | eq
+    · subst z
+      have hn : ¬ y ⊑ x := fun hy => hne (Dom.anti h hy)
+      rw [if_pos (Dom.refl x), if_neg hn, Nat.add_zero]
+      have lt := Nat.lt_succ_of_le ih.1
+      exact ⟨Nat.le_of_lt lt, fun _ => lt⟩
+    · simp only [List.mem_cons, eq, false_or]
+      have hb : (if y ⊑ z then 1 else 0 : Nat) ≤ (if x ⊑ z then 1 else 0 : Nat) := by
+        rcases Decidable.em (y ⊑ z) with hz | hz
+        · rw [if_pos hz, if_pos (Dom.trans h hz)]; exact Nat.le_refl _
+        · rw [if_neg hz]; exact Nat.zero_le _
+      refine ⟨Nat.add_le_add ih.1 hb, fun hm => ?_⟩
+      exact Nat.add_lt_add_of_lt_of_le (ih.2 hm) hb
+
 theorem mu_eq (hf : Mono f) : mu f = f (mu f) := by
-  let n := (EnumF.all (D := D)).length
+  letI : DecidableEq D := EnumF.decEq
+  let l := EnumF.all (D := D)
   have up : ∀ i, seq f i ⊑ seq f (i+1) := by
     intro i
     induction i with
     | zero => exact Dom.low _
     | succ _ ih => exact hf ih
-  have inc {i j} (h : i ≤ j) : seq f i ⊑ seq f j := by
-    induction h with
-    | refl => exact Dom.refl _
-    | step _ ih => exact Dom.trans ih (up _)
-  have stay {i j} (h : i ≤ j) (e : seq f i = seq f (i+1)) :
-      seq f j = seq f (j+1) := by
-    induction h with
-    | refl => exact e
-    | step _ ih => exact congrArg f ih
-  change seq f n = seq f (n+1)
-  apply Classical.byContradiction
+  have bound (i : Nat) : seq f i = seq f (i+1) ∨ i + above (seq f i) l ≤ l.length := by
+    induction i with
+    | zero => exact .inr (by rw [Nat.zero_add]; exact above_length _ _)
+    | succ i ih =>
+      rcases Decidable.em (seq f i = seq f (i+1)) with he | he
+      · exact .inl (congrArg f he)
+      · have hb := ih.resolve_left he
+        have hs := (above_step (up i) he l).2 (EnumF.mem _)
+        exact .inr (by omega)
+  change seq f l.length = seq f (l.length+1)
+  apply Decidable.byContradiction
   intro h
-  have hn : ((List.range (n+1)).map (seq f)).Nodup := by
-    unfold List.Nodup
-    rw [List.pairwise_map]
-    refine List.Pairwise.imp_of_mem ?_ List.pairwise_lt_range
-    intro i j hi _ hij e
-    apply h
-    apply stay (Nat.le_of_lt_succ (List.mem_range.mp hi))
-    apply Dom.anti (up i)
-    exact Dom.trans (inc (i := i+1) (j := j) hij) (by rw [e]; exact Dom.refl _)
-  have bound := hn.length_le_of_subset (l₂ := EnumF.all) (fun _ _ => EnumF.mem _)
-  rw [List.length_map, List.length_range] at bound
-  exact Nat.not_succ_le_self n bound
+  have hb := (bound l.length).resolve_left h
+  have hs := (above_step (up l.length) h l).2 (EnumF.mem _)
+  omega
 
 theorem mu_mono (hf : Mono f) (hg : Mono g) (h : ∀ x, f x ⊑ g x) : mu f ⊑ mu g :=
   mu_le hf (Dom.trans (h _) (by rw [← mu_eq hg]; exact Dom.refl _))
+
+theorem seq_le (hf : Mono f) (n : Nat) : seq f n ⊑ mu f := by
+  induction n with
+  | zero => exact Dom.low _
+  | succ _ ih => exact Dom.trans (hf ih) (by rw [← mu_eq hf]; exact Dom.refl _)
+
+/-- Stop at the first stable assignment. The size of the whole assignment
+space is used only in the termination proof and is never evaluated here. -/
+def settle (f : D → D) (hf : Mono f) (n : Nat)
+    (hn : n ≤ (EnumF.all (D := D)).length) : {x : D // x = mu f} :=
+  if h : f (seq f n) ⊑ seq f n then
+    ⟨seq f n, Dom.anti (seq_le hf n) (mu_le hf h)⟩
+  else
+    have lt : n < (EnumF.all (D := D)).length := by
+      apply Nat.lt_of_le_of_ne hn
+      intro he
+      apply h
+      rw [he]
+      change f (mu f) ⊑ mu f
+      rw [← mu_eq hf]
+      exact Dom.refl _
+    settle f hf (n+1) lt
+termination_by (EnumF.all (D := D)).length - n
+decreasing_by omega
 
 end Subtail.FP
