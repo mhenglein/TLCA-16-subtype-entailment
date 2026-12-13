@@ -2,7 +2,7 @@
 
 **Yes. Subtype entailment is decidable for bottom, top and one covariant binary product.** Variables may denote infinite trees, even trees with infinitely many distinct subtrees.
 
-[Original question](https://tlca.di.unito.it/opltlca/problem16.pdf) · [Paper](output/pdf/subtail-paper.pdf) · [Lean theorem](lean/Subtail/TLCA16.lean) · [Proof map](paper/lean-map.md) · [Review](reviews/2026-12-13.md)
+[Original question](https://tlca.di.unito.it/opltlca/problem16.pdf) · [Paper (PDF)](output/pdf/subtail-paper.pdf) · [LaTeX](output/pdf/subtail-paper.tex) · [Lean theorem](lean/Subtail/TLCA16.lean) · [Proof map](paper/lean-map.md) · [Review](reviews/2026-12-13.md)
 
 ## Why does top matter?
 
@@ -23,7 +23,7 @@ lake env leanchecker Subtail
 lake env lean Examples16.lean
 ```
 
-[Ten examples](lean/Examples16.lean) exercise the decision procedure. [Verification guide](lean/README.md) · [Paper source](paper/manuscript.md) · [Solver examples](examples/README.md)
+[Ten examples](lean/Examples16.lean) exercise the decision procedure. [Verification guide](lean/README.md) · [Build the paper](paper/README.md#reproduce-the-paper) · [Manuscript](paper/manuscript.md) · [Solver examples](examples/README.md)
 
 | Signature | Valuations | Correctness theorem |
 |---|---|---|
