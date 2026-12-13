@@ -104,13 +104,17 @@ theorem refine_eq (x : D) :
   symm
   refine walk_congr _ _ _ (edge I T B a Q (x::S)) ?_ [] _ (seed I T B a Q (x::S) sub)
   rintro v ⟨i,q,r,ht,hf,hq,rfl⟩
-  have live : Trim.Live I T B a (x::S) (vertex I T B a (x::S) i q r) :=
-    ⟨⟨_,_,_,ht,rfl⟩,hf⟩
-  rw [Trim.edges_extend I T B a S x _ live]
   have hit : Recover.project B S x (vertex I T B a (x::S) i q r) ∈
       nodes B S (model I T B a Q S) := present I T B a Q S ht hf hq
   unfold Recover.extend
-  rw [read_generated _ (recorded I T B a Q S sub) _ hit,
-      read_generated _ (Trim.recorded I T B a S) _ (subset I T B a Q S sub hit)]
+  rw [read_generated _ (recorded I T B a Q S sub) _ hit]
+  simp only [Option.getD_some,Trim.edges,arcs,List.filter_map,List.map_map]
+  apply congrArg (fun f => ((moves I B (i,q)).filter fun e =>
+    decide (e.2 ∈ Trim.forward I B a)).map f)
+  funext e
+  obtain ⟨b,j,p⟩ := e
+  refine Prod.ext rfl (Prod.ext rfl ?_)
+  funext t
+  cases t using Fin.cases <;> rfl
 
 end Subtail.FP.Live
