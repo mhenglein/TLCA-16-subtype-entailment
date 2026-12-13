@@ -23,8 +23,9 @@ theorem select_eq (qs : List (Fin k)) :
   unfold select Poset.select
   apply congrArg (fun cmp => prune cmp qs)
   funext q p
-  exact Bool.eq_iff_iff.mpr ((matches_iff I T B a m q p).trans
-    (Poset.matches_iff I T B a plan q p).symm)
+  apply congrArg (fun b => compatible I q p && b)
+  exact Bool.eq_iff_iff.mpr (((m B a).spec q p).trans
+    (Poset.compare_iff I T B a plan q p).symm)
 
 def chosen := select I T B a m (stopsAt I B a)
 
