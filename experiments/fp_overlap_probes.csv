@@ -1,0 +1,7 @@
+case,rows,distinct_inputs
+witness,4,4
+close256,128,128
+fork8,8,8
+fork64,8,8
+fork256,8,8
+fork512,8,8

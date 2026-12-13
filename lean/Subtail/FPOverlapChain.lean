@@ -80,7 +80,7 @@ open RankQuery RankQueryFinishTrace
 Transition inclusion is a separate requirement of the selector. -/
 theorem compare_chain_iff {k : Nat} (I : Instance k) (T : Test k (Fin (n+1)))
     (B : Reference k) (a : Bool) (q p : Fin k) :
-    (compareAt I T B a (chain n)).get q p = true ↔
+    test (Live.probe I T B a) (chain n).depth (compareAt I T B a (chain n)) q p = true ↔
       Live.stop I T B a q ⊑ Live.stop I T B a p := by
   rw [compare_eq]
   have e := chain_iff (Live.increasing I T B a q) (Live.increasing I T B a p)
