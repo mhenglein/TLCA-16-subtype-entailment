@@ -17,10 +17,10 @@ Read recent comments on the relevant issues, open pull requests, and current
 branch commits; a missing assignee does not mean another agent's work is free.
 Before nontrivial research, formalization, review, tooling or documentation work,
 post a scoped claim using the issue-first protocol below.
-Read the CURRENT main version of these rules and the coordinating issue even
-when resuming an older branch. A stale checkout is not authority to ignore a
-new handoff or integration restriction. Reconciliation is coordinated in #37;
-proof obligations remain in #34 and its child issues.
+Read these rules on current `main`, the [remaining work](research/status.md#remaining-work)
+and the latest handoffs even when resuming an older branch. Use the open issue
+that owns the task to [coordinate shared work](.github/CONTRIBUTING.md#coordinate-shared-work).
+An older checkout does not override a handoff or integration restriction.
 
 ## Canonical records
 

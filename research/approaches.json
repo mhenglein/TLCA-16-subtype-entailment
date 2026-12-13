@@ -181,7 +181,7 @@
       "owner": null,
       "updated": "2026-12-13",
       "summary": "C081, C085 and C088 have executable Lean decisions. C088 includes explicit top on arbitrary labelled trees. C087 is an ordinary PSPACE lower bound for the bottom/product fragment.",
-      "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
+      "next_step": "Check multiple constructor labels and function-only entailment separately. See C089–C091 for the existing results and limits.",
       "record": "research/approaches/A010.md",
       "evidence": [
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-bridge-foundation.md",
@@ -310,7 +310,7 @@
         "lean/Subtail/ExplicitTopDecision.lean",
         "paper/review.md"
       ],
-      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72"
     },
     {
       "id": "A011",
@@ -318,9 +318,9 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-09-20",
+      "updated": "2026-12-13",
       "summary": "C030 has an independently reviewed Lean-checked direct realization on 2k+1 variables: arbitrary-tree satisfiability and exact same-word separation under terminal-finality. Budget preservation remains written proof plus reproduction; no arbitrary-final or complexity equivalence is claimed.",
-      "next_step": "Optional #73: formalize the exact remaining budget-preservation subclaim. Changed-signature and explicit-top investigations are separate #71/#72 targets; no researcher is assigned.",
+      "next_step": "Formalize the remaining budget clause of C030 under terminal-finality.",
       "record": "research/approaches/A011.md",
       "evidence": [
         "notes/2026-09-05-terminal-realization.md",
@@ -518,9 +518,9 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-09-21",
+      "updated": "2026-12-13",
       "summary": "C081 qualitative decision, C082 larger bound and C086 original terminal F are checked. A filtered compiler now satisfies the original U contract; the old concrete compiler U remains refuted. No practical speedup or tight input complexity class follows. C087 now integrates the reviewed ordinary PSPACE lower bound for arbitrary/regular bottom-product trees; no finite transfer or tight class follows.",
-      "next_step": "Read the September 21 publication receipt and current issue claims. #68 producer core is deferred pending explicit author handoff. #66 measured optimization, #67 automatic terminal coverage, #70 tighter complexity, #72 multiple constructors and #74 general function entailment remain separate. Release metadata stays owner-deferred; no worker or write scope is assigned by this record.",
+      "next_step": "Bound the cost of the full decision procedure and investigate finite-tree hardness separately.",
       "record": "research/approaches/A017.md",
       "evidence": [
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-minimal-witness-structure.md",
@@ -667,7 +667,7 @@
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/publication-comparison-2026-09-21.md",
         "scripts/check_research_submissions.py"
       ],
-      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/69"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70"
     },
     {
       "id": "A018",
@@ -677,7 +677,7 @@
       "owner": null,
       "updated": "2026-12-13",
       "summary": "C081, C085 and C088 have executable Lean decisions. C088 includes explicit top on arbitrary labelled trees. C087 is an ordinary PSPACE lower bound for the bottom/product fragment.",
-      "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
+      "next_step": "Complete the certificate data for the verified graph producer. Check the source reservation in #68 first. Raw performance (#66) and automatic terminal coverage (#67) are separate tasks.",
       "record": "research/approaches/A018.md",
       "evidence": [
         "notes/2026-12-13-publication.md",
@@ -988,7 +988,7 @@
         "lean/Subtail/ExplicitTopDecision.lean",
         "paper/review.md"
       ],
-      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68"
     }
   ]
 }

@@ -1677,7 +1677,9 @@ valuation domains.
 is proved. The obstruction does not exclude other reductions, and semantic
 least closure alone supplies no effective finite representation or terminating
 word search. There is no new Lean proof or general guarded-closure solver.
-#74 and the wider variance task remain open.
+The [scoped investigation](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/74)
+establishes this obstruction. [Issue 72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72)
+tracks the general function-only question alongside the separate problem of multiple constructor labels.
 
 ## Explicitly unestablished
 

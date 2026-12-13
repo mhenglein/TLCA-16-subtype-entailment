@@ -12,7 +12,7 @@ checks remain maintained. See [the operating rules](../AGENTS.md).
 ## Pick and claim work
 
 1. Find an untried approach or a useful next step in a tried record. Read its history before repeating work.
-2. Read the [active tasks and owned files](../research/status.md#active-work-and-file-ownership), relevant issues and their recent comments. Before nontrivial work, post a scoped claim with the approach, question, base commit, branch and exact write paths. Use an existing issue when it fits; coordinate shared paths in [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37).
+2. Read the [open tasks](../research/status.md#remaining-work), [file reservations](../research/status.md#active-work-and-file-ownership) and recent issue comments. Before nontrivial work, post a [scope claim](../AGENTS.md#issue-first-coordination-and-file-ownership) on the issue that covers the task. Create a linked issue only for distinct work.
 3. Agree ownership, then update `research/approaches.json` to `active` through the integrator. Work on a named branch in a separate worktree. Only the owner-authorized integrator publishes reviewed and checked contributions to `main`; a pull request is optional when direct integration is authorized.
 4. Post progress, blockers and handoffs in the owning issue. Release paths explicitly when work completes or stops, and update the active-work record. A queued task or an old timestamp does not reserve or release files.
 
@@ -29,6 +29,20 @@ python3 scripts/research_index.py --lookup A017
 The JSON contains the canonical source and content; A records also include
 current execution metadata. Follow linked proof and experiment records for
 exact evidence. The lookup is navigation, not a verifier of mathematical claims.
+
+## Coordinate shared work
+
+Use the issue that owns the task for coordination. If several issues share
+files or interfaces, agree on one coordinating issue and link it from the
+others. Check prior claims and handoffs on all related issues, including
+closed ones. Resolve overlaps explicitly before writing.
+
+Name one owner-authorized integrator for the shared scope. Record the session,
+authority, base commit, exact paths and release condition there. Keep one
+writer per path and follow the [integration rules](../AGENTS.md#single-integrator-lease-and-shared-paths).
+When work ends or pauses, record the checked commits, evidence, remaining
+work and which paths are released. Closing an issue leaves other reservations
+in force.
 
 ## Record every attempt
 

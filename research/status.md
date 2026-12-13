@@ -29,15 +29,14 @@ The [equality proof](../notes/2026-12-13-equality.md) shows why point queries al
 | [66](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/66) | Can the raw six-variable case finish under the same 20-second limit? |
 | [67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67) | Exercise successful depth-two terminal promotion automatically and through full expressions. A synthetic promotion test alone is insufficient. |
 | [68](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) | Construct the remaining certificate data and verify the Python extractor, finite-tree case and JSON boundary. |
-| [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Determine the exact complexity and a separate lower bound for finite trees. |
-| [72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | Extend the proof to competing constructors and other variances. |
+| [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Determine the full input complexity and sharpen the separate lower bound for finite trees. |
+| [72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | Handle multiple constructor labels. Separately, is entailment decidable with bottom and one function constructor? C091 rules out one additive encoding. |
 | [73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73) | Check budget preservation in Lean for the direct terminal realization (C030). |
-| [74](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/74) | Decide the function-only problem. One proposed additive encoding fails. |
 
 [Publication and branch review](../notes/2026-12-13-publication.md) · [Experiment records](../experiments/README.md) · [Earlier work](archive.md)
 
 ## Active work and file ownership
 
-Use [issue 37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37) and the relevant [open issues](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues) for current reservations. The [producer snapshot](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68#issuecomment-7677187652) preserves the author's work and leaves the source reservation in place.
+Follow the [coordination guide](../.github/CONTRIBUTING.md#coordinate-shared-work) in the issue that owns the task. The [countermodel producer handoff](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68#issuecomment-7677187652) leaves the author's source reservation in place.
 
 [Research tracker](README.md) · [Claim ledger](claims.md) · [Earlier state and failed approaches](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/7df2216127d065e952e6b639a4074608df78ba7c/STATE.md) · [Sources and credits](../paper/credits.md)
