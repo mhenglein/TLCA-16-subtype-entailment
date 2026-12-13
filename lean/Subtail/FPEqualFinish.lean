@@ -100,13 +100,14 @@ def finishing : Method I (finish I) := fun B a =>
   let row := Poset.entry I (finish I) B a
   let low := row Dom.bot
   let rows := low :: (List.finRange k).map (fun p => row (singletonG p))
-  let test := probes I (finish I) B a rows (by
-    simpa only [basis,rows,low,row,List.map_cons,List.map_map,Function.comp_def,Poset.entry]
-      using generates_finish I a B)
-  { le := fun q p => (Poset.read I (finish I) B a p low).2.2 || test.le q p
+  { quick := fun _ p => (Poset.read I (finish I) B a p low).2.2
+    scan := probes I (finish I) B a rows
     spec := by
       intro q p
-      rw [Bool.or_eq_true,Poset.read_eq,test.spec]
+      have cover : Generates (rows.map (fun r => r.val.1)) (stop I (finish I) B a q).1 := by
+        simpa only [basis,rows,low,row,List.map_cons,List.map_map,Function.comp_def,Poset.entry]
+          using generates_finish I a B q
+      rw [Bool.or_eq_true,Poset.read_eq,probes_iff _ _ _ _ _ _ _ cover]
       exact ⟨fun h => h.elim (fun yes => constant_upper I a B p yes q) id,Or.inr⟩ }
 
 end Subtail.FP.Equal

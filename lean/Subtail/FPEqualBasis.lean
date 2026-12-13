@@ -39,23 +39,26 @@ variable {k : Nat} [EnumF D] (I : Instance k) (T : Test k D) (B : Reference k) (
 
 /-- Preparing once per bit allows every pair to share the same delayed cuts. -/
 structure Prepared where
-  le : Fin k → Fin k → Bool
-  spec : ∀ q p, le q p = true ↔ stop I T B a q ⊑ stop I T B a p
+  quick : Fin k → Fin k → Bool
+  scan : Fin k → Fin k → Bool
+  spec : ∀ q p, (quick q p || scan q p) = true ↔ stop I T B a q ⊑ stop I T B a p
+
+def Prepared.le {I : Instance k} {T : Test k D} {B : Reference k} {a : Bool}
+    (t : Prepared I T B a) (q p : Fin k) := t.quick q p || t.scan q p
 
 abbrev Method := ∀ (B : Reference k) (a : Bool), Prepared I T B a
 
-def probes (rows : List (Poset.Row I T B a))
-    (h : ∀ q, Generates (rows.map (fun r => r.val.1)) (stop I T B a q).1) :
-    Prepared I T B a :=
-  { le := fun q p => rows.all fun y =>
-      decide (Poset.read I T B a q y ⊑ Poset.read I T B a p y)
-    spec := by
-      intro q p
-      have suffice := on_probes (h q) (increasing I T B a p)
-      simp only [List.forall_mem_map] at suffice
-      simp only [List.all_eq_true,decide_eq_true_eq,Poset.read_eq]
-      rw [suffice]
-      exact ⟨fun le => ⟨le,le⟩, fun le => le.1⟩ }
+def probes (rows : List (Poset.Row I T B a)) (q p : Fin k) :=
+  rows.all fun y => decide (Poset.read I T B a q y ⊑ Poset.read I T B a p y)
+
+theorem probes_iff (rows : List (Poset.Row I T B a)) (q p : Fin k)
+    (h : Generates (rows.map (fun r => r.val.1)) (stop I T B a q).1) :
+    probes I T B a rows q p = true ↔ stop I T B a q ⊑ stop I T B a p := by
+  have suffice := on_probes h (increasing I T B a p)
+  simp only [List.forall_mem_map] at suffice
+  simp only [probes,List.all_eq_true,decide_eq_true_eq,Poset.read_eq]
+  rw [suffice]
+  exact ⟨fun le => ⟨le,le⟩, fun le => le.1⟩
 
 /-- An endpoint factors through its colour key. In particular a constant
 key is allowed when every endpoint uses the same expression. -/
@@ -81,12 +84,14 @@ theorem same_rule (e : EndRule T) {q p : Fin k} (h : tag I T B e q = tag I T B e
 /-- Defer the *entire* fallback, including the interval guide, until
 a comparison has unequal keys. -/
 def keyed (e : EndRule T) (plan : Overlap.Plan D) : Method I T := fun B a =>
-  let slow := Thunk.mk fun _ =>
-    Poset.compareAt I T B a (Poset.guide I T B a plan) (Poset.index I T B a)
-  { le := fun q p => decide (tag I T B e q = tag I T B e p) || slow.get q p
+  -- Caching this pair shares the guide even for the reverse comparison.
+  let slow := Thunk.mk fun _ => (Poset.guide I T B a plan, Poset.index I T B a)
+  { quick := fun q p => decide (tag I T B e q = tag I T B e p)
+    scan := fun q p => Poset.compareAt I T B a slow.get.1 slow.get.2 q p
     spec := by
       intro q p
-      change (_ || Poset.compareAt I T B a _ _ q p) = true ↔ _
+      change (_ || Poset.compareAt I T B a (Poset.guide I T B a plan)
+        (Poset.index I T B a) q p) = true ↔ _
       rw [Bool.or_eq_true,decide_eq_true_eq,Poset.compare_iff]
       exact ⟨fun t => t.elim (fun he => sub_of_eq (same_rule I T B a e he)) id, Or.inr⟩ }
 

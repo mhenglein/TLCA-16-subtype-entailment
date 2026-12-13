@@ -12,15 +12,18 @@ def dominates (q p : Fin k) := compatible I q p && (m B a).le q p
 
 theorem matches_iff (q p : Fin k) :
     dominates I T B a m q p = true ↔ Poset.Dominated I T B a q p := by
-  simp only [dominates,Bool.and_eq_true,Poset.compatible_iff,Prepared.spec,Poset.Dominated]
+  simp only [dominates,Prepared.le,Bool.and_eq_true,Poset.compatible_iff,Prepared.spec,Poset.Dominated]
 
-def select (qs : List (Fin k)) : List (Fin k) :=
-  let test := m B a
+/-- Keep preparation outside the comparison closure in native code.
+Otherwise Lean can move it inside and solve the same cuts for each pair. -/
+@[noinline] def pruneWith (test : Prepared I T B a) (qs : List (Fin k)) : List (Fin k) :=
   prune (fun q p => compatible I q p && test.le q p) qs
+
+def select (qs : List (Fin k)) := pruneWith I T B a (m B a) qs
 
 theorem select_eq (qs : List (Fin k)) :
     select I T B a m qs = Poset.select I T B a plan qs := by
-  unfold select Poset.select
+  unfold select pruneWith Poset.select
   apply congrArg (fun cmp => prune cmp qs)
   funext q p
   apply congrArg (fun b => compatible I q p && b)
