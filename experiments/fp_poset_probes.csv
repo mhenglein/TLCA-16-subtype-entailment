@@ -1,0 +1,6 @@
+case,rows,distinct_inputs
+equal64,64,64
+arms8,4,4
+arms32,4,4
+arms64,4,4
+arms128,4,4
