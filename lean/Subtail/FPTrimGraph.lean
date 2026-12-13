@@ -70,14 +70,16 @@ theorem edges_extend (v : Node B (x::S)) (hv : Live I T B a (x::S) v) :
   have hit : Recover.project B S x v ∈ nodes B S (model I T B a S) := by
     obtain ⟨⟨i,q,r,ht,rfl⟩,hf⟩ := hv
     exact present I T B a S ht hf
-  have old := (Recover.exact_nodes I T B a S _).mpr ((exact_nodes I T B a S _).mp hit).1
-  unfold edges
-  rw [arcs_extend I T B a S x v hv.1]
   unfold Recover.extend
-  rw [read_generated _ (recorded I T B a S) _ hit,
-      read_generated _ (Recover.recorded I T B a S) _ old]
-  simp only [Option.getD_some,List.filter_map]
-  rfl
+  rw [read_generated _ (recorded I T B a S) _ hit]
+  simp only [Option.getD_some,edges,arcs,List.filter_map,List.map_map]
+  apply congrArg (fun f => ((moves I B v.1).filter fun e =>
+    decide (e.2 ∈ forward I B a)).map f)
+  funext e
+  obtain ⟨b,i,q⟩ := e
+  refine Prod.ext rfl (Prod.ext rfl ?_)
+  funext j
+  cases j using Fin.cases <;> rfl
 
 theorem refine_eq :
     refineGraph I T B a S x (model I T B a S) = model I T B a (x::S) := by
