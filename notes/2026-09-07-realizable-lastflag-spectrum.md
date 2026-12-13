@@ -331,9 +331,9 @@ needed. Numerical spectra forget which comparisons coexist in a word. Do not
 use regularity of these unary length sets as a finite quotient of witness words.
 
 References within the repository:
-[prior exact periodic identity](2026-09-06-shared-word-composition.md),
+[prior exact periodic identity](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-06-shared-word-composition.md),
 [C037 graph proof](2026-09-05-nonflat-overlap.md),
-[C038 terminal exponent](2026-09-05-terminal-period-bound.md),
-[September 7 decomposition](2026-09-07-terminal-bad-language-decomposition.md),
+[C038 terminal exponent](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-period-bound.md),
+[September 7 decomposition](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-07-terminal-bad-language-decomposition.md),
 [scientific-branch negative-budget proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-06-delimited-convolution.md).
 The scientific branch is not merged or promoted by this contribution.

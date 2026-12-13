@@ -202,7 +202,7 @@ graph shapes satisfies this input, as exhaustively checked in the regression.
 
 The separate construction reviewer read `3e41754` (extractor from `93bfffd`)
 and found no semantic blocker; the exact scope and later invariant guards are
-in [the readback](2026-09-20-regular-countermodels-readback.md). The parent read
+in [the readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-regular-countermodels-readback.md). The parent read
 the full certificate source from worker `7a3bcd3` before additive integration
 as `a5d0ebc`. The graph interpretation, left/right order, finite simulation,
 recursive expression map and original-input theorem match the intended C084
@@ -234,7 +234,7 @@ At `d63285292f78f06c1340a7bc2955777ae8317956` on isolated wb-marcus:
   rechecking the supplied alternating model 1.040 s. These are single diagnostic
   timings including startup, not a broad performance claim.
 
-The [machine receipt](../results/regular-countermodels.json) preserves exact
+The [machine receipt](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/regular-countermodels.json) preserves exact
 sources, commands, outcomes and per-input proofs. The earlier default core
 build/kernel/differential suite passed at `93bfffd`; none of its source modules
 changed later. Existing C081/default proof sources remain unchanged. The

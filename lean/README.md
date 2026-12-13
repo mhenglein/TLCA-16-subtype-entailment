@@ -37,9 +37,11 @@ python3 scripts/check_explicit_top.py
 python3 scripts/check_finite_tree_decision.py
 ```
 
-The audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. Executable definitions may not use choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../reviews/2026-12-13.md)
+The audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. Executable definitions may not use choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../paper/review.md)
 
 ## Optional fixed-point solver
+
+[Equality shortcuts](../notes/2026-12-13-equality.md#reproduce) can skip inputs when the rule supplies enough information. [Equal.check_correct](Subtail/FPEqualEval.lean) transfers correctness from the complete solver below. [The lower bound](Subtail/FPEqualLower.lean) shows why equal black-box responses can still require every point.
 
 [Exact local dominance](Subtail/FPPosetGroups.lean) works on any finite
 input preorder with a decidable comparison and a covering list. The

@@ -7,7 +7,7 @@ This repository is a shared research system for humans and agents working on Pro
 Read, in order:
 
 1. `research/problem.md` — exact problem and notation.
-2. `STATE.md` — current scientific state and frontier.
+2. `research/status.md` — current scientific state and frontier.
 3. `research/README.md` — generated approach tracker.
 4. `research/claims.md` — exact claim status and evidence.
 5. The relevant `research/approaches/Axxx.md` history before repeating an idea.
@@ -24,7 +24,7 @@ proof obligations remain in #34 and its child issues.
 
 ## Canonical records
 
-- `STATE.md`: compressed current understanding — established facts, strong evidence, open conjectures, dead ends, and current frontier.
+- `research/status.md`: compressed current understanding — established facts, strong evidence, open conjectures, dead ends, and current frontier.
 - `research/approaches.json`: current execution status, owner, outcome, evidence links, and next step for each approach.
 - `research/approaches/Axxx.md`: dated history of attempts, including failures and inconclusive work.
 - `research/claims.md`: exact mathematical claims and their proof/evidence status.
@@ -57,8 +57,8 @@ Reference these IDs in issues, commits, notes, and pull requests.
 6. Validate new witnesses or counterexamples with an independent predicate/checker when possible.
 7. Record failed approaches. A dead end is reusable knowledge and must not disappear when a later repair is found.
 8. Finish every investigation with: result, evidence, confidence/status, limitations, implications, and the best next question.
-9. If the result changes the project frontier, prepare the corresponding `STATE.md` update for the same integration; coordinate the shared-file write.
-10. Do not promote a result into `Established` in `STATE.md` merely because tests pass or an issue is closed.
+9. If the result changes the project frontier, prepare the corresponding `research/status.md` update for the same integration; coordinate the shared-file write.
+10. Do not promote a result into `Established` in `research/status.md` merely because tests pass or an issue is closed.
 
 ## Research method: discovery before verification
 
@@ -69,7 +69,7 @@ formalization. These stages may iterate. An intuitive or apparently robust idea
 is a reason to investigate a gap, not permission to assume it is repairable.
 
 Before substantial supporting implementation or formalization, write or update
-one route outline using [the proof-outline template](templates/proof-outline.md).
+one route outline using [the proof-outline template](research/templates/proof-outline.md).
 Give the exact final claim, every unresolved implication, and how a restricted
 result would contribute to it. Reuse that outline across related attempts;
 inexpensive falsification does not need to wait for a complete sketch. Do not
@@ -78,8 +78,8 @@ replace a missing global argument with an expanding inventory of local lemmas.
 Keep both decidability and undecidability live. Identify whether an attempt is
 forward from existing results, backward from a desired conclusion, or both.
 For each significant obstruction, state what question it suggests for the
-opposing route. Current priorities and concrete handoffs are in
-[the research plan](research/PLAN.md), not an implicit preference in one chat.
+opposing route. See [current results and open questions](research/status.md) and the
+[earlier research programme](research/archive.md).
 
 ## Mathematical precision and falsification
 
@@ -156,7 +156,7 @@ with the worker/coordinator, or leave that part out and continue disjoint work.
 A release of source-file ownership does not release another session's later
 integration reservation. Silence and old timestamps are not consent.
 
-During parallel work, serialize `AGENTS.md`, `STATE.md`, claims and approach
+During parallel work, serialize `AGENTS.md`, `research/status.md`, claims and approach
 ledgers, generated indexes, import aggregators, shared workflows and toolchain
 changes through that integrator. Workers may prepare proposed patches; they
 must not replace these files with stale whole-file snapshots. A new isolated
@@ -318,14 +318,14 @@ record the pending action; never claim a tag or deletion that did not occur.
 - Use `python3 scripts/research_index.py --lookup Q003` (or an A/C/E ID) to
   retrieve its canonical record as JSON. Follow the linked exact statements
   and evidence before relying on a short index entry.
-- Read the Q records linked from `STATE.md` and the relevant failed attempts.
+- Read the Q records linked from `research/status.md` and the relevant failed attempts.
   Choose one discriminating proof attempt, counterexample search, or audit.
   Alternative approaches remain useful even when another route looks promising.
 - Record canonical workstream execution status and ownership in `approaches.json`.
   Announce session scope and path reservations in the coordinating issue, without
   silently changing that registry. Keep the session's historical target, base
   commit, findings, and handoff in its dated A-record attempt using
-  `templates/attempt.md` when recording a research investigation.
+  `research/templates/attempt.md` when recording a research investigation.
 - If a statement or a definition changes, name the changed assumptions and
   recheck affected arguments. A prior build result applies to the checked
   revision, not automatically to the replacement statement.
@@ -352,7 +352,7 @@ with the contribution and coordinate shared-file writes with the integrator:
 2. Update `research/approaches.json` and regenerate `research/README.md` if execution status or next steps changed.
 3. Update `research/claims.md` if a formal claim changed.
 4. Update or add a `Qxxx` conjecture record when an open hypothesis changed.
-5. Update `STATE.md` so a new researcher can understand the frontier without replaying the full history.
+5. Update `research/status.md` so a new researcher can understand the frontier without replaying the full history.
 6. Link all evidence and list exactly what remains unproved.
 7. When a conjecture is refuted or a statement repaired, update its individual
    C/Q lookup entries and add visible corrections at known original entry points.

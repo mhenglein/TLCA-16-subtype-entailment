@@ -68,7 +68,7 @@ novelty claim about the new terminal construction.
 
 ## Relation to the other bounds
 
-The [complete input-resource account](2026-09-20-c081-input-complexity.md)
+The [complete input-resource account](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-c081-input-complexity.md)
 gives a much larger upper bound for a specified reference decision algorithm.
 The gap is large and no tight complexity class is claimed. Earlier statements
 that no lower bound was transferred describe their original checkpoints;

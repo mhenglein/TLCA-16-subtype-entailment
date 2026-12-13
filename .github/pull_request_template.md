@@ -51,7 +51,7 @@ separately; consensus among agents is not independent proof.
 - [ ] `research/approaches.json` updated and tracker regenerated if status/owner/next step changed.
 - [ ] `research/claims.md` updated if a claim changed.
 - [ ] Q record updated/created if an important conjecture changed.
-- [ ] `STATE.md` updated if the scientific frontier materially changed.
+- [ ] `research/status.md` updated if the scientific frontier materially changed.
 - [ ] Failed/inconclusive paths preserved rather than overwritten.
 - [ ] Refuted/repaired claims corrected in individual lookup entries and known source entry points; dependency-review scope stated.
 - [ ] Construction definitions, quantifiers and theorem transfers explicit; unresolved implications labelled.

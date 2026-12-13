@@ -16,7 +16,7 @@ The [build](../paper/README.md#reproduce-the-paper) uses Tectonic directly.
 The [previous Markdown](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/14941434c77240482d65734970e1fdc144bc29be/paper/manuscript.md)
 remains pinned for the older reviews. The new PDF has the same extracted
 text on all 34 pages. A fresh build of the lone TeX file at
-`6835683` reproduced the PDF at `ed93ef6` byte for byte. The [original statement comparison](../reviews/2026-12-13.md)
+`6835683` reproduced the PDF at `ed93ef6` byte for byte. The [original statement comparison](../paper/review.md)
 and [declaration map](../paper/lean-map.md) still apply.
 
 The optional terminal solver progresses from [live substitution](2026-12-13-live.md)
@@ -38,8 +38,8 @@ relevant ownership, an exact tip check and a fresh check for dependencies.
 The following checks used source blobs from the listed tips, compiled
 separately against the Lean 4.33.1 modules of `c4db328`. Each passing module
 also passed kernel replay. This tests compatibility without taking over
-reserved sources. The [original dispositions](2026-09-19-reconciliation-37.md)
-and [submission review](2026-09-20-submission-review.md) remain in history.
+reserved sources. The [original dispositions](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-reconciliation-37.md)
+and [submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md) remain in history.
 
 * **One trace for every observer.** At [`10f1c989`](https://github.com/mhenglein/TLCA-16-subtype-entailment/tree/10f1c9892a6fd24f37c9d754a4e04cee5fc15d1a/lean/Subtail),
   `RankQueryReconstruction` and `RankQueryReconstructionFamily` passed.
@@ -88,8 +88,8 @@ and [submission review](2026-09-20-submission-review.md) remain in history.
 
 ## Outstanding work
 
-The [September checklist](../research/COMPLETION.md) and issue 63 describe
-a past checkpoint. [Current status](../STATE.md) and the linked issues
+The [September checklist](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/COMPLETION.md) and issue 63 describe
+a past checkpoint. [Current status](../research/status.md) and the linked issues
 track the remaining decisions and research. Issue 37 coordinates work.
 The paper and source are public. Publication here does not change the
 authors, licensing terms or release tags. Work in other people's local

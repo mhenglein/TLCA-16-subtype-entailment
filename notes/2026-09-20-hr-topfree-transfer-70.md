@@ -71,7 +71,7 @@ transition formulas and both directions of Theorem 1, rather than only its
 abstract. The author PDF and ResearchGate PDF requests failed. No PDF bytes,
 checksum or page-image verification is claimed. The page numbers above are
 corroborated by the pinned repository's prior
-[primary-source readback](../notes/prior-work/finite-tree-comparison-2026-09-20.md);
+[primary-source readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/finite-tree-comparison-2026-09-20.md);
 section/theorem/formula locators were checked anew in the full text. The
 HTML mathematics has imperfect font extraction. Visual PDF verification remains
 an independent review item, not an assumed PASS.

@@ -23,7 +23,11 @@ normalization and full entailment. This index is larger than CI; a registered
 command is not automatically run by a workflow. Check the exact trigger and
 step before claiming automatic coverage.
 
+For commands marked historical, use the [archived checkout](../research/archive.md#replay-an-older-check). The original [truncation proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#3-a-stronger-truncation-rule) accompanies the earlier checker.
+
 ## Optional fixed-point solver
+
+[Equal responses](../notes/2026-12-13-equality.md#reproduce) gives the latest Lean checks and measurements, including the [probe counts](fp_equal_probes.csv) and [paired trials](fp_equal_timings.csv).
 
 [Finite partial orders](../notes/2026-12-13-poset.md#reproduce) gives the
 Lean checks and macOS benchmark commands. Compare [live stop deletion](../notes/2026-12-13-live.md),
@@ -374,7 +378,7 @@ when flags from every visited state into each fixed final state are included.
 split and a checked sufficient witness at the reported split. `NO_THROUGH`
 means only that all budgets in the specified range were exhausted.
 `UNKNOWN` means a split hit the state cap. Neither latter status establishes
-that no witness exists. See the [attempt note](../notes/2026-09-04-budget-search.md)
+that no witness exists. See the [attempt note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-budget-search.md)
 for retained examples and the next generator design.
 
 **Claims informed.** [C010](../research/claims.md#c010),
@@ -506,7 +510,7 @@ the cap. All 8,191 binary words through length 12 are also checked against
 both direct witness predicates.
 
 **Claims informed.** [C020](../research/claims.md#c020), with the
-[restriction proof and exact limits](../notes/2026-09-04-trimmed-budget.md).
+[restriction proof and exact limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-trimmed-budget.md).
 This refutes the universal extension of `B<=max(0,|K|-2)`. It establishes no
 asymptotic lower bound, subtype realization, or general impossibility result.
 
@@ -521,11 +525,13 @@ and evidence map for agents.
 
 ### E016 — Exact budget-growth family
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_budget_growth_family.py` |
-| Detail | [Budget-growth proof and limits](../notes/2026-09-04-budget-growth-family.md); [continuation record](../research/CONTINUATION.md) |
-| Evidence | [Imported checkpoint](../results/continuation-import.json), keys `E016`: 28 parameter pairs, every lower sufficient split exhausted, 70,680 direct shortest-word comparisons, cap 200,000, zero unknown results. |
+| Detail | [Budget-growth proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-budget-growth-family.md); [continuation record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/CONTINUATION.md) |
+| Evidence | [Imported checkpoint](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/continuation-import.json), keys `E016`: 28 parameter pairs, every lower sufficient split exhausted, 70,680 direct shortest-word comparisons, cap 200,000, zero unknown results. |
 | Artifact status | The executable is present. The per-run `results/budget-growth-family.json` is absent in this checkout; the linked checkpoint is the saved evidence. |
 
 The all-parameter `B=2k-4` result is supported by the written proof, not by
@@ -539,8 +545,8 @@ instances; no subtype realization is claimed.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/three_state_decision.py` |
-| Detail | [Three-state proof and limits](../notes/2026-09-04-three-state.md); [continuation record](../research/CONTINUATION.md) |
-| Evidence | [Imported checkpoint](../results/continuation-import.json), keys `E017`: all 65,536 normalized binary instances, 36,640 YES and 28,896 NO, maximum negative graph size 65, maximum constructed length 6. |
+| Detail | [Three-state proof and limits](../notes/2026-09-04-three-state.md); [continuation record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/CONTINUATION.md) |
+| Evidence | [Imported checkpoint](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/continuation-import.json), keys `E017`: all 65,536 normalized binary instances, 36,640 YES and 28,896 NO, maximum negative graph size 65, maximum constructed length 6. |
 | Artifact status | The executable is present. The per-run `results/three-state-exhaustive.json` is absent in this checkout; the linked checkpoint is the saved evidence. |
 
 The exact theorem is limited to at most three abstract states. Larger inputs
@@ -550,11 +556,13 @@ are not decided by a six-letter cutoff.
 
 ### E018 — Summary absorption and denial-free decision
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_summary_absorption.py` |
-| Detail | [Summary absorption proof and limits](../notes/2026-09-04-summary-absorption.md); [continuation record](../research/CONTINUATION.md) |
-| Evidence | [Imported checkpoint](../results/continuation-import.json), keys `E018`: seed `2026090421`, 400 systems, 281 YES and 119 NO, maximum eight summary classes, zero invariant violations. |
+| Detail | [Summary absorption proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-summary-absorption.md); [continuation record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/CONTINUATION.md) |
+| Evidence | [Imported checkpoint](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/continuation-import.json), keys `E018`: seed `2026090421`, 400 systems, 281 YES and 119 NO, maximum eight summary classes, zero invariant violations. |
 | Artifact status | The executable is present. The per-run `results/summary-absorption.json` is absent in this checkout; the linked checkpoint is the saved evidence. |
 
 This is an independent denial-free normalized implementation. It is not a
@@ -567,7 +575,7 @@ rerun of the complete subtype bridge, and no unrestricted decision follows.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_unrestricted_continuation.py` |
-| Detail | [Denial-aware continuation proof](../notes/2026-09-04-denials-and-continuations.md); [continuation record](../research/CONTINUATION.md) |
+| Detail | [Denial-aware continuation proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md); [continuation record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/CONTINUATION.md) |
 | Evidence | [Saved result](../results/unrestricted-continuation.json): 500 generated systems, 24,129 full/reduced/canonical comparisons, 45,615 periodic predictions, and the actual terminal obstruction. |
 | Status | Reproducible standard-library check; written proof, not Lean-checked. |
 
@@ -581,7 +589,7 @@ classify terminal witnesses or solve unrestricted Problem 1.7.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_infinite_extensions.py` |
-| Detail | [Infinite-extension proof and limits](../notes/2026-09-04-denials-and-continuations.md); [continuation record](../research/CONTINUATION.md) |
+| Detail | [Infinite-extension proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md); [continuation record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/CONTINUATION.md) |
 | Evidence | [Saved result](../results/infinite-extensions.json): 1,500 abstract instances, 400 additional subtype systems, 305,010 monitor comparisons, and 502 exact small-state checks. |
 | Status | Original Python monitor evidence preserved; the later C029 total Lean decision and native checks are recorded below. |
 
@@ -592,11 +600,13 @@ monitor result does not exclude a witness with only a finite continuation.
 
 ### E021 — Terminal automaton realization
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_terminal_realization.py` |
-| Detail | [Terminal continuation](../research/TERMINAL.md); [realization proof](../notes/2026-09-05-terminal-realization.md) |
-| Evidence | [Saved result](../results/terminal-realization.json): 166 instances, 10,458 word comparisons, 83,664 budget-predicate comparisons, 2,416 summary identities, and 2,985 exact canonical-model checks. |
+| Detail | [Terminal continuation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/TERMINAL.md); [realization proof](../notes/2026-09-05-terminal-realization.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/terminal-realization.json): 166 instances, 10,458 word comparisons, 83,664 budget-predicate comparisons, 2,416 summary identities, and 2,985 exact canonical-model checks. |
 | Status | Reproducible check for the written terminal realization; not Lean-checked. |
 
 The construction covers binary terminal-final abstract automata with arbitrary
@@ -607,11 +617,13 @@ variables under the recorded construction.
 
 ### E022 — Nonregular terminal separating language
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_terminal_nonregular.py` |
-| Detail | [Terminal continuation](../research/TERMINAL.md); [realization and nonregularity proof](../notes/2026-09-05-terminal-realization.md) |
-| Evidence | [Saved result](../results/terminal-nonregular.json): 2,047 words through length 10, 266 exact canonical models, 441 exponent pairs, and 465 distinguishability pairs. |
+| Detail | [Terminal continuation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/TERMINAL.md); [realization and nonregularity proof](../notes/2026-09-05-terminal-realization.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/terminal-nonregular.json): 2,047 words through length 10, 266 exact canonical models, 441 exponent pairs, and 465 distinguishability pairs. |
 | Status | Reproducible bounded check plus written all-length nonregularity proof; not Lean-checked. |
 
 The result rules out a finite automaton for the displayed witness language. It
@@ -621,11 +633,13 @@ does not rule out a finite decision procedure for whether a witness exists.
 
 ### E023 — Presburger arithmetic for flat terminal skeletons
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_terminal_arithmetic.py` |
-| Detail | [Terminal continuation](../research/TERMINAL.md); [arithmetic proof and limits](../notes/2026-09-05-terminal-arithmetic.md) |
-| Evidence | [Saved result](../results/terminal-arithmetic.json): 164 fixed-exponent formula cases, 8,188 flat-language comparisons, and guarded unbounded solver fixtures using Z3 4.13.3.0. |
+| Detail | [Terminal continuation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/TERMINAL.md); [arithmetic proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-arithmetic.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/terminal-arithmetic.json): 164 fixed-exponent formula cases, 8,188 flat-language comparisons, and guarded unbounded solver fixtures using Z3 4.13.3.0. |
 | Environment | The optional Z3 shared library is required for the recorded arithmetic run. Missing backends or resource caps must remain `UNKNOWN`. |
 
 The proof supplies a complete cover only for flat terminal candidate graphs.
@@ -635,11 +649,13 @@ The executable check has no Lean or solver proof certificate.
 
 ### E024 — Complete four-state terminal census
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_four_state_terminal.py` |
-| Detail | [Terminal continuation](../research/TERMINAL.md); [four-state census proof and limits](../notes/2026-09-05-four-state-terminal.md) |
-| Evidence | [Saved result](../results/four-state-terminal.json): all 65,536 normalized cases, 45,430 YES, 20,106 NO, zero unresolved cases, and maximum witness length four. |
+| Detail | [Terminal continuation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/TERMINAL.md); [four-state census proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-four-state-terminal.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/four-state-terminal.json): all 65,536 normalized cases, 45,430 YES, 20,106 NO, zero unresolved cases, and maximum witness length four. |
 | Status | Complete finite census under the audited Python graph certificates; not Lean-checked. |
 
 This exact result is limited to normalized binary terminal-final instances with
@@ -650,11 +666,13 @@ general.
 
 ### E025 — Nonflat overlap certificate
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_nonflat_overlap.py` |
-| Detail | [Nonflat continuation](../research/NONFLAT.md); [proof and failed flat-cover route](../notes/2026-09-05-nonflat-overlap.md) |
-| Evidence | [Saved result](../results/nonflat-overlap.json): 65,536 four-state cases (45,158 YES, 20,090 NO, 288 UNKNOWN), 600 seeded instances, 62,220 predicate comparisons, 8,191 obstruction words, 521 canonical models, and all 128 edge restrictions. |
+| Detail | [Nonflat continuation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/NONFLAT.md); [proof and failed flat-cover route](../notes/2026-09-05-nonflat-overlap.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/nonflat-overlap.json): 65,536 four-state cases (45,158 YES, 20,090 NO, 288 UNKNOWN), 600 seeded instances, 62,220 predicate comparisons, 8,191 obstruction words, 521 canonical models, and all 128 edge restrictions. |
 | Status | Reproducible standard-library check for the acyclic last-flag certificate; cyclic residuals remain `UNKNOWN`. |
 
 The new certificate cross-checks cases already decided by E024. It does not
@@ -665,11 +683,13 @@ by helper code but is not invoked by this experiment.
 
 ### E026 — Bounded exponent of terminal suffix violations
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_terminal_period_bound.py` |
-| Detail | [Period-bound proof and limits](../notes/2026-09-05-terminal-period-bound.md) |
-| Evidence | [Saved result](../results/terminal-period-bound.json): 2,000 random terminal automata, 11,631 accepted words, 11,918 flagged agreements, maximum observed full-period count 6, and the sharp unary family for `k=2..8`. |
+| Detail | [Period-bound proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-period-bound.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/terminal-period-bound.json): 2,000 random terminal automata, 11,631 accepted words, 11,918 flagged agreements, maximum observed full-period count 6, and the sharp unary family for `k=2..8`. |
 | Status | Finite supporting evidence for a written all-input lemma; not Lean-checked. |
 
 The lemma bounds the number of aligned copies for a fixed gap. It does not
@@ -679,11 +699,13 @@ bound the gap, witness length, or successful budget.
 
 ### E027 — Forward-closed source-border certificate
 
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
+
 | Field | Record |
 |---|---|
 | Command | `PYTHONPATH=experiments python3 experiments/check_terminal_anderson.py` |
-| Detail | [Source-border continuation](../research/ANDERSON.md); [proof and limitations](../notes/2026-09-05-source-border-anderson.md) |
-| Evidence | [Saved result](../results/terminal-anderson.json): all 288 E025 cyclic leftovers, 16 certified negative and 272 positive cases left `UNKNOWN`; 700 seeded soundness instances and 315,840 direct short-word checks with zero false impossibility certificates. |
+| Detail | [Source-border continuation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/ANDERSON.md); [proof and limitations](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-source-border-anderson.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/terminal-anderson.json): all 288 E025 cyclic leftovers, 16 certified negative and 272 positive cases left `UNKNOWN`; 700 seeded soundness instances and 315,840 direct short-word checks with zero false impossibility certificates. |
 | Status | Reproducible soundness/pruning check for the forward-closed source class; not Lean-checked. |
 
 The `6n+1` adaptation is a conditional certificate. A cyclic residual or a
@@ -696,7 +718,7 @@ non-forward-closed target set remains unresolved.
 | Field | Record |
 |---|---|
 | Command | No committed executable command is recorded. |
-| Detail | [Terminal budget geometry](../notes/2026-09-05-terminal-budget-geometry.md) |
+| Detail | [Terminal budget geometry](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-budget-geometry.md) |
 | Evidence | The note records deterministic standard-library runs for `k=5` (20,000 instances), `k=6` (15,000), and `k=7` (4,000), with no searched-range counterexample. |
 | Artifact status | The executable and result JSON are absent in this checkout. Do not treat the note-only counts as current `REPRO` output, and do not read an empty searched budget range as a `NO` classification. |
 
@@ -715,8 +737,8 @@ record; no new `REPRO` claim is inferred from the command alone.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_unbordered_gap.py` |
-| Detail | [Unbordered-gap proof and limits](../notes/2026-09-05-unbordered-gap-normalization.md) |
-| Evidence | [Saved result](../results/unbordered-gap.json): seed `202609051817`, 20,000 random tables per `k=3..7`, 160 pure unbordered strings, and the earliest-copy failure regression. |
+| Detail | [Unbordered-gap proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-unbordered-gap-normalization.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/unbordered-gap.json): seed `202609051817`, 20,000 random tables per `k=3..7`, 160 pure unbordered strings, and the earliest-copy failure regression. |
 | Status | Existing bounded C045 check; no E ID is assigned here. |
 
 The saved result supports the implementation only. C045 rests on its written
@@ -727,7 +749,7 @@ proof and its stated terminal-uniqueness hypothesis.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_profile_descent.py` |
-| Detail | [Q003 record](../research/conjectures/Q003.md); [profile-descent derivation](../notes/2026-09-05-unbordered-gap-normalization.md) |
+| Detail | [Q003 record](../research/conjectures/Q003.md); [profile-descent derivation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-unbordered-gap-normalization.md) |
 | Evidence | The script is present and would write `results/profile-descent.json`, but that result file is absent in this checkout. The Q003 note reports prior bounded evidence; this index does not assign an E ID or current `REPRO` status. |
 | Status | Open conjecture with bounded falsification evidence only; no all-length result. |
 
@@ -739,8 +761,8 @@ counts. Preserve Q003 as an open hypothesis.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_period_state_form.py` |
-| Detail | [Strategy review and period form](../notes/2026-09-08-strategy-review-and-period-state-form.md) |
-| Evidence | [Saved result](../results/period-state-form.json): seed `2026090801`; 76,500 word comparisons between a Z-array implementation of Proposition 8.2 and the recorded predicates; 102,000 single-source period-form comparisons; 18 exponent regressions; the complete four-state census with one flag (13,800 instances) and two flags (34,500 instances) at cap 12; 900 random five/six-state samples at cap 14. |
+| Detail | [Strategy review and period form](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-08-strategy-review-and-period-state-form.md) |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/period-state-form.json): seed `2026090801`; 76,500 word comparisons between a Z-array implementation of Proposition 8.2 and the recorded predicates; 102,000 single-source period-form comparisons; 18 exponent regressions; the complete four-state census with one flag (13,800 instances) and two flags (34,500 instances) at cap 12; 900 random five/six-state samples at cap 14. |
 | Status | Regression and bounded census only; caps are UNKNOWN; no E ID is assigned and no claim changes status. |
 
 The census maxima are lower bounds from finite searches. C034 already decides
@@ -752,7 +774,7 @@ every four-state case; this check does not add a small-state result.
 |---|---|
 | Command | `python3 experiments/single_source_census.py 4` and `python3 experiments/single_source_census.py 5` |
 | Detail | [Shape-lemma note, Section 7](../notes/2026-09-08-single-source-shape-lemmas.md) |
-| Evidence | [Saved result](../results/single-source-census.json): every valid single-source table up to relabelling (414 for four states, 10,109 for five) with every nonempty target set; 1,242 and 70,763 instances; breadth-first shortest witnesses up to length 20; NO certified only by an exhausted Necessary automaton with `L, D <= 3`; zero UNKNOWN. Longest shortest witness: 4 (four states), 6 (five states). |
+| Evidence | [Saved result](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/single-source-census.json): every valid single-source table up to relabelling (414 for four states, 10,109 for five) with every nonempty target set; 1,242 and 70,763 instances; breadth-first shortest witnesses up to length 20; NO certified only by an exhausted Necessary automaton with `L, D <= 3`; zero UNKNOWN. Longest shortest witness: 4 (four states), 6 (five states). |
 | Status | Exact finite census for the single-source subclass; no E ID assigned; no all-state bound follows. |
 
 ### Lean rank-query statement differential
@@ -760,7 +782,7 @@ every four-state case; this check does not add a small-state result.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_lean_rank_query.py --lean --output /tmp/lean-rank-query.json && cmp results/lean-rank-query.json /tmp/lean-rank-query.json` (Lean 4.33.1 required; without `--lean` only the Python fixtures are built) |
-| Detail | [Statement readback](../notes/2026-09-18-lean-rank-query-statement.md); [module](../lean/Subtail/RankQuery.lean) |
+| Detail | [Statement readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-lean-rank-query-statement.md); [module](../lean/Subtail/RankQuery.lean) |
 | Evidence | [Saved result](../results/lean-rank-query.json): seed `2026091801`; 16 literal prefix graphs, 16 finishing queries and 64 query unions (88 clauses) evaluated natively in Lean agree with `literal_graph`, `rank_preimage_core.model`, `explicit_query_truth` and `finish_queries`. |
 | Status | Translation/semantics regression for the pinned stage-4a definitions; no E ID; the Closure Lemma itself is untouched. |
 
@@ -769,7 +791,7 @@ every four-state case; this check does not add a small-state result.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_closure_fixtures.py --quick --output /tmp/closure-fixtures.json && cmp results/closure-fixtures.json /tmp/closure-fixtures.json` (about 137 s; `--full` removes the work caps and is not byte-comparable) |
-| Detail | [Fixture note](../notes/2026-09-18-closure-fixtures.md); [referee brief, points 1-2](../notes/2026-09-18-closure-lemma-referee-brief.md) |
+| Detail | [Fixture note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-closure-fixtures.md); [referee brief, points 1-2](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-closure-lemma-referee-brief.md) |
 | Evidence | [Saved result](../results/closure-fixtures.json): seed `2026091832`, work cap 1,500,000; an independent evaluator, literal safety predicate and first-return extension enumerator judge the imported compiler: 149 brute-force extensions, 54 of 54 forward certificates, 59 sound reconstructions, one exhausted two-atom union (5,256 clauses), 16 work-capped unions, 297,083 compiled clauses within `U_k(T)`, 12 separately-satisfiable/jointly-unsatisfiable pairs with no satisfiable enumerated joint clause, oracle YES/NO 10/24 consistent with brute force; no discrepancy. |
 | Status | Bounded adversarial regression against `rank_preimage.py`; caps are UNKNOWN, never NO; no E ID; C080 remains a candidate. |
 
@@ -778,8 +800,8 @@ every four-state case; this check does not add a small-state result.
 | Field | Record |
 |---|---|
 | Command | `python3 experiments/check_semantic_bridge_audit.py --output /tmp/semantic-bridge-audit.json && cmp results/semantic-bridge-audit.json /tmp/semantic-bridge-audit.json`; `python3 experiments/check_stack_summary.py --lean --output /tmp/finite-propagation.json && cmp results/finite-propagation.json /tmp/finite-propagation.json` (Lean 4.33.1) |
-| Detail | [Bridge audit contracts](../notes/2026-09-18-semantic-bridge-audit.md); [canonical model](../notes/2026-09-18-canonical-model-formalization.md); [finite propagation](../notes/2026-09-18-finite-propagation-formalization.md) |
-| Evidence | [semantic-bridge-audit.json](../results/semantic-bridge-audit.json): restricted-input integration oracles and guards for the C029/C031 composition. [finite-propagation.json](../results/finite-propagation.json): seed `2026091831`; 68 systems, 14,256 reachability, 1,488 control-reachability and 176 balanced comparisons against an independent saturation oracle, 8,050 complete monotone cross-checks, 32 `satCheck` and 896 supplied-address `separationCheck` comparisons of the compiled Lean Booleans. |
+| Detail | [Bridge audit contracts](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-semantic-bridge-audit.md); [canonical model](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-canonical-model-formalization.md); [finite propagation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-finite-propagation-formalization.md) |
+| Evidence | [semantic-bridge-audit.json](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/semantic-bridge-audit.json): restricted-input integration oracles and guards for the C029/C031 composition. [finite-propagation.json](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/finite-propagation.json): seed `2026091831`; 68 systems, 14,256 reachability, 1,488 control-reachability and 176 balanced comparisons against an independent saturation oracle, 8,050 complete monotone cross-checks, 32 `satCheck` and 896 supplied-address `separationCheck` comparisons of the compiled Lean Booleans. |
 | Status | Regressions for kernel-checked executable definitions; this earlier layer leaves the separating address existential; C081 later composes it into full entailment; no E ID; C080 unchanged. |
 
 ### Lean diagram compiler differential (stage 4c)
@@ -878,7 +900,7 @@ No new E ID; validation of A018/C080's exact terminal decision subclaim.
 
 [Decision results](../results/terminal-decision-regressions.json),
 [preserved finishing results](../results/finishing-trace-semantics.json),
-[proof and readback](../notes/2026-09-19-terminal-rank-decision.md).
+[proof and readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-terminal-rank-decision.md).
 The all-k decision rests on the Lean theorem, not these finite comparisons.
 Native evaluation of the whole promoted query for k≥3 was NOT RUN.
 The original memo archive remains unavailable and is not an assigned task.
@@ -899,7 +921,7 @@ Validation of A010/A018 and the semantic-bridge subclaim of C080; no new E ID.
   fixture. No finite search failure is extrapolated to a general NO.
 
 [Recorded native result](../results/subtype-summary-bridge.json),
-[ordinary readback and remaining obligations](../notes/2026-09-19-subtype-summary-bridge.md).
+[ordinary readback and remaining obligations](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-subtype-summary-bridge.md).
 The all-word correctness result is the Lean theorem; neither this corpus nor
 the existence-preserving bridge alone decides Problem 1.7.
 
@@ -947,7 +969,7 @@ Boolean decision is claimed. [Saved results](../results/infinite-cycle-monitor.j
 PeriodicTail, InfiniteCycle and InfiniteWitness after the pinned build. Those
 modules check cycle normalization, stream equality and finite extraction;
 they do not prove the monitor's language invariant or finite search complete.
-[Ordinary proof, exact checked boundary and next task](../notes/2026-09-19-c029-cycle-monitor.md).
+[Ordinary proof, exact checked boundary and next task](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c029-cycle-monitor.md).
 Both checks run in the consolidated Lean workflow and the three modules are
 included in the default Lean import graph.
 
@@ -979,7 +1001,7 @@ PeriodicRotation, PeriodicGood, PeriodicMonitor, PeriodicMonitorComplete and
 InfiniteDecision. Every module is in the default Lean import/kernel graph.
 The consolidated Lean workflow runs the full audit and both old Python and
 new native checks, comparing deterministic outputs with the saved records.
-[Exact theorem, review and validation](../notes/2026-09-19-c029-completion.md).
+[Exact theorem, review and validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c029-completion.md).
 
 The preceding dated component-only entry is historical. Its open monitor,
 finite-search and concrete-trace obligations are discharged by this result;
@@ -1019,7 +1041,7 @@ ExpressionNormalization, its native audit, and EntailmentDecision, including
 the semantic normalizer and final decision; the native audit executable is
 built and kernel-replayed separately. The consolidated Lean workflow runs
 both normalization suites and this audit when its dependency paths change.
-[Exact pins, proof and review](../notes/2026-09-19-entailment-decision.md).
+[Exact pins, proof and review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-entailment-decision.md).
 
 <a id="e052"></a>
 
@@ -1036,7 +1058,7 @@ timeouts are UNKNOWN, not negative Boolean answers.
 
 **Evidence.** [Checker](check_entailment_decision.py),
 [saved result](../results/entailment-decision.json),
-[complete theorem and validation boundary](../notes/2026-09-19-entailment-decision.md).
+[complete theorem and validation boundary](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-entailment-decision.md).
 The saved record states actual path coverage and incomplete cases. A successful
 fast guard is not reported as exercising the raw finite-enumeration backend.
 The existing branch-specific native suites remain separate evidence.
@@ -1086,7 +1108,7 @@ passes after correcting tuple/list normalization in the first replay implementat
 **Evidence and limits.** [Checker](check_extension_boundaries.py),
 [result](../results/extension-boundaries.json),
 [ordinary arguments and feasibility](../notes/2026-09-19-post-c081-extensions.md),
-[independent readback](../notes/2026-09-19-post-c081-extension-readback.md).
+[independent readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-post-c081-extension-readback.md).
 The literal counterexamples refute specific encodings. The finite census does
 not settle extension decidability, prove an all-size preservation theorem,
 or establish the separate regular-countermodel argument.
@@ -1117,7 +1139,7 @@ is preserved and is not a matched hardware comparison.
 
 **Evidence.** [Driver](check_entailment_lazy.py),
 [combined source, audit, diagnostic and CLI receipts](../results/entailment-lazy.json),
-[proof/interface/limits](../notes/2026-09-20-c081-solver.md).
+[proof/interface/limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-c081-solver.md).
 The optional-module build/kernel replay, 17 declaration dependency audits and
 default core passed at the diagnostic revision. A later certificate-only
 trust-label correction changed no Lean or benchmark source. The current
@@ -1168,8 +1190,8 @@ basic acceptance target passes while the full diagnostic status is UNKNOWN.
 
 **Evidence and limits.** [Driver](check_fast_summary.py),
 [combined receipts](../results/entailment-fast.json),
-[ordinary proof, declarations, failed harness attempts and remaining costs](../notes/2026-09-20-fast-summary.md),
-[source readback](../notes/2026-09-20-fast-summary-readback.md).
+[ordinary proof, declarations, failed harness attempts and remaining costs](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-fast-summary.md),
+[source readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-fast-summary-readback.md).
 The identical Lean source passed default and optional build/kernel checks plus
 97 declaration audits at `cf12580`. The interface keeps its separate Python
 trust boundary and incomplete explanation search. No global backend speedup,
@@ -1229,7 +1251,7 @@ Three actual C084 instance proofs verify arbitrary non-entailment. The initial
 receipt with that coverage limitation, and the corrected cold case was rerun.
 
 [Ordinary construction](../notes/2026-09-20-finite-tree-reduction.md),
-[exact source/mathematical readback](../notes/2026-09-20-finite-tree-readback.md),
+[exact source/mathematical readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-tree-readback.md),
 [combined receipt](../results/finite-trees.json). Existing E055 performance
 numbers and earlier extension-boundary receipts are preserved unchanged.
 
@@ -1263,7 +1285,7 @@ cases also receive C084 kernel-checked arbitrary non-entailment certificates.
 Finiteness of certificate roots remains a Python check.
 
 [Source-pinned receipt](../results/finite-tree-decision.json) and
-[readback](../notes/2026-09-20-finite-tree-decision-readback.md) record host,
+[readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-tree-decision-readback.md) record host,
 revision, source hashes, commands and independent review. This is a correctness
 and interface test, not a new E055 performance measurement or finite-SAT theorem.
 
@@ -1304,9 +1326,9 @@ The phase profiler deliberately uses `--run` so interrupted traces survive.
 Its forced summaries add diagnostic overhead. The preparation-only ablation
 keeps uncached query predicates and is distinct from the final implementation.
 The initial `#eval` buffering failure, phase locations and partial improvement
-are retained in the [combined receipt](../results/solver-profile.json).
-[Ordinary proof and limits](../notes/2026-09-20-solver-profile.md);
-[exact readback and matched results](../notes/2026-09-20-solver-profile-readback.md).
+are retained in the [combined receipt](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/solver-profile.json).
+[Ordinary proof and limits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-solver-profile.md);
+[exact readback and matched results](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-solver-profile-readback.md).
 This does not change C080, the finite endpoint, complexity or explicit-top semantics.
 
 <a id="e059"></a>
@@ -1347,15 +1369,17 @@ from the matched uninstrumented run. The proof is generic exact/bounded-list
 search equality plus a necessary zero-cut safety gate, then raw and prepared
 composition. It changes no cycle bound, monitor language or terminal decision.
 
-[Source-pinned receipt and preserved ablations](../results/raw-backend.json);
-[ordinary argument](../notes/2026-09-20-raw-backend.md);
-[proof, review, tests and limitations](../notes/2026-09-20-raw-backend-readback.md).
+[Source-pinned receipt and preserved ablations](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/raw-backend.json);
+[ordinary argument](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-backend.md);
+[proof, review, tests and limitations](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-backend-readback.md).
 This is a proved runtime refinement, not a new complexity or signature result.
 
 
 <a id="e060"></a>
 
 ### E060 — Exact cached raw summary construction
+
+Run this historical check from the [archived checkout](../research/archive.md#replay-an-older-check).
 
 ```sh
 python3 scripts/check_summary_cached.py --cli --output tmp/summary-audit.json
@@ -1386,9 +1410,9 @@ invariant, then unconditional public raw/frontend equality. Build, kernel,
 47 declaration closures, 23 runtime closures and actual CLI/model/cap checks pass.
 The earlier core and deeper/component checks retain their distinct scopes.
 
-[Ordinary route and failed attempts](../notes/2026-09-20-raw-summary.md);
-[exact proof/measurement readback](../notes/2026-09-20-raw-summary-readback.md);
-[source-pinned receipts](../results/raw-summary.json).
+[Ordinary route and failed attempts](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-summary.md);
+[exact proof/measurement readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-summary-readback.md);
+[source-pinned receipts](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/raw-summary.json).
 Relation caching alone failed to remove the four-variable timeout. Reusing
 decoded physical states succeeds on four/five variables; six remains UNKNOWN.
 The `--run` profiler is diagnostic and forces only the final-vector size at
@@ -1433,9 +1457,9 @@ work units for a 100,000-unit limit. Native Lean and original-expression C081
 frontend coverage are NOT RUN here; automatic successful depth two remains open.
 No existing implementation, proof, default import or CI workflow changes.
 
-[Exact oracle/projection argument and author limitations](../notes/2026-09-20-issue67-independent-fixtures.md);
+[Exact oracle/projection argument and author limitations](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-issue67-independent-fixtures.md);
 [author receipt](../results/issue67-independent/receipt.json);
-[full-checkout replay and review scope](../notes/2026-09-20-issue67-replay.md);
+[full-checkout replay and review scope](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-issue67-replay.md);
 [complete parent receipt](../results/issue67-independent/full-checkout-replay.json).
 
 
@@ -1453,7 +1477,7 @@ Fourteen strict cases must pass. The six stress cases may remain UNKNOWN;
 inspections, phase probes and frontend shortcuts never receive automatic
 promotion credit. Wall/CPU limits and a sampled process-group RSS threshold
 bound runs; a 50ms sampler can overshoot its memory threshold. The fresh
-[publication receipt](../results/publication-reproduction-20260921.json) records
+[publication receipt](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/publication-reproduction-20260921.json) records
 actual outcomes and all source pins. This is diagnostic validation, not a new
 proof, performance improvement or completion of the broader #67 scope.
 
@@ -1487,7 +1511,7 @@ Lean modules, audits all 48 public declarations and runs native guards. The
 all-input theorem comes from those checked declarations and their independent
 mathematical review, not from the bounded corpus.
 [C086](../research/claims.md#c086),
-[combined validation](../notes/2026-09-20-original-bounds-integration.md),
+[combined validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-original-bounds-integration.md),
 [compiler receipt](../results/smaller-compiler-astra.json),
 [F receipt](../results/f-only-astra.json).
 
@@ -1511,7 +1535,7 @@ proof and yields no finite-model lower bound.
 [C087](../research/claims.md#c087),
 [unchanged receipt](../results/hr-topfree-transfer-70.json),
 [ordinary proof](../notes/2026-09-20-hr-topfree-transfer-70.md),
-[fresh replay and independent review](../notes/2026-09-20-hardness-top-integration.md).
+[fresh replay and independent review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-hardness-top-integration.md).
 
 <a id="e064"></a>
 
@@ -1541,8 +1565,8 @@ an ordinary proof, not a result of finite tests or a native Lean top solver.
 
 [C088](../research/claims.md#c088),
 [unchanged receipt](../results/explicit-top-dual-projection.json),
-[ordinary proof](../notes/2026-09-20-explicit-top-dual-projection.md),
-[combined validation](../notes/2026-09-20-hardness-top-integration.md).
+[ordinary proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-explicit-top-dual-projection.md),
+[combined validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-hardness-top-integration.md).
 
 <a id="e065"></a>
 
@@ -1590,8 +1614,8 @@ outputs go to `tmp/`; the historical receipts are not overwritten.
 
 ## Reconciled supporting evidence (September 20)
 
-The original [concrete compiler-weight counterexample](check_rank_query_weight_counterexample.py)
-and its [deterministic output](../results/rank-query-weight-counterexample.json)
+The original [concrete compiler-weight counterexample](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/experiments/check_rank_query_weight_counterexample.py)
+and its [deterministic output](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/rank-query-weight-counterexample.json)
 are preserved from PR #47. Reproduce with
 `python3 experiments/check_rank_query_weight_counterexample.py > /tmp/weight.json`
 and `cmp results/rank-query-weight-counterexample.json /tmp/weight.json`.
@@ -1602,7 +1626,7 @@ The optional C030 direct proof is now integrated with continued CI coverage.
 Its independent replay command is
 `python3 experiments/replay_c030_independent.py --output /tmp/c030-replay.json`.
 Fresh combined-tree build, kernel/dependency audit and replay commands/results
-are recorded in the [reconciliation note](../notes/2026-09-20-repository-reconciliation.md)
-and [receipt](../results/repository-reconciliation.json). Existing fixtures,
+are recorded in the [reconciliation note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-repository-reconciliation.md)
+and [receipt](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/repository-reconciliation.json). Existing fixtures,
 seeds, counts and original failed attempts are unchanged; no new performance
 experiment or formal budget-preservation claim is inferred from this replay.

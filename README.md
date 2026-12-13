@@ -1,40 +1,37 @@
 # TLCA 16 · Subtype entailment
 
-[Read the paper (PDF)](output/pdf/subtail-paper.pdf) · [Editable LaTeX](output/pdf/subtail-paper.tex) · [Lean proof](lean/Subtail/TLCA16.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem16.pdf)
+[Read the paper (PDF)](output/pdf/subtail-paper.pdf) · [LaTeX source](output/pdf/subtail-paper.tex) · [Lean theorem](lean/Subtail/TLCA16.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem16.pdf)
 
-**Can we decide whether a finite set of subtype inequalities implies another?** Yes, for bottom, top and one covariant binary product. Variables can denote arbitrary trees, including infinite trees with infinitely many distinct subtrees. Lean checks the decision procedure against this tree semantics.
+**Can we decide whether a finite set of subtype inequalities implies another inequality? Yes**, for bottom, top and one covariant binary product. Variables may denote arbitrary trees, including infinite trees with infinitely many distinct subtrees.
 
-**What is new?** The proof reduces the problem with top to at most four decisions without top. For the latter, it turns the search for a separating address of unknown length into two finite tests. An [optional fixed-point solver](notes/2026-12-13-poset.md) now recognizes every locally dominated response on a finite partial order.
+The decision procedure reduces the case with top to at most four tests without top. For the latter, it replaces the search for a separating address of unknown length with two finite tests. Lean checks the result against the tree semantics.
 
-Jakob Rehof posed the problem in 1996. The starting approach goes back to Paweł Urzyczyn in 2003. [Sources and contributions](HISTORY.md) credit Fritz Henglein, Jakob Rehof, Marcus Henglein and earlier work.
+Jakob Rehof posed the problem in 1996. The starting approach dates to Paweł Urzyczyn in 2003. [Sources and credits](paper/credits.md) describe the contributions of Fritz Henglein, Jakob Rehof, Marcus Henglein and others.
 
-**What remains open?** The exact complexity and the case of function types remain open here. The [lower bound](research/claims.md#c087) covers arbitrary and regular bottom/product trees. A timeout leaves the answer unknown.
+The exact complexity and the case of function types remain [open here](research/status.md#remaining-work). The [PSPACE lower bound](research/claims.md#c087) covers arbitrary and regular bottom/product trees.
 
-## How the proof handles top
+## Why infinite trees matter
 
-Is **⊤ ≤ ⊤ × ⊤**? No. The left root is top and the right root is a product. Replacing top by an infinite tree of products would make the two sides identical.
+Consider the premise **x × ⊥ ≤ x** in the bottom/product language. It forces a left branch that never ends. The query **x ≤ ⊥** fails for that infinite tree. Over finite trees the premise has no model, so the query follows. [Run this example](paper/example.lean).
 
-Instead, record which addresses have a label other than bottom and which have a label other than top. [Section 14](output/pdf/subtail-paper.pdf#page=29) shows how a counterexample in either projection lifts when both projected constraint sets are consistent. If either is inconsistent, every query follows.
+## Check the proof
 
-[Proof outline](paper/dependency-map.md) · [Paper-to-Lean map](paper/lean-map.md) · [Statement comparison and review](reviews/2026-12-13.md)
-
-## Verify the result
-
-Use [Lean 4.33.1](lean/lean-toolchain) with Lake. From the repository root, run
+With [Lean 4.33.1](lean/lean-toolchain) and Lake, run these commands from the repository root.
 
 ```sh
 cd lean
 lake build
 lake env leanchecker Subtail
 lake env lean Examples16.lean
+lake env lean --run ../paper/example.lean
 ```
 
-| Signature | Valuations | Correctness theorem |
-|---|---|---|
-| ⊥, ⊤, × | Arbitrary trees | [TLCA16.entailsCheck_correct](lean/Subtail/TLCA16.lean) |
-| ⊥, × | Arbitrary trees | [EntailmentDecision.entailsCheck_correct](lean/Subtail/EntailmentDecision.lean) |
-| ⊥, × | Finite trees | [FiniteTreeDecision.entailsCheck_correct](lean/Subtail/FiniteTreeDecision.lean) |
+The last command prints `true`, `false`, `false`, `true`. The last two answers are the infinite-branch example.
 
-[Ten examples](lean/Examples16.lean) · [Verification guide](lean/README.md) · [Build the paper](paper/README.md#reproduce-the-paper) · [Solver examples](examples/README.md) · [Results and open questions](STATE.md) · [Contributing](CONTRIBUTING.md)
-
-[![Lean verification](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/workflows/lean.yml)
+| Goal | Where to start |
+|---|---|
+| Read the argument | [Paper guide](paper/README.md) · [Proof outline](paper/dependency-map.md) · [Statement review](paper/review.md) |
+| Inspect the formal proof | [Verification guide](lean/README.md) · [Paper-to-Lean map](paper/lean-map.md) |
+| Try a query | [Examples and JSON solver](examples/README.md) · [Ten Lean examples](lean/Examples16.lean) |
+| Explore further work | [Results and open questions](research/status.md) · [Optional fixed-point solver](notes/README.md) |
+| Check the evidence | [Claims](research/claims.md) · [Research archive](research/archive.md) · [Contributing](.github/CONTRIBUTING.md) |

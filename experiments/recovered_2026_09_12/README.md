@@ -2,7 +2,7 @@
 
 Integrated 2026-09-12 from the two complete research bundles delivered in the
 preceding investigation. The canonical claims, experiment IDs, and handoff are
-in [the recovery record](../../research/RECOVERED_SOURCE_WALKS.md).
+in [the recovery record](../../research/ledgers/RECOVERED_SOURCE_WALKS.md).
 
 ## Read first
 

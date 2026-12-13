@@ -43,6 +43,19 @@ class ResearchNavigationTests(unittest.TestCase):
         self.assertIn("Status: OPEN", records["Q001"]["content"])
         index.validate_research_ids(records)
 
+    def test_only_existing_pinned_evidence_can_leave_the_working_tree(self):
+        row = self.data["approaches"][0]
+        row["evidence"] = [index.ARCHIVE_PREFIX + "notes/old.md"]
+        with patch("research_index.subprocess.check_output", return_value="notes/old.md\n"):
+            index.validate_registry(self.data)
+            for path in ("notes/missing.md", "../notes/old.md", ""):
+                row["evidence"] = [index.ARCHIVE_PREFIX + path]
+                with self.assertRaisesRegex(ValueError, "missing archived evidence"):
+                    index.validate_registry(self.data)
+            row["evidence"] = ["https://example.org/notes/old.md"]
+            with self.assertRaisesRegex(ValueError, "missing repository file"):
+                index.validate_registry(self.data)
+
     def test_duplicate_canonical_id_fails(self):
         self.write("research/claims.md", '<a id="c001"></a>\nFirst.\n<a id="c001"></a>\nSecond.\n')
         with self.assertRaisesRegex(ValueError, "Duplicate research ID"):

@@ -37,6 +37,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # The research index checks archived evidence against Git.
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.11'
@@ -88,6 +90,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # The research index checks archived evidence against Git.
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.12'

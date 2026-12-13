@@ -16,7 +16,7 @@ exhaustive census for four and five states, and bounded lower-bound searches.
 No independent mathematical review, not Lean-checked. The single-source
 problem is NOT decided here: one explicit obligation remains (Section 6). No
 new C/E identifiers are allocated; this note is a scoped continuation of the
-[strategy note](2026-09-08-strategy-review-and-period-state-form.md).**
+[strategy note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-08-strategy-review-and-period-state-form.md).**
 
 ## 1. Setting
 
@@ -239,7 +239,7 @@ single-source table with `K` states up to relabelling of the middle states
 and every nonempty target set, searches a shortest witness by breadth-first
 search over defined runs up to length 20, and certifies NO only by an
 exhausted Necessary automaton at some budget `L, D <= 3`. Saved result:
-[results/single-source-census.json](../results/single-source-census.json).
+[results/single-source-census.json](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/single-source-census.json).
 
 | States | Canonical tables | Instances | Shortest-witness lengths (count) | NO | finite, none | UNKNOWN |
 |---:|---:|---:|---|---:|---:|---:|

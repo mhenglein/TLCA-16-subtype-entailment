@@ -13,10 +13,10 @@ qualitative C081 decision remain checked. C082 proves the separate replacement
 `64*k*T^(6*T^2+2)` and the resulting Fhat witness bound. The original F by itself
 and a smaller existential compiler are not refuted. Earlier unqualified size
 arguments and reviews below are superseded at precisely that point; the text
-is preserved as history. [Exact correction and dependency audit](2026-09-20-post-c081-quantitative-integration.md).
+is preserved as history. [Exact correction and dependency audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-post-c081-quantitative-integration.md).
 
 Date: 2026-09-17. Base main: `afbb2954bb984998db3ecac252b5e2e23f62341a`.
-Workstream A017; follows the [candidate proof](2026-09-15-candidate-rank-query-decision.md).
+Workstream A017; follows the [candidate proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-15-candidate-rank-query-decision.md).
 
 **Status: PROPOSED COMPLETE ORDINARY PROOF WITH AN IMPLEMENTED SYMBOLIC
 COMPILER; independent mathematical review is still pending; not Lean-checked.**

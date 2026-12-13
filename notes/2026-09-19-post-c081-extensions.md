@@ -5,7 +5,7 @@ below remain valid history. The later compatible-projection argument now proves
 ordinary arbitrary-tree explicit-top decidability as [C088](../research/claims.md#c088).
 Its language core is Lean-checked; the complete expression-level compiler is not.
 [C087](../research/claims.md#c087) separately gives arbitrary/regular PSPACE
-hardness. See the [integration record](2026-09-20-hardness-top-integration.md).
+hardness. See the [integration record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-hardness-top-integration.md).
 
 Date: 2026-09-19. Actor: `post-c081-20260919`.
 Base: `c946d86b9e65da2877e0df42c710abbdcb5a4037`.
@@ -308,7 +308,7 @@ constraints. It also fails for finite-tree semantics because its omega
 equation has no finite solution. It is an upper-bound direction and transfers
 no hardness result. Full-C081 reduction to an earlier decidable class and
 exact lower bounds remain open comparison obligations. The ordinary proof
-was independently read back in the [extension review](2026-09-19-post-c081-extension-readback.md);
+was independently read back in the [extension review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-post-c081-extension-readback.md);
 it is not a new Lean formalization or an implemented solver.
 
 ### Three simple encodings fail
@@ -429,7 +429,7 @@ not from that census.
 
 These are bounded checks and exact literal counterexamples. They do not
 establish a general reduction, a complexity class, or any generic-arity result.
-The [independent readback](2026-09-19-post-c081-extension-readback.md) confirmed
+The [independent readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-post-c081-extension-readback.md) confirmed
 the Pop orientation, suffix concatenation and boundary fixtures, and requested
 separate proofs of the NFA language, graph unfolding and regular naming steps.
 Lemmas R1-R4 above supply the expanded ordinary arguments; their follow-up

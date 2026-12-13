@@ -1,6 +1,6 @@
 # Subtype entailment
 
-[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) asks whether every valuation satisfying a finite list of inequalities also satisfies a query. Terms use variables, bottom, top and one covariant binary constructor. [C088](claims.md#c088) decides this on arbitrary labelled trees. The [statement comparison](../reviews/2026-12-13.md) gives the precise semantics.
+[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) asks whether every valuation satisfying a finite list of inequalities also satisfies a query. Terms use variables, bottom, top and one covariant binary constructor. [C088](claims.md#c088) decides this on arbitrary labelled trees. The [statement comparison](../paper/review.md) gives the precise semantics.
 
 ## Bottom/product core
 
@@ -47,8 +47,8 @@ set and variable query embed by choosing finite variable indices and listing
 the constraints; repetitions do not change their universal interpretation.
 This is an effective input encoding, not a theorem about a text/JSON parser.
 The tree semantics use arbitrary prefix-closed product-node sets and retain
-the memo's bottom/product domain. [Independent final semantic readback](../notes/2026-09-19-entailment-decision-independent-readback.md).
+the memo's bottom/product domain. [Independent final semantic readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-entailment-decision-independent-readback.md).
 The full converse preserving arbitrary abstract BorderAvoid annotations is a
 separate statement and is not assumed by this solution.
 
-Use [the claims ledger](claims.md) for exact statements and evidence, [the research tracker](README.md) for execution status, and [the initial review](../REVIEW.md) for the detailed derivations.
+Use [the claims ledger](claims.md) for exact statements and evidence, [the research tracker](README.md) for execution status, and [the initial review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md) for the detailed derivations.

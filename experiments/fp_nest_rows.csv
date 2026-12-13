@@ -1,9 +1,0 @@
-case,outer_bit,outer_rows,inner_false,inner_true
-positive,false,2,3,0
-positive,true,0,2,0
-cycle,false,1,3,0
-cycle,true,0,2,0
-finish,false,2,3,0
-finish,true,0,2,0
-chain,false,2,3,0
-chain,true,0,2,0

@@ -4,7 +4,7 @@ Date: 2026-09-08 integration of PR #13. Canonical claims: C057-C058. Canonical e
 
 **Status: written proof + reproduced finite checks; independent review pending; not Lean-checked. Problem 1.7 remains open.**
 
-The complete branch proof is preserved verbatim at [the archived PR #13 proof](archive/2026-09-06-run-normalization-branch.txt). Its provisional labels `C054-C055` and `E035` were branch-local and are superseded by the canonical identifiers above.
+The complete branch proof is preserved verbatim at [the archived PR #13 proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/archive/2026-09-06-run-normalization-branch.txt). Its provisional labels `C054-C055` and `E035` were branch-local and are superseded by the canonical identifiers above.
 
 ## C057 — exact normalization with a supplied run count
 

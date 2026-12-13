@@ -56,8 +56,8 @@ does not identify arbitrary-tree semantics with finite-tree semantics.
 **Status.** `AUDIT` — proof inspection of the memo's Definition 1.1 and Lemmas 1.3 and 1.8
 and the accompanying closure construction.
 
-**Evidence.** [Proof audit](../notes/proof-audit.md#established-arguments);
-[review](../REVIEW.md#1-what-the-problem-actually-asks).
+**Evidence.** [Proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#established-arguments);
+[review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#1-what-the-problem-actually-asks).
 
 **Limit.** The inverse construction needs the precise domain
 `{epsilon} union X union X{0,1}`. See the proof audit for that formal detail.
@@ -76,8 +76,8 @@ premise. “Regular” here allows infinite trees whose path languages are regul
 **Status.** `AUDIT` — proof inspection, with one omitted invocation of
 satisfiability and Proposition 2.5 recorded as a proof repair.
 
-**Evidence.** [Proof audit](../notes/proof-audit.md#overall-status);
-[proof audit](../notes/proof-audit.md#established-arguments).
+**Evidence.** [Proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#overall-status);
+[proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#established-arguments).
 
 **Limit.** This says nothing about finite-tree entailment. The finite and
 arbitrary domains can differ for the same constraints.
@@ -98,8 +98,8 @@ normalization and pushdown system `W`.
 **Status.** `AUDIT` — forward proof inspected. The converse from arbitrary
 regular annotations remains unfinished.
 
-**Evidence.** [Proof audit](../notes/proof-audit.md#established-arguments);
-[review](../REVIEW.md#5-keep-the-reductions-and-negative-claims-precise).
+**Evidence.** [Proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#established-arguments);
+[review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#5-keep-the-reductions-and-negative-claims-precise).
 
 **Limit.** A decision procedure for arbitrary BorderAvoid would decide Problem 1.7 through the forward reduction. Transferring an abstract hardness or undecidability result requires a converse or a reduction into actual SEP-derived instances.
 
@@ -118,8 +118,8 @@ reachability relation.
 
 **Status.** `AUDIT` — Theorem 4.2 and the border translation were inspected.
 
-**Evidence.** [Proof audit](../notes/proof-audit.md#established-arguments);
-[border audit](../notes/border-audit.md#claim-by-claim-audit).
+**Evidence.** [Proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#established-arguments);
+[border audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/border-audit.md#claim-by-claim-audit).
 
 **Limit.** The periodic residual is exactly the hard part. This claim does not
 give a finite automaton for all prefix reachability.
@@ -142,7 +142,7 @@ nonregularity argument.
 **Status.** `WRITTEN PROOF` in the proof audit, with `REPRO` bounded checks of
 the closed-form characterization and the old formula.
 
-**Evidence.** [Proof audit](../notes/proof-audit.md#established-arguments);
+**Evidence.** [Proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#established-arguments);
 [experiment code](../experiments/run_experiments.py);
 [result keys](../results/independent-checks.json) under
 `theorem_3_2.words_checked`, `theorem_3_2.formula_disagreements`, and
@@ -168,8 +168,8 @@ two runs merge after the first `0` whenever the repeated suffix is nonempty.
 **Status.** `COUNTEREXAMPLE` — explicit all-length family. The source memo's
 claim is refuted under the reviewed definition.
 
-**Evidence.** [Review](../REVIEW.md#2-the-main-defect-rigidity-does-not-imply-nonmerging);
-[border audit](../notes/border-audit.md#refutation-of-remark-817s-equivalence);
+**Evidence.** [Review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#2-the-main-defect-rigidity-does-not-imply-nonmerging);
+[border audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/border-audit.md#refutation-of-remark-817s-equivalence);
 [family code](../experiments/border_lab.py) in `rigid_family()`.
 
 **Limit.** The empty word needs separate handling because it cannot satisfy the
@@ -188,7 +188,7 @@ instances.
 
 **Status.** `COUNTEREXAMPLE` — follows from the all-length family in C006.
 
-**Evidence.** [Review](../REVIEW.md#2-the-main-defect-rigidity-does-not-imply-nonmerging);
+**Evidence.** [Review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#2-the-main-defect-rigidity-does-not-imply-nonmerging);
 [result keys](../results/independent-checks.json) under `rigid_family`.
 
 **Limit.** This does not refute an existential computable bound on the minimum
@@ -210,8 +210,8 @@ suffix equality is then automatic.
 the binary specialization, with `REPRO` bounded validation. Its literature
 novelty is unknown.
 
-**Evidence.** [Review](../REVIEW.md#3-a-stronger-truncation-rule);
-[border audit](../notes/border-audit.md#a-stronger-useful-truncation-lemma);
+**Evidence.** [Review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#3-a-stronger-truncation-rule);
+[border audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/border-audit.md#a-stronger-useful-truncation-lemma);
 [result keys](../results/independent-checks.json) under
 `checks.suffix_trace_cuts` and `checks.cuts_on_rigid_words`.
 The Lean theorem is `suffix_trace_truncation` in
@@ -236,7 +236,7 @@ replaced by: `c(e)` is accepting and
 the binary specialization, with `REPRO` bounded validation. This is a
 sufficient condition only.
 
-**Evidence.** [Review](../REVIEW.md#3-a-stronger-truncation-rule);
+**Evidence.** [Review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#3-a-stronger-truncation-rule);
 [implementation](../experiments/border_lab.py) in `suffix_trace_cut(...,
 use_profiles=True)`; [result keys](../results/independent-checks.json) under
 `checks.profile_dominance_cuts`.
@@ -263,7 +263,7 @@ finite-word and partial-DFA conventions.
 **Status.** `AUDIT + REPRO` — construction and invariants were inspected, and
 bounded comparisons passed. The whole implementation is not formally verified.
 
-**Evidence.** [Border audit](../notes/border-audit.md#independent-finite-state-check);
+**Evidence.** [Border audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/border-audit.md#independent-finite-state-check);
 [implementation](../experiments/border_lab.py) in `Sandwich`; [result keys](../results/independent-checks.json)
 under `checks.automaton_comparisons`, `checks.finite_state_searches`,
 `search_statuses`, and `failures`.
@@ -285,7 +285,7 @@ Here `B(I)` is the least `L+D` for which the sufficient search has a witness.
 **Status.** `WRITTEN PROOF` for this family, with `REPRO` exact lower-budget
 exhaustion for selected values of `n`.
 
-**Evidence.** [Review](../REVIEW.md#4-independent-experiments);
+**Evidence.** [Review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#4-independent-experiments);
 [instance generator](../experiments/border_lab.py) in `fixed_word_instance`;
 [result keys](../results/independent-checks.json) under `singleton_budget_family`.
 
@@ -313,9 +313,9 @@ status is not a remaining assumption of C081. Decidability for terminal and
 absorbing instances already implies some computable existential witness bound
 by finite-instance classification; it does not establish C080's specific F.
 
-**Evidence.** [Review](../REVIEW.md#1-what-the-problem-actually-asks);
-[proof audit](../notes/proof-audit.md#consequence-for-the-attack);
-[bounded literature check](../notes/literature-check.md#results-and-non-implications-retained-from-the-earlier-audit).
+**Evidence.** [Review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/REVIEW.md#1-what-the-problem-actually-asks);
+[proof audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/proof-audit.md#consequence-for-the-attack);
+[bounded literature check](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/literature-check.md#results-and-non-implications-retained-from-the-earlier-audit).
 
 **Limit.** A source search is not proof that no later result exists. Do not
 promote the memo's unavailable source census or a bounded search to a global
@@ -343,7 +343,7 @@ including the empty suffix, diagonal pairs, and `e=0`.
 binary visited-state variant. `REPRO` for the explicit strict examples and
 bounded implication checks.
 
-**Evidence.** [Context-cut proof](../notes/2026-09-04-context-cut.md);
+**Evidence.** [Context-cut proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-context-cut.md);
 `visited_profile_truncation` in
 [Truncation.lean](../lean/Subtail/Truncation.lean);
 [E008](../experiments/README.md#e008), [E010](../experiments/README.md#e010).
@@ -370,7 +370,7 @@ function arguments; the theorem does not supply their implementations.
 
 **Evidence.** `finiteBudgetDecision_correct` in
 [Conditional.lean](../lean/Subtail/Conditional.lean);
-[formalization note](../notes/2026-09-04-lean-core.md);
+[formalization note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-lean-core.md);
 [E008](../experiments/README.md#e008).
 
 **Limit.** The fixed-budget automaton, computable bound, semantic subtype
@@ -396,7 +396,7 @@ independent audit found no push/pop orientation or empty-stack error. This is
 not a proof-assistant verification of P-automaton saturation.
 
 **Evidence.** [Bridge implementation](../experiments/topfree_bridge.py);
-[foundation and proof obligations](../notes/2026-09-04-bridge-foundation.md);
+[foundation and proof obligations](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-bridge-foundation.md);
 [E009](../experiments/README.md#e009).
 
 **Limit.** A rejected path does not establish entailment. Normalization from
@@ -429,7 +429,7 @@ bound. `LEAN` for the boundary decomposition, zero-budget equivalence, and
 the executable exact two-state decision.
 `REPRO` for the implementations and corrected experimental baselines.
 
-**Evidence.** [Boundary proof](../notes/2026-09-04-boundary-slices.md),
+**Evidence.** [Boundary proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-boundary-slices.md),
 [Boundary.lean](../lean/Subtail/Boundary.lean),
 [TwoState.lean](../lean/Subtail/TwoState.lean),
 [E012](../experiments/README.md#e012), [E008](../experiments/README.md#e008).
@@ -465,10 +465,10 @@ non-entailment equivalence, and derives strong absorption for every physical
 state. It uses two summaries and an exact denial-danger predicate. This is
 not a verification of the older Python source. Pinned build, kernel,
 complete dependency audit, separate statement review and native differential
-passed; [readback](../notes/2026-09-19-subtype-summary-bridge.md).
+passed; [readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-subtype-summary-bridge.md).
 
 **Evidence.** [Summary construction](../experiments/summary_bridge.py),
-[summary note](../notes/2026-09-04-summary-bridge.md),
+[summary note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-summary-bridge.md),
 [E013](../experiments/README.md#e013).
 
 **Limit.** The finite comparisons cover particular input systems and candidate
@@ -492,7 +492,7 @@ partial-DFA witness semantics including empty and full borders.
 **Status.** `LEAN`, with bounded native/Python agreement in E008.
 
 **Evidence.** [SandwichPredicates.lean](../lean/Subtail/SandwichPredicates.lean),
-[formalization note](../notes/2026-09-04-lean-sandwich.md),
+[formalization note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-lean-sandwich.md),
 [E008](../experiments/README.md#e008).
 
 **Limit.** An executable checker for one word is not a decision procedure for
@@ -520,7 +520,7 @@ may be of the empty suffix. Their positions and contexts are unbounded.
 to shortening based on repeated DFA states alone. The finite example has
 independent forward and reversed predicate checks.
 
-**Evidence.** [Structure note](../notes/2026-09-04-minimal-witness-structure.md),
+**Evidence.** [Structure note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-minimal-witness-structure.md),
 [example checker](../experiments/check_minimal_structure.py),
 [E014](../experiments/README.md#e014).
 
@@ -544,7 +544,7 @@ searches and independent direct checks. State restriction preserves every
 surviving sufficient word. The lower-budget graph correctness is audited
 Python/memo machinery, not a Lean-checked emptiness proof.
 
-**Evidence.** [Instance and argument](../notes/2026-09-04-trimmed-budget.md),
+**Evidence.** [Instance and argument](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-trimmed-budget.md),
 [reproducer](../experiments/trim_budget_example.py),
 [E015](../experiments/README.md#e015).
 
@@ -571,7 +571,7 @@ gives exact budget `2k-4` and shortest length `3k-3`.
 **Status / scope.** `WRITTEN PROOF + REPRO`; abstract BorderAvoid only. No
 subtype realization or literature-priority claim.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-budget-growth-family.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-budget-growth-family.md).
 
 <a id="c022"></a>
 
@@ -598,7 +598,7 @@ flag column. The invariant also holds with denials.
 **Status / scope.** `WRITTEN PROOF + REPRO`; actual `W/F/G` summary outputs,
 not arbitrary abstract BorderAvoid instances.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-summary-absorption.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-summary-absorption.md).
 
 <a id="c024"></a>
 
@@ -611,7 +611,7 @@ admit an exact graph decision with a padding witness, witness length at most
 **Status / scope.** `WRITTEN PROOF + REPRO`; denial-free normalized subtype
 outputs are included only through the audited forward bridge.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-summary-absorption.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-summary-absorption.md).
 
 <a id="c025"></a>
 
@@ -623,7 +623,7 @@ avoidance of `B(u) ∩ D`; the separate `S` subset component is redundant.
 **Status / scope.** `WRITTEN PROOF + REPRO`; the satisfiability guard is
 essential, and the claim concerns normalized subtype inputs.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-denials-and-continuations.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md).
 
 <a id="c026"></a>
 
@@ -637,7 +637,7 @@ periodic-ray product.
 prefix. `NO_EXTENSION` is not unrestricted `NO`; entry-frontier completeness
 also requires an acyclic safe pre-zero region.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-denials-and-continuations.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md).
 
 <a id="c027"></a>
 
@@ -649,7 +649,7 @@ letters supplies a cubic-length witness certificate.
 **Status / scope.** `WRITTEN PROOF + REPRO`; the alternate edge may leave the
 cycle, and absence of this certificate is not `NO`.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-denials-and-continuations.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md).
 
 <a id="c028"></a>
 
@@ -662,7 +662,7 @@ every separating path is terminal.
 **Status / scope.** `WRITTEN PROOF + REPRO`; this refutes repeated-state deletion
 and an infinite-extension-only completeness argument for actual outputs.
 
-**Record.** [Full statement and proof](../notes/2026-09-04-denials-and-continuations.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md).
 
 <a id="c029"></a>
 
@@ -690,9 +690,9 @@ Pinned build, whole-library kernel replay, declaration/runtime audits and
 independent semantic review are recorded in the completion note. Finite
 native checks are reproduction evidence, separate from the all-state proof.
 
-**Record.** [Original statement and proof](../notes/2026-09-04-denials-and-continuations.md);
-[earlier cycle-only route and failed shortcuts](../notes/2026-09-19-c029-cycle-monitor.md);
-[complete executable proof, construction and validation](../notes/2026-09-19-c029-completion.md);
+**Record.** [Original statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-denials-and-continuations.md);
+[earlier cycle-only route and failed shortcuts](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c029-cycle-monitor.md);
+[complete executable proof, construction and validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c029-completion.md);
 [native independent checks](../results/infinite-decision.json).
 
 
@@ -701,7 +701,7 @@ native checks are reproduction evidence, separate from the all-state proof.
 Boolean on every finite instance, without an absorption hypothesis. It streams
 the same bounded cycle words and rejects an unsafe initial state before the
 scan. The semantic correctness theorem still requires `Absorbing I`.
-[Ordinary argument, source review and native checks](../notes/2026-09-20-raw-backend-readback.md).
+[Ordinary argument, source review and native checks](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-backend-readback.md).
 No stronger witness bound or complexity result follows.
 
 <a id="c030"></a>
@@ -725,8 +725,8 @@ The optional modules have their own build/kernel/dependency/regression CI.
 
 **Record.** [Full ordinary proof](../notes/2026-09-05-terminal-realization.md),
 [original independent review](../notes/2026-09-19-c030-independent-review.md),
-[Lean certification](../notes/2026-09-19-c030-certification.md), and
-[independent source readback and combined validation](../notes/2026-09-20-repository-reconciliation.md).
+[Lean certification](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c030-certification.md), and
+[independent source readback and combined validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-repository-reconciliation.md).
 Formal budget preservation remains [#73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73).
 
 <a id="c031"></a>
@@ -751,7 +751,7 @@ into the full entailment Boolean. This C031 subclaim does not itself certify
 the converse C030 realization or its budget-preservation statement.
 
 **Record.** [Full statement and proof](../notes/2026-09-05-terminal-realization.md);
-[checked subclaim and semantic readback](../notes/2026-09-19-subtype-summary-bridge.md).
+[checked subclaim and semantic readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-subtype-summary-bridge.md).
 
 <a id="c032"></a>
 
@@ -776,7 +776,7 @@ complete skeleton cover and hence a decision procedure.
 **Status / scope.** `WRITTEN PROOF + REPRO`; practical solver caps retain
 `UNKNOWN`, and the result does not cover nonflat terminal graphs.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-terminal-arithmetic.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-arithmetic.md).
 
 <a id="c034"></a>
 
@@ -790,7 +790,7 @@ witness length at most four, both sharp.
 emptiness and a written normalization argument, and gives no bound for larger
 instances.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-four-state-terminal.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-four-state-terminal.md).
 
 <a id="c035"></a>
 
@@ -842,7 +842,7 @@ complete copies of the gap word, plus a prefix remainder.
 **Status / scope.** `WRITTEN PROOF + REPRO`; the gap word can still be
 arbitrarily long, and this is not a finite witness-length or decision bound.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-terminal-period-bound.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-period-bound.md).
 
 <a id="c039"></a>
 
@@ -857,7 +857,7 @@ length at most `6n+1`.
 Anderson et al.'s theorem for the forward-closed class, not a general flag
 theorem.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-source-border-anderson.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-source-border-anderson.md).
 
 <a id="c040"></a>
 
@@ -871,7 +871,7 @@ forward-closed class is decided exactly.
 **Status / scope.** `WRITTEN PROOF + REPRO`; forward closure is required, and
 resource caps preserve `UNKNOWN`.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-source-border-anderson.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-source-border-anderson.md).
 
 <a id="c041"></a>
 
@@ -888,7 +888,7 @@ The terminal `B<=k-2` candidate it originally reframed is now REFUTED; see
 [modular counterexample](../notes/2026-09-05-modular-synchronization.md).
 That refutation does not refute this word-level identity.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-terminal-budget-geometry.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-budget-geometry.md).
 
 <a id="c042"></a>
 
@@ -902,7 +902,7 @@ exactly `NO`, certified by an empty `Necessary(2,0)` automaton.
 dichotomy for cyclic residuals. The exact instance and finite certificate are
 in the linked record.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-terminal-budget-geometry.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-terminal-budget-geometry.md).
 
 <a id="c043"></a>
 
@@ -916,7 +916,7 @@ and acceptance conditions.
 note. The factors `u` and `v` remain unbounded, so this gives no finite
 automaton or decision procedure by itself.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-profile-and-fractional-power.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-profile-and-fractional-power.md).
 
 <a id="c044"></a>
 
@@ -939,7 +939,7 @@ This does not refute the equivalence or claim failure for every individual
 **Status correction (2026-09-09).** Replaces the stale larger-state OPEN
 commentary. No new proof review or evidence-level promotion is claimed.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-profile-and-fractional-power.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-profile-and-fractional-power.md).
 
 <a id="c045"></a>
 
@@ -963,7 +963,7 @@ witnesses; unconditional strict profile descent must not be inferred.
 The local proof and its recorded evidence are unchanged. This is not a new
 independent mathematical review or a full audit of every dependent use.
 
-**Record.** [Full statement and proof](../notes/2026-09-05-unbordered-gap-normalization.md).
+**Record.** [Full statement and proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-05-unbordered-gap-normalization.md).
 
 <a id="c067"></a>
 
@@ -1027,7 +1027,7 @@ F and an existentially chosen smaller compiler are now proved as [C086](#c086).
 Semantic preimage closure,
 terminal decidability and C081 remain checked and do not use the false conjunct.
 The larger replacement bound is recorded separately as [C082](#c082).
-[Exact scope, provenance and dependency correction](../notes/2026-09-20-post-c081-quantitative-integration.md).
+[Exact scope, provenance and dependency correction](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-post-c081-quantitative-integration.md).
 The original proposed statement and discovery history follow. Their candidate
 or open status records those earlier checkpoints, not the current C086 result.
 
@@ -1063,7 +1063,7 @@ for the conditional stage-5 unwind and `T_h` recurrence
 semantic-only promotion unwind and its concrete compiler corollary, which
 require no clause-weight hypothesis
 ([RankQuerySemanticUnwind.lean](../lean/Subtail/RankQuerySemanticUnwind.lean),
-[workbench pilot and separate statement readback](../notes/2026-09-19-wb-semantic-pilot.md)); and for the
+[workbench pilot and separate statement readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-wb-semantic-pilot.md)); and for the
 stage-6 semantic foundation and executable normalized satisfiability
 ([CanonicalModel.lean](../lean/Subtail/CanonicalModel.lean),
 [StackReachability.lean](../lean/Subtail/StackReachability.lean)). Also
@@ -1078,13 +1078,13 @@ readback only). On September 19 the full terminal decision subclaim is also
 `preimage I RankQueryCoverage.budget`. Witness reversal, safe milestone chains,
 finishing and executable boundary tests are included. This direct decision
 does not require the numerical weight contract.
-[Assembly, semantic readback and validation](../notes/2026-09-19-terminal-rank-decision.md).
+[Assembly, semantic readback and validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-terminal-rank-decision.md).
 
 Also `LEAN` (2026-09-19): the explicit finite `SummaryAutomaton` instance,
 ordered-cut/forced-root/prefix-denial characterization, exact same-word
 `witness_iff_separation`, arbitrary-tree `not_entails_iff_witness`, and
 all-state strong absorption. The executable construction retains UNSAT as a
-Bad bit. [Bridge proof and independent readback](../notes/2026-09-19-subtype-summary-bridge.md).
+Bad bit. [Bridge proof and independent readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-subtype-summary-bridge.md).
 
 The original clause-weight conjunct of `ClosureFor` for the concrete compiler
 is now refuted, as recorded in the correction above. The original F alone,
@@ -1107,7 +1107,7 @@ fixtures, which is not negative evidence. No polynomial, elementary or
 practical bound is claimed. A prior-work audit found no source supplying this
 closure and requires comparison with the failed invariant of Schubert's
 withdrawn 2021 Lemma 5.5 before any methodological-independence claim
-([novelty matrix](../notes/prior-work/novelty-matrix.md)). The exact review
+([novelty matrix](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/novelty-matrix.md)). The exact review
 target is stage 4: Lemma 4 and Sections 5–7 of the candidate proof, Sections
 3–5 of the closure note, now also readable as the pinned `ClosureFor`.
 This historical quantitative bundle is not accepted; C081 records the
@@ -1123,23 +1123,23 @@ F(k) was unresolved at that checkpoint and is now proved as C086; its old
 universal concrete-clause weight estimate remains refuted. C082 supplies a
 separate sufficient recurrence.
 
-**Evidence.** [Candidate proof](../notes/2026-09-15-candidate-rank-query-decision.md),
+**Evidence.** [Candidate proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-15-candidate-rank-query-decision.md),
 [closure proof and bound](../notes/2026-09-17-rank-query-closure-audit.md),
-[closure review](../notes/2026-09-17-rank-query-independent-review.md),
-[bridge review](../notes/2026-09-17-semantic-bridge-independent-review.md),
+[closure review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-17-rank-query-independent-review.md),
+[bridge review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-17-semantic-bridge-independent-review.md),
 [compiler](../experiments/rank_preimage.py),
 [compiler checks](../experiments/check_rank_preimage.py),
 [separate fixed-reference oracle](../experiments/rank_frontier_oracle.py),
 [results](../results/rank-preimage.json),
 [review results](../results/rank-closure-review.json),
-[candidate record](RANK_QUERY_CANDIDATE.md),
-[compiler record](RANK_QUERY_COMPILER.md),
-[prerequisites and failed quotients](RANK_ATTEMPT.md),
-[referee brief](../notes/2026-09-18-closure-lemma-referee-brief.md),
-[Lean statement readback](../notes/2026-09-18-lean-rank-query-statement.md),
-[Lean compiler note](../notes/2026-09-18-lean-rank-compiler.md),
-[adversarial fixtures](../notes/2026-09-18-closure-fixtures.md),
-[prior-work dossier](../notes/prior-work/README.md).
+[candidate record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/RANK_QUERY_CANDIDATE.md),
+[compiler record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/RANK_QUERY_COMPILER.md),
+[prerequisites and failed quotients](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/research/RANK_ATTEMPT.md),
+[referee brief](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-closure-lemma-referee-brief.md),
+[Lean statement readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-lean-rank-query-statement.md),
+[Lean compiler note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-lean-rank-compiler.md),
+[adversarial fixtures](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-18-closure-fixtures.md),
+[prior-work dossier](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/README.md).
 Allocated 2026-09-18 by an integrator session (issue #25); the allocation is
 navigation, not a review.
 
@@ -1186,8 +1186,8 @@ length plus one gives a total computable source-visit bound. This corollary
 is ordinary mathematics, not a new Lean declaration or the proposed F(k).
 
 **Evidence.** [Executable and theorem](../lean/Subtail/EntailmentDecision.lean),
-[complete proof and exact validation record](../notes/2026-09-19-entailment-decision.md),
-[independent semantic readback](../notes/2026-09-19-entailment-decision-independent-readback.md),
+[complete proof and exact validation record](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-entailment-decision.md),
+[independent semantic readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-entailment-decision-independent-readback.md),
 [normalization model transfer](../lean/Subtail/ExpressionNormalization.lean),
 [dependency audit](../scripts/check_entailment_decision.py),
 [E052 native coverage and limits](../experiments/README.md#e052),
@@ -1205,7 +1205,7 @@ finite-tree entailment are outside its semantics.
 the original full-input Boolean; `entailsCheckLazy_correct` retains the exact
 C081 semantics. The global safe-reference gate skips a query construction only
 when its candidate scan cannot succeed. The old core is unchanged.
-[Proof, independent boundary review and native evidence](../notes/2026-09-20-c081-solver.md)
+[Proof, independent boundary review and native evidence](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-c081-solver.md)
 record build/kernel/runtime checks and E054. This is an evaluation improvement,
 not a stronger decision theorem. The capped Python interface and certificate
 checker have separate trust boundaries; remaining timeouts stay UNKNOWN.
@@ -1217,7 +1217,7 @@ infinite-witness Boolean, leaving the summary construction and terminal branch
 unchanged. `EntailmentPrepared.entailsCheck_correct` composes it into the
 existing arbitrary-tree endpoint with no new assumption. Raw measurements
 invoke the raw function directly; they do not use frontend shortcuts.
-[Proof and execution boundary](../notes/2026-09-20-raw-backend-readback.md).
+[Proof and execution boundary](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-backend-readback.md).
 
 **Equivalent cached summary construction (September 20).**
 `SummaryInstanceCached.summaryInstance_eq` proves literal equality of the
@@ -1227,7 +1227,7 @@ flag. It requires the exact constraint System and a correct cache.
 its raw and original-expression correctness theorems add no caller hypothesis.
 The refinement reuses relation tables and decoded states, retaining the
 reference state enumeration and complete decisions.
-[Ordinary argument, checked declarations and bounded measurements](../notes/2026-09-20-raw-summary-readback.md).
+[Ordinary argument, checked declarations and bounded measurements](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-raw-summary-readback.md).
 This is an implementation refinement of C081, not a new bound or signature.
 
 <a id="c082"></a>
@@ -1259,12 +1259,12 @@ retains shared assignments and all observations, then promotion multiplies
 the length budget. The original qualitative decision supplies the finishing
 case; there is no circular use of this new length bound in that decision.
 
-**Evidence.** [Detailed ordinary proof/readback and fresh validation](../notes/2026-09-20-post-c081-quantitative-integration.md),
-[independent review](../notes/2026-09-20-c080-quantitative-independent-readback.md),
+**Evidence.** [Detailed ordinary proof/readback and fresh validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-post-c081-quantitative-integration.md),
+[independent review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-c080-quantitative-independent-readback.md),
 [weight source](../lean/Subtail/RankQueryWeightBound.lean),
 [length source](../lean/Subtail/RankQueryLengthBound.lean),
 [old-contract counterexample](../lean/Subtail/RankQueryWeightCounterexample.lean),
-[combined build/kernel/runtime audit](../results/rank-weight-integration.json).
+[combined build/kernel/runtime audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/rank-weight-integration.json).
 All 87 new declaration audits and the unchanged default core pass at
 `7525724b3c86b6a9dbe0a7f62b062a9b8697a97c`; runtime definitions are choice-free.
 
@@ -1336,7 +1336,7 @@ readback and native/instance-proof regression evidence. Source originated at
 `7a3bcd3148d7b0c2e706c8e21593ab0bcc9d4dc3` and is integrated unchanged.
 [Source](../lean/Subtail/RegularTreeCertificate.lean),
 [ordinary construction and exact validation record](../notes/2026-09-20-regular-countermodels.md),
-[separate readback](../notes/2026-09-20-regular-countermodels-readback.md),
+[separate readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-regular-countermodels-readback.md),
 [reproduction driver](../scripts/check_regular_certificate.py).
 
 **Limits.** The complete canonical NFA extractor and its termination argument
@@ -1405,7 +1405,7 @@ uniform over initial controls; because there are finitely many controls, this
 agrees with infiniteness of at least one language L(q,m).
 
 **Evidence.** [Ordinary proof and finite construction](../notes/2026-09-20-finite-tree-reduction.md),
-[semantic/source readback](../notes/2026-09-20-finite-tree-readback.md),
+[semantic/source readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-tree-readback.md),
 [Lean module](../lean/Subtail/FiniteTreeReduction.lean),
 [build/kernel/runtime/CLI driver](../scripts/check_finite_tree_reduction.py),
 [receipt](../results/finite-trees.json), [E056](../experiments/README.md#e056).
@@ -1415,7 +1415,7 @@ remain separate in the receipt.
 
 The later [executable bridge](../lean/Subtail/FiniteTreeDecision.lean),
 [acyclic path bound](../lean/Subtail/PopAcyclic.lean),
-[independent readback](../notes/2026-09-20-finite-tree-decision-readback.md),
+[independent readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-tree-decision-readback.md),
 [new checker](../scripts/check_finite_tree_decision.py) and
 [E057 receipt](../results/finite-tree-decision.json) supersede the earlier
 classifier gap. The CLI now uses the Lean naming construction and decision;
@@ -1423,8 +1423,8 @@ the separate Python growth implementation is diagnostic only.
 
 The [paper's Theorem 1.2 and Section 13](../output/pdf/subtail-paper.pdf#page=27)
 now present the full ordinary argument. The [declaration map](../paper/lean-map.md)
-preserves both proof revisions, and the [revision readback](../notes/2026-09-20-finite-paper-readback.md)
-records the checked correspondence and example. The [finite literature review](../notes/prior-work/finite-tree-comparison-2026-09-20.md)
+preserves both proof revisions, and the [revision readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-paper-readback.md)
+records the checked correspondence and example. The [finite literature review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/finite-tree-comparison-2026-09-20.md)
 does not change this claim's mathematical status or establish novelty.
 
 **Limits.** JSON parsing/emission and countermodel extraction remain Python;
@@ -1471,10 +1471,10 @@ under one common assignment and extension. The F bridge extracts an actual
 retained diagram and applies bounded joint reconstruction; it does not infer
 a length bound from clause weight alone.
 
-**Evidence.** [Compiler proof and checker](../notes/2026-09-20-smaller-compiler-astra.md),
+**Evidence.** [Compiler proof and checker](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-smaller-compiler-astra.md),
 [F proof and alternative route](../notes/2026-09-20-f-only-astra.md),
-[independent submission review](../notes/2026-09-20-submission-review.md),
-[combined-tree integration and exact validation](../notes/2026-09-20-original-bounds-integration.md),
+[independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
+[combined-tree integration and exact validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-original-bounds-integration.md),
 [continuing build/kernel/axiom/native check](../scripts/check_original_bounds.py).
 The checked composition uses the smaller compiler. The separate FinishPlus
 ordinary route has selected checked lemmas, not a second complete Lean composition.
@@ -1508,10 +1508,10 @@ countervaluation for all states and a separating address c(word)1. Epsilon
 edges, empty words and logspace output are included in the proof.
 
 **Evidence.** [Ordinary reduction and preserved failed repairs](../notes/2026-09-20-hr-topfree-transfer-70.md),
-[primary-source and independent submission review](../notes/2026-09-20-submission-review.md),
+[primary-source and independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
 [paper Theorem 12.3](../output/pdf/subtail-paper.pdf#page=25),
 [E063 corpus](../results/hr-topfree-transfer-70.json),
-[combined integration and fresh checks](../notes/2026-09-20-hardness-top-integration.md).
+[combined integration and fresh checks](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-hardness-top-integration.md).
 Henglein–Rehof 1998 Section 4 supplies the PSPACE-hard CLOSED-UNIV source
 problem; its source/domain audit is recorded separately from the new transfer.
 
@@ -1535,7 +1535,7 @@ premises entail every query.
 
 **Status.** Lean checks the [labelled-tree theorem](../lean/Subtail/TLCA16.lean)
 and the [finite expression compiler](../lean/Subtail/ExplicitTopDecision.lean).
-See the [statement comparison and review](../reviews/2026-12-13.md).
+See the [statement comparison and review](../paper/review.md).
 
 Totalized observations give P=non-bottom and H=top, with Q=complement(H).
 Trees correspond to prefix-closed P,Q covering all words. Subtyping is forward
@@ -1556,13 +1556,13 @@ predicate-language claims. No regularity, decidable membership, witness cap
 or caller lifting lemma is assumed. The language module imports only Std;
 its 29 explicit declarations receive build, kernel and dependency audits.
 
-**Evidence.** [Full ordinary construction](../notes/2026-09-20-explicit-top-dual-projection.md),
-[independent submission review](../notes/2026-09-20-submission-review.md),
+**Evidence.** [Full ordinary construction](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-explicit-top-dual-projection.md),
+[independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
 [paper Section 14](../output/pdf/subtail-paper.pdf#page=29),
 [selective Lean core](../lean/Subtail/ExplicitTopDualProjection.lean),
 [continuing audit](../scripts/check_explicit_top.py),
 [E064 finite corpus](../results/explicit-top-dual-projection.json),
-[combined validation](../notes/2026-09-20-hardness-top-integration.md).
+[combined validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-hardness-top-integration.md).
 
 **Limits.** The JSON interface accepts the bottom/product fragment.
 A preserved separating word is a totalized
@@ -1590,10 +1590,10 @@ the infinite-continuation case; C031 terminalization and C030 realization
 handle the remaining case. All target valuations are covered, not only encoded
 ones. C081 then gives decidability for the source domain.
 
-**Evidence.** [Ordinary construction and failed homomorphism](../notes/2026-09-20-ternary-transfer.md),
-[accepted submission readback](../notes/2026-09-20-submission-review.md),
+**Evidence.** [Ordinary construction and failed homomorphism](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-ternary-transfer.md),
+[accepted submission readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
 [E065](../experiments/README.md#e065), and
-[publication integration](../notes/2026-09-21-publication-candidate.md).
+[publication integration](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-21-publication-candidate.md).
 
 **Limits.** No polynomial preprocessing bound, homomorphic expression encoding,
 finite-tree transfer, complete implemented translator or new generalized Lean
@@ -1626,10 +1626,10 @@ interval give coverage and reconstruction. The exact relational surgery,
 finite tables and unique-End colour conditions are hypotheses. The note also
 proves a bounded-portal variant with its fixed attachment interface.
 
-**Evidence.** [Schema, construction, counterexamples and source comparison](../notes/2026-09-20-standalone-first-return-astra.md),
-[accepted submission readback](../notes/2026-09-20-submission-review.md),
+**Evidence.** [Schema, construction, counterexamples and source comparison](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-standalone-first-return-astra.md),
+[accepted submission readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
 [E066](../experiments/README.md#e066), and
-[publication integration](../notes/2026-09-21-publication-candidate.md).
+[publication integration](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-21-publication-candidate.md).
 
 **Limits.** This is an ordinary graph theorem, not an implemented generic
 compiler, a new generalized Lean theorem or an arbitrary graph transformation
@@ -1657,10 +1657,10 @@ need not exist. These are different assertions: the node-inclusion least
 closure does exist. The finite obstructions also apply to regular and finite
 valuation domains.
 
-**Evidence.** [Exact order, guarded closure and counterexamples](../notes/2026-09-20-function-only-transfer.md),
-[accepted submission readback](../notes/2026-09-20-submission-review.md),
+**Evidence.** [Exact order, guarded closure and counterexamples](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-function-only-transfer.md),
+[accepted submission readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
 [E067](../experiments/README.md#e067), and
-[publication integration](../notes/2026-09-21-publication-candidate.md).
+[publication integration](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-21-publication-candidate.md).
 
 **Limits.** Neither decidability nor undecidability of function-only entailment
 is proved. The obstruction does not exclude other reductions, and semantic

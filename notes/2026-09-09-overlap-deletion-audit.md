@@ -10,7 +10,7 @@ Lean-checked. No unrestricted or single-source decision theorem is claimed.**
 
 ## 1. The precise error
 
-The [paired-overlap note](2026-09-09-paired-overlap-pumping.md) correctly observes
+The [paired-overlap note](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-09-paired-overlap-pumping.md) correctly observes
 that deleting two disjoint state loops preserves acceptance. Its additional
 assertion that aligned deletions preserve two OVERLAPPING equal occurrences
 is false. Physical disjointness of the deleted intervals is not disjointness

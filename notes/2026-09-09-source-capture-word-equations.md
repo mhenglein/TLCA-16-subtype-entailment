@@ -448,5 +448,5 @@ The source-capture formula treats all targets on the same word and therefore
 does not use that subtraction. It does not supply the counting method's explicit
 bound. The guarded-order solver and its terminal-anchor obstruction are also
 retained; no independent re-certification of those proofs is claimed here.
-See [one-flag counting](../research/ONE_FLAG_COUNTING.md) and
+See [one-flag counting](../research/ledgers/ONE_FLAG_COUNTING.md) and
 [the parallel order-cover route](../research/ORDER_COVER_ROUTE.md).
