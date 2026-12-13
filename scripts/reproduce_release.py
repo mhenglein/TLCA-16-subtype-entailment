@@ -190,6 +190,7 @@ def main():
             "+Subtail.EntailmentPrepared", "+Subtail.FiniteTreeDecision",
             "+Subtail.RegularTreeCertificate", "+Subtail.TerminalRealizationAudit",
             "+Subtail.TerminalDecisionLazy"], lean=True, cap=2400)
+        run("explicit_top_examples", ["lake", "env", "lean", "Examples16.lean"], lean=True)
         run("default_core", [py, "scripts/check_lean.py"], cap=1200)
         run("normalization_kernel", ["lake", "env", "leanchecker", "Subtail.ExpressionNormalizationAudit"], lean=True)
         for name, script, options in [

@@ -1,19 +1,5 @@
 name: Lean
 
-# CI diet (2026-09-19, #37): the seven per-module Lean workflows are folded
-# into ONE job that builds the library once (with a cached .lake), replays the
-# whole library through the kernel, and then runs every per-module axiom
-# audit, native/literal regression and scripts/check_lean.py exactly as the
-# separate workflows did. Nothing checked has been removed; it now runs once
-# per commit instead of up to eight times. The stage-4b enumeration and
-# coverage modules (#28) are audited here as well; the former isolated
-# lean-rank-enumeration.yml was folded in on 2026-09-19.
-#
-# Triggers: pushes to main and pull requests, only when Lean sources, their
-# Python differential checkers or their recorded results change. Branch pushes
-# do not run this workflow: open a DRAFT pull request to get CI on a branch
-# (each push then runs once, not twice).
-
 on:
   push:
     branches: [main]
@@ -161,8 +147,13 @@ jobs:
           lake env leanchecker Subtail.RankWitnessReference
           lake env leanchecker Subtail.RankQueryDecision
           lake env leanchecker Subtail.ExpressionNormalizationAudit
-      - name: Reject unfinished proof placeholders in the unwind module
-        run: "! grep -R -nE '\\bsorry\\b|sorryAx|axiom ' lean/Subtail/RankQueryUnwind.lean"
+      - name: Exercise explicit top and reject incomplete proofs
+        working-directory: lean
+        run: |
+          lake env lean Examples16.lean
+          if grep -nE '\b(sorry|sorryAx|admit|native_decide|implemented_by)\b|^[[:space:]]*(axiom|opaque|unsafe)[[:space:]]' Subtail/*.lean *.lean; then
+            exit 1
+          fi
       - name: Audit terminal border proof dependencies (13 declarations)
         run: |
           mkdir -p tmp

@@ -46,9 +46,9 @@ selection:
 
 | Refuted target | Record | Consequence |
 |---|---|---|
-| Polynomial witness/budget bounds; `k-2` budgets; strict profile descent | [modular synchronisation](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-05-modular-synchronization.md) (scientific branch), Q002/Q003 | any bound must be at least `2^(Omega(sqrt k))`; simple descent arguments cannot work |
+| Polynomial witness/budget bounds; `k-2` budgets; strict profile descent | [modular synchronisation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-05-modular-synchronization.md) (scientific branch), Q002/Q003 | any bound must be at least `2^(Omega(sqrt k))`; simple descent arguments cannot work |
 | Constant number of simultaneous loop deletions | same scientific-branch note | pumping must be *synchronised* across unboundedly many positions |
-| Completeness of Necessary-budget emptiness as a NO method | [five-state all-budget NO instance](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-06-delimited-convolution.md) (scientific branch) | the NO side needs a genuinely different certificate |
+| Completeness of Necessary-budget emptiness as a NO method | [five-state all-budget NO instance](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-06-delimited-convolution.md) (scientific branch) | the NO side needs a genuinely different certificate |
 | Flat edge restrictions; equal-state loop deletion; regular witness languages | C035, C019, C032 | witness sets are not regular, not CF (three equal blocks), and not covered by flat skeletons |
 | Identifying suffixes by transition action / profile | recurrent-residual note | any finite quotient must keep shared word parameters |
 
@@ -72,7 +72,7 @@ exactly (C039/C040).
    technique is known; generic backreference-universality results do not
    transfer, and the special shape (the copied factor is the *suffix*) is
    exactly what a reduction would have to exploit.
-3. **Undecidability.** Equality of blocks is expressible ([whole-word synchronisation](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-05-word-synchronization.md), scientific branch), giving
+3. **Undecidability.** Equality of blocks is expressible ([whole-word synchronisation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-05-word-synchronization.md), scientific branch), giving
    PSPACE-hardness, but every attempt to express a *transformation* between
    distant blocks fails because all comparisons are between a factor and a
    suffix of the *same* word at equal remaining length once a delimiter is

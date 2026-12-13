@@ -1,15 +1,12 @@
-# Post-C081 programme
+# Post-C081 programme (September 2026 archive)
 
-**21 September current checkpoint:** the [publication integration](../notes/2026-09-21-publication-candidate.md)
-records five released contributions, the frozen-paper review and expanded fresh
-reproduction. C089–C091 are ordinary companion results with separate limits.
-The #68 producer remains explicitly deferred pending handoff. The
-[completion map](COMPLETION.md) separates remaining research from owner-deferred
-release metadata. Older dated plans below preserve history, not new assignments.
+For current results see [STATE](../STATE.md). The [checked explicit-top decision](claims.md#c088)
+supersedes the earlier compiler and formalization tasks below.
 
-Started: 2026-09-19. Updated: 2026-09-20. Owner: Marcus. Coordination: [#53](https://github.com/mhenglein/subtail/issues/53), integration [#37](https://github.com/mhenglein/subtail/issues/37).
+
+Started: 2026-09-19. Updated: 2026-09-20. Owner: Marcus. Coordination: [#53](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/53), integration [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37).
 Current remaining-work map: [COMPLETION.md](COMPLETION.md), tracked in
-[#63](https://github.com/mhenglein/subtail/issues/63). The table below records
+[#63](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63). The table below records
 the original programme checkpoint; later completed finite/solver results and
 new release gates are summarized in that current map.
 

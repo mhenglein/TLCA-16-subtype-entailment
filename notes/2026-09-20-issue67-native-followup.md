@@ -187,14 +187,14 @@ This correction is not a solver optimization or a matched resource benchmark.
 ## Final native execution: exact result and resources
 
 Tested source: `63b6edc4ff58287b49dec25b24137e1c706513e2`.
-GitHub Actions [run 35522442916](https://github.com/mhenglein/subtail/actions/runs/35522442916),
+GitHub Actions [run 35522442916](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35522442916),
 job106108739428, completed successfully on 20 September 2026 at 16:22 UTC.
 The [compact native receipt](../results/issue67-native/native-receipt.json)
 transcribes the completed job log, including every case input/hash, observed
 fields, user/system CPU, wall time and both memory measurements. It is not
 represented as a downloaded copy of the original artifact.
 
-The original unmodified reports are [artifact10608662760](https://github.com/mhenglein/subtail/actions/runs/35522442916/artifacts/10608662760),
+The original unmodified reports are [artifact10608662760](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35522442916/artifacts/10608662760),
 17706 bytes, SHA-256
 `317ee6bab8239b9500e29dd2d022c0582925f39fe9e47280aa624987ef5c9e46`.
 They contain the complete source-hash manifest, runtime binary/environment

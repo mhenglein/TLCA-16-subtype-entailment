@@ -1,7 +1,11 @@
-# Completion checklist
+# Completion checklist (September 2026 archive)
 
-Updated: 2026-09-21. Owner: Marcus. Completion tracker: [#63](https://github.com/mhenglein/subtail/issues/63).
-Integration and scope claims stay in [#37](https://github.com/mhenglein/subtail/issues/37).
+For current results see [STATE](../STATE.md). The [checked explicit-top decision](claims.md#c088)
+supersedes the earlier compiler and formalization tasks below.
+
+
+Updated: 2026-09-21. Owner: Marcus. Completion tracker: [#63](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63).
+Integration and scope claims stay in [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37).
 This document maps remaining deliverables to issues; mathematical status remains
 in [STATE](../STATE.md) and the [claim ledger](claims.md). Issue creation assigns
 no worker, changes no workstream owner and reserves no path.
@@ -42,8 +46,8 @@ on every input, a complete formal explicit-top implementation, or other signatur
 
 | Order | Remaining deliverable | Acceptance | Issue |
 |---|---|---|---|
-| 1 | Frozen-paper mathematical and contribution review | Complete whole-manuscript agent readback, contribution/source comparison, declaration map and 35-page visual inspection; exact scope in the receipt | [#79](https://github.com/mhenglein/subtail/issues/79); earlier [#64](https://github.com/mhenglein/subtail/issues/64) preserved |
-| 2 | Reproducible release | 27 fresh-clone run gates PASS, 14 native strict cases PASS and six diagnostic UNKNOWN; final metadata/public checkpoint owner-deferred | [#65](https://github.com/mhenglein/subtail/issues/65) |
+| 1 | Frozen-paper mathematical and contribution review | Complete whole-manuscript agent readback, contribution/source comparison, declaration map and 35-page visual inspection; exact scope in the receipt | [#79](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/79); earlier [#64](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/64) preserved |
+| 2 | Reproducible release | 27 fresh-clone run gates PASS, 14 native strict cases PASS and six diagnostic UNKNOWN; final metadata/public checkpoint owner-deferred | [#65](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/65) |
 
 The proof milestone is complete. A paper/artifact release is done when both
 rows are complete at one recorded revision. The release can state the current
@@ -66,13 +70,13 @@ and the issue comments; this record grants no overlapping write scope.
 
 | Priority | Exact remaining question | Completion evidence | Issue |
 |---|---|---|---|
-| Next practical | Reduce six-variable raw summary cost | Profile first, prove refinement, retain existing regressions; target completion at unchanged caps | [#66](https://github.com/mhenglein/subtail/issues/66) |
-| Next validation | Exercise terminal promotion and shared generators | Independently justified branch-covering fixtures; exact small exhaustion, capped stress marked UNKNOWN | [#67](https://github.com/mhenglein/subtail/issues/67) |
-| Verification hardening | Check the complete countermodel producer | Executable construction and completeness proof; finite certificate boundary and JSON trust boundary stated | [#68](https://github.com/mhenglein/subtail/issues/68) |
-| Complexity | Tighten the upper bound/classification after C087 PSPACE hardness | Explicit encoding, tree domain and resource accounting; prove every literature transfer | [#70](https://github.com/mhenglein/subtail/issues/70) |
-| Completed new signature | Explicit top: C088 ordinary decision and checked language core | Full ordinary theorem reviewed and integrated; complete expression-level formalization and solver exposure are separate follow-up proposals | [#71](https://github.com/mhenglein/subtail/issues/71) |
-| Other consequences | Arity, constructor labels, variance and automata results | One exact reviewed transfer/result at a time; separate semantic obligations | [#72](https://github.com/mhenglein/subtail/issues/72) |
-| Optional converse certification | Formal C030 budget preservation | Connect the exact ordinary budget statement to checked declarations and differential evidence | [#73](https://github.com/mhenglein/subtail/issues/73) |
+| Next practical | Reduce six-variable raw summary cost | Profile first, prove refinement, retain existing regressions; target completion at unchanged caps | [#66](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/66) |
+| Next validation | Exercise terminal promotion and shared generators | Independently justified branch-covering fixtures; exact small exhaustion, capped stress marked UNKNOWN | [#67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67) |
+| Verification hardening | Check the complete countermodel producer | Executable construction and completeness proof; finite certificate boundary and JSON trust boundary stated | [#68](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) |
+| Complexity | Tighten the upper bound/classification after C087 PSPACE hardness | Explicit encoding, tree domain and resource accounting; prove every literature transfer | [#70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) |
+| Completed new signature | Explicit top: C088 ordinary decision and checked language core | Full ordinary theorem reviewed and integrated; complete expression-level formalization and solver exposure are separate follow-up proposals | [#71](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/71) |
+| Other consequences | Arity, constructor labels, variance and automata results | One exact reviewed transfer/result at a time; separate semantic obligations | [#72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) |
+| Optional converse certification | Formal C030 budget preservation | Connect the exact ordinary budget statement to checked declarations and differential evidence | [#73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73) |
 
 Current bounded dispositions: #66 diagnostics, C089 fixed arity, C090 graph-only
 preimages, C091 variance analysis and #67 native diagnostics are integrated in
@@ -95,14 +99,14 @@ calling that larger programme complete.
 
 | Old item | Disposition | Remaining scope |
 |---|---|---|
-| #23 semantic bridge review | Completed by integrated bridge contracts and final C081 readback | Final manuscript acceptance in [#64](https://github.com/mhenglein/subtail/issues/64) |
-| #28 forward closure | Checked and integrated | New stress coverage in [#67](https://github.com/mhenglein/subtail/issues/67), no reopened proof gap |
-| #32 adversarial fixtures | Superseded after partial bounded coverage; preserve caps and original results | Uncompleted multi-atom/stress scope in [#67](https://github.com/mhenglein/subtail/issues/67) |
-| #33 cross-session readback | Completed for C081; later C082 review recorded separately | Final manuscript/contribution acceptance in [#64](https://github.com/mhenglein/subtail/issues/64) |
+| #23 semantic bridge review | Completed by integrated bridge contracts and final C081 readback | Final manuscript acceptance in [#64](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/64) |
+| #28 forward closure | Checked and integrated | New stress coverage in [#67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67), no reopened proof gap |
+| #32 adversarial fixtures | Superseded after partial bounded coverage; preserve caps and original results | Uncompleted multi-atom/stress scope in [#67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67) |
+| #33 cross-session readback | Completed for C081; later C082 review recorded separately | Final manuscript/contribution acceptance in [#64](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/64) |
 | #30 and #34 quantitative stage trackers | Superseded by C081/C082/C086 | Original F/smaller-compiler obligations completed in #69; practical and tight complexity remain separate |
 | PRs #44/#45 | Historical semantic and normalization advisories retained with current-status notices | No new proof claim from merging prose |
 | PR #47 | Original counterexample, checker and replacement proof retained; C082 and C086 are distinct later results | No surviving original-F/smaller-compiler obligation; no practical runtime claim |
-| PR #51 | Independent C030 source readback, fresh combined-tree validation and continued CI coverage | [#73](https://github.com/mhenglein/subtail/issues/73) |
+| PR #51 | Independent C030 source readback, fresh combined-tree validation and continued CI coverage | [#73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73) |
 
 [Reconciliation evidence and exact source heads](../notes/2026-09-20-repository-reconciliation.md).
 The standing coordination issue #37 remains open for future leases; it is not
@@ -122,7 +126,7 @@ variance and native diagnostic submissions. The reviewed producer remains
 deferred pending handoff. See the current disposition above.
 
 
-## Current technical publication checkpoint
+## September publication checkpoint
 
 The [September 21 record](../notes/2026-09-21-publication-candidate.md) separates
 whole-paper agent review, primary-source comparison, visual inspection and fresh

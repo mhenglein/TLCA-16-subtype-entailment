@@ -82,7 +82,7 @@ direction and gives an upper bound only for inputs without bottom constants.
 A separate researcher derived the two directions from the exact variable-only
 problem, checked the finite countervaluation, reflexive/empty-edge cases and
 logspace translation, and reported no obstruction.
-[Exact argument and released scope](https://github.com/mhenglein/subtail/issues/53#issuecomment-5746374079).
+[Exact argument and released scope](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/53#issuecomment-5746374079).
 The imported standard NL theorem was checked separately against the primary
 source above. No Lean build, bounded graph census or timing test is claimed;
 the argument covers all finite input graphs.

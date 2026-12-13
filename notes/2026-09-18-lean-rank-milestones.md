@@ -105,7 +105,7 @@ The exact source blob `8cefde96f871d0f9c1389529e520f8e77742fabb` at commit
 `0a8883dff181664ea3aa480055db479c1d1158cd` passed the pinned Lean 4.33.1 build,
 bundled kernel replay, all 32 new public declaration dependency audits, and the
 existing `scripts/check_lean.py` suite with its recorded output unchanged.
-The [checked run](https://github.com/mhenglein/subtail/actions/runs/35308545464)
+The [checked run](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35308545464)
 is an actual completed GitHub Actions execution. The check rejects research
 axioms, unfinished-proof axioms and native-evaluation axioms; runtime definitions
 also reject Classical.choice. Logical axioms permitted by the repository's

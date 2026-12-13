@@ -74,8 +74,8 @@ define normalized finite entailment, name every graph edge class, identify
 contraposition, qualify the balanced relation and normalize the example, and
 give the exact map count. All were applied and rechecked at `a3453ed`.
 
-- [Draft review](https://github.com/mhenglein/subtail/issues/59#issuecomment-5747949861)
-- [Correction check and scope release](https://github.com/mhenglein/subtail/issues/59#issuecomment-5747968661)
+- [Draft review](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/59#issuecomment-5747949861)
+- [Correction check and scope release](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/59#issuecomment-5747968661)
 
 The reader previously authored `PopAcyclic`: this is a separate review of the
 parent's exposition and its source correspondence, not blind independent
@@ -90,8 +90,8 @@ Its two final wording suggestions were applied in the dated comparison note.
 The older HR98 access limitation is visibly corrected without changing the
 historical note. No priority, full-input PSPACE or non-subsumption theorem is
 inferred. [Dossier](prior-work/finite-tree-comparison-2026-09-20.md),
-[primary review](https://github.com/mhenglein/subtail/issues/59#issuecomment-5747928334),
-[integration review and release](https://github.com/mhenglein/subtail/issues/59#issuecomment-5747968663).
+[primary review](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/59#issuecomment-5747928334),
+[integration review and release](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/59#issuecomment-5747968663).
 
 ## Reproduction evidence
 

@@ -44,14 +44,8 @@ are integrity/reproducibility evidence, not mathematical refereeing.
 
 ## Shared-state integration
 
-[The additive integration script](../scripts/integrate_recovered_research.py)
-adds dated pointers to STATE, both approach histories, their evidence lists,
-and the experiment index. It preserves existing owners, statuses, next steps,
-unrelated evidence, and all earlier work. It is idempotent and has no Git writes.
-The dedicated recovery workflow runs the replays and normal index checks first;
-only the specially tagged recovery commit can activate its one-time metadata
-publication step. That step uses a normal fast-forward push, never force.
-Ordinary later changes run the read-only replay job only.
+The [original integration script](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/7df2216127d065e952e6b639a4074608df78ba7c/scripts/integrate_recovered_research.py)
+added pointers to the shared records. The workflow retains its read-only replays.
 
 The full source for the separately named `synchronized_tail.py` companion is
 not imported by this recovery: it was not in either saved archive. The distinct

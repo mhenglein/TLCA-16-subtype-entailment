@@ -15,7 +15,7 @@ Candidate branch: `codex/publication-candidate-20260921`.
 | #74 / PR #75, function-only analysis | `4ed2fb67458f37b286740a325d91404bb22b58f0` | C091 ordinary characterization and precise nonadditivity obstruction; general function entailment stays open. |
 | #72, fixed positive arity | `3fca2e8bf8a0036469867cb528b3ff96b9d9eb96` | C089 ordinary computable reduction and E065 components; no polynomial or finite-tree transfer claim. |
 | #67, native terminal diagnostics | `3135cd075e8ce31292fa609d3e9b3a80b2b9bb35` | Reviewed diagnostic follow-up to E061; strict correctness cases and capped stress remain distinct. |
-| #68, checked producer core | `049aa110cf13688d4058b1cbecf80aa0fc3a7fb6` | Reviewed contribution deferred: the author has not supplied the promised final source handoff. Branch preserved; [request](https://github.com/mhenglein/subtail/issues/68#issuecomment-5754530885) remains explicit. |
+| #68, checked producer core | `049aa110cf13688d4058b1cbecf80aa0fc3a7fb6` | Reviewed contribution deferred: the author has not supplied the promised final source handoff. Branch preserved; [request](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68#issuecomment-5754530885) remains explicit. |
 
 The first five contributions have ancestry-preserving merges. Their ordinary
 proof text and corpora remain unchanged; current-status banners link the older
@@ -139,7 +139,7 @@ All proof code, scripts, tests and render inputs/PDF remain byte-identical to
 the freshly checked tree. Final paper/index checks are rerun on the combined record.
 The full fresh run is attributed to its actual revision, not a later commit
 that adds its receipt. Published-main/PR/CI readback and final lease release are
-recorded in [#37](https://github.com/mhenglein/subtail/issues/37). No final release tag, license grant, author attribution, public
+recorded in [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37). No final release tag, license grant, author attribution, public
 visibility change, branch retirement or external invitation is authorized or
 performed by these steps. Older worktrees, stashes and unknown author-local
 changes are neither modified nor claimed fully inventoried.

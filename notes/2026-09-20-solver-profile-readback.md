@@ -33,7 +33,7 @@ blobs and old benchmark receipts are retained unchanged.
 A separate read-only reviewer inspected the exact module and ordinary argument
 at `e3d581d`, including the dependent record equality, all branch conditions,
 seeds, candidate order, complete fallback and runtime sharing intent. The
-[readback in #60](https://github.com/mhenglein/subtail/issues/60#issuecomment-5748135912)
+[readback in #60](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/60#issuecomment-5748135912)
 found no semantic blocker. It is a review of the supplied implementation, not
 blind rediscovery of C081. The reviewer ran no native build or benchmark.
 
@@ -116,12 +116,12 @@ python3 scripts/check_lean.py
 
 Final local checks pass: 68 focused Python tests, the 18-approach/164-record
 research index, paper source/map checks and the diff guard. The final
-[harness/CI review](https://github.com/mhenglein/subtail/issues/60#issuecomment-5748223410)
+[harness/CI review](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/60#issuecomment-5748223410)
 confirmed exact fixture identity and routing, and identified missing explicit
 CI acceptance gates. The workflow now pins the fixture manifest, requires 38
 original rows and seven valid raw outcomes, and checks all completed answers
 against the existing E055 baseline step. It does not run a redundant third
-baseline. A [final read-only check](https://github.com/mhenglein/subtail/issues/60#issuecomment-5748245108) confirmed these gates and released the review scope.
+baseline. A [final read-only check](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/60#issuecomment-5748245108) confirmed these gates and released the review scope.
 The exact workflow assertions were executed locally on the actual
 paired results represented in that prior receipt schema. This is an assertion
 check; GitHub CI status is recorded separately at publication in #60/#37.

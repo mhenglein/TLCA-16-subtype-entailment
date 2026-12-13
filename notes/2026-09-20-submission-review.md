@@ -2,7 +2,7 @@
 
 Session: `submission-review-20260920`. Base main: `9f4b95784a212c322c48a957b80645a1077543ed`.
 Scope: all four open PRs and five additional issue handoffs found at review time.
-[Coordination and ownership](https://github.com/mhenglein/subtail/issues/37#issuecomment-5750834857).
+[Coordination and ownership](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5750834857).
 [Machine-readable evidence](../results/submission-review-20260920.json).
 
 ## Result and integration findings
@@ -25,17 +25,17 @@ maintained main-branch results:
    the preceding default build had not built. Integrate explicit build, kernel,
    axiom and native checks, with main and PR dependency triggers. Preserve the
    scoped author workflows as history or replace them deliberately.
-   Locations: [compiler workflow, lines 3-11](https://github.com/mhenglein/subtail/blob/db0a6d3505e93ff6bc51a8d89fcb52fb05adfe0f/.github/workflows/smaller-compiler-astra.yml#L3-L11),
-   [producer workflow, lines 5-24](https://github.com/mhenglein/subtail/blob/049aa110cf13688d4058b1cbecf80aa0fc3a7fb6/.github/workflows/regular-producer-68.yml#L5-L24),
-   [top workflow, lines 5-14](https://github.com/mhenglein/subtail/blob/0eff4818d990821fd1c08f704a2392f2d0047cf5/.github/workflows/explicit-top-dual-projection.yml#L5-L14),
-   [F workflow, lines 4-10](https://github.com/mhenglein/subtail/blob/6aa7047cc6cbccd44c64223209b7563cf2824b8e/.github/workflows/f-only-astra.yml#L4-L10).
+   Locations: [compiler workflow, lines 3-11](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/db0a6d3505e93ff6bc51a8d89fcb52fb05adfe0f/.github/workflows/smaller-compiler-astra.yml#L3-L11),
+   [producer workflow, lines 5-24](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/049aa110cf13688d4058b1cbecf80aa0fc3a7fb6/.github/workflows/regular-producer-68.yml#L5-L24),
+   [top workflow, lines 5-14](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/0eff4818d990821fd1c08f704a2392f2d0047cf5/.github/workflows/explicit-top-dual-projection.yml#L5-L14),
+   [F workflow, lines 4-10](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/6aa7047cc6cbccd44c64223209b7563cf2824b8e/.github/workflows/f-only-astra.yml#L4-L10).
 2. **P2: replace the F workflow's historical dependency overlay when integrating.**
    Its hash-checked secondary checkout is valid evidence for the submitted
    branch. After integration, copying that old compiler over the checked-out
    compiler would test the historical dependency rather than the combined tree.
    Land the reviewed compiler first, then build the F bridge against that actual
    tree. Keep the immutable original receipt for provenance; remove the overlay
-   from ongoing validation. [Exact overwrite, lines 27-41](https://github.com/mhenglein/subtail/blob/6aa7047cc6cbccd44c64223209b7563cf2824b8e/.github/workflows/f-only-astra.yml#L27-L41).
+   from ongoing validation. [Exact overwrite, lines 27-41](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/6aa7047cc6cbccd44c64223209b7563cf2824b8e/.github/workflows/f-only-astra.yml#L27-L41).
 
 These are integration gates, not criticisms of the agreed branch-only author
 scope. Workers were explicitly told not to edit shared CI or import lists.
@@ -49,15 +49,15 @@ Full commit pins, file hashes and commands are in the JSON receipt.
 
 | Submission | Reviewed head | Disposition | Remaining boundary |
 |---|---|---|---|
-| [PR #75: function variance](https://github.com/mhenglein/subtail/pull/75) | `4ed2fb67458f` | Accept ordinary characterization and obstruction | General function decidability/undecidability remains open; #74/#72 do not close |
-| [PR #76: raw diagnostics](https://github.com/mhenglein/subtail/pull/76) | `986e34b4b61a` | Accept diagnostic tool and limited evidence | No optimization; six-variable complete query remains UNKNOWN; #66 stays open |
-| [PR #77: graph-only preimages](https://github.com/mhenglein/subtail/pull/77) | `910e3071eab4` | Accept ordinary theorem for the stated schema | No full generic compiler implementation, generalized Lean proof or priority claim |
-| [PR #78: smaller compiler](https://github.com/mhenglein/subtail/pull/78) | `db0a6d3505e9` | Accept exact existential compiler contract and retained-output bound | Continuing CI and explicit owner handoff needed; old compiler's universal bound remains false |
-| [#69: F-only bridge](https://github.com/mhenglein/subtail/issues/69#issuecomment-5750572384) | `6aa7047cc6cbc` | Accept checked original F theorem | Depends on reviewed #78 source; optional FinishPlus proof route is not fully Lean-composed |
-| [#68: regular producer](https://github.com/mhenglein/subtail/issues/68) | `049aa110cf13` | Accept total original-input producer core | Author handoff, continuing CI, full Certificate adapter, Python refinement and JSON boundary remain separate |
-| [#70: hardness](https://github.com/mhenglein/subtail/issues/70) | `371b97c40d53` | Accept ordinary logspace reduction and PSPACE lower bound | Arbitrary and regular bottom/product trees only; no finite-tree transfer or matching upper bound |
-| [#71: explicit top](https://github.com/mhenglein/subtail/issues/71) | `0eff4818d990` | Accept ordinary decision reduction and selective checked lifting | Full labelled-tree identification and expression-level algorithm are ordinary proofs, not full Lean implementation |
-| [#72: ternary/fixed arity](https://github.com/mhenglein/subtail/issues/72) | `3fca2e8bf8a0` | Accept ordinary total reduction for fixed positive arity | No polynomial bound, finite-tree transfer, complete translator or new generalized Lean theorem |
+| [PR #75: function variance](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/75) | `4ed2fb67458f` | Accept ordinary characterization and obstruction | General function decidability/undecidability remains open; #74/#72 do not close |
+| [PR #76: raw diagnostics](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/76) | `986e34b4b61a` | Accept diagnostic tool and limited evidence | No optimization; six-variable complete query remains UNKNOWN; #66 stays open |
+| [PR #77: graph-only preimages](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/77) | `910e3071eab4` | Accept ordinary theorem for the stated schema | No full generic compiler implementation, generalized Lean proof or priority claim |
+| [PR #78: smaller compiler](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/78) | `db0a6d3505e9` | Accept exact existential compiler contract and retained-output bound | Continuing CI and explicit owner handoff needed; old compiler's universal bound remains false |
+| [#69: F-only bridge](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/69#issuecomment-5750572384) | `6aa7047cc6cbc` | Accept checked original F theorem | Depends on reviewed #78 source; optional FinishPlus proof route is not fully Lean-composed |
+| [#68: regular producer](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) | `049aa110cf13` | Accept total original-input producer core | Author handoff, continuing CI, full Certificate adapter, Python refinement and JSON boundary remain separate |
+| [#70: hardness](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | `371b97c40d53` | Accept ordinary logspace reduction and PSPACE lower bound | Arbitrary and regular bottom/product trees only; no finite-tree transfer or matching upper bound |
+| [#71: explicit top](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/71) | `0eff4818d990` | Accept ordinary decision reduction and selective checked lifting | Full labelled-tree identification and expression-level algorithm are ordinary proofs, not full Lean implementation |
+| [#72: ternary/fixed arity](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | `3fca2e8bf8a0` | Accept ordinary total reduction for fixed positive arity | No polynomial bound, finite-tree transfer, complete translator or new generalized Lean theorem |
 
 ## Mathematical readbacks
 
@@ -244,7 +244,7 @@ passing harnesses. Hard-coded author provenance strings in some harness outputs
 are historical; the outer receipt records the actual combined-checkout context.
 
 The entire broad CI matrix was not freshly rerun on this overlay. Current main's
-[Lean run](https://github.com/mhenglein/subtail/actions/runs/35518360794) passed
+[Lean run](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35518360794) passed
 at `9f4b957`; the four PRs' existing completed non-skipped checks also passed.
 Those are separate revision-pinned observations. Skipped writeback jobs do not
 count as passing mathematical checks. #67/E061 was already reviewed and

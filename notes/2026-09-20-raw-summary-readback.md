@@ -232,6 +232,6 @@ claim is made. Next measure the six-variable constructor's remaining subphases
 before choosing another representation change. No successor is assigned.
 
 Publication, actual main/CI readback and release of all reservations are recorded
-in [#62](https://github.com/mhenglein/subtail/issues/62) and
-[#37](https://github.com/mhenglein/subtail/issues/37). No historical worktree,
+in [#62](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/62) and
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37). No historical worktree,
 branch or stash is retired; unowned local workspaces were not audited.

@@ -9,7 +9,7 @@ hardness. See the [integration record](2026-09-20-hardness-top-integration.md).
 
 Date: 2026-09-19. Actor: `post-c081-20260919`.
 Base: `c946d86b9e65da2877e0df42c710abbdcb5a4037`.
-Workstreams: A010/A017/A018, programme [#53](https://github.com/mhenglein/subtail/issues/53).
+Workstreams: A010/A017/A018, programme [#53](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/53).
 Status: **reviewed ordinary regular-transfer proof and feasibility study**.
 No extension theorem below is presented as a new Lean theorem.
 

@@ -143,6 +143,6 @@ with its saved receipt unchanged. No old experiment receipt is overwritten.
 The exact results and revisions remain separate in the machine receipt.
 
 Previous main's Lean run
-[35523500302](https://github.com/mhenglein/subtail/actions/runs/35523500302) is
+[35523500302](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35523500302) is
 PASS. Final new-main publication/check states are recorded by the issue
 handoff after the non-forced push; they are not inferred from that earlier run.

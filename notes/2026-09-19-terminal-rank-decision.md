@@ -104,7 +104,7 @@ re-audit the large imported coverage proof. The parent independently checked
 the worker's reversed-run construction and ordered flag mapping.
 
 The worker had a separate worktree and released its only owned path in
-[the handoff](https://github.com/mhenglein/subtail/issues/30#issuecomment-5739062358).
+[the handoff](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/30#issuecomment-5739062358).
 The parent is the single integrator; no worker wrote main.
 
 ## Reproduction and workbench evidence

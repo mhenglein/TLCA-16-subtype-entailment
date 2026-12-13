@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue #67: resource-bounded calls to unchanged Lean entrypoints.
+"""Issue #67: resource-bounded calls to pinned Lean entrypoints.
 
 A completed direct answer is checked against the E061 literal DAG oracle.
 Inspections and phase probes are NOT counted as automatic decision coverage.
@@ -21,7 +21,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = '9f4b95784a212c322c48a957b80645a1077543ed'
+BASE = 'a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1'
 DRIVER = ROOT / 'lean/Issue67NativeProbe.lean'
 
 

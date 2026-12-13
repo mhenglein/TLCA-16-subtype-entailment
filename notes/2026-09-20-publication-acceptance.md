@@ -1,7 +1,7 @@
 # Manuscript and contribution acceptance review
 
 Date: 2026-09-20. Session: `publication-sequence-20260920`.
-Related: A010/A017/A018, C081/C085, [#64](https://github.com/mhenglein/subtail/issues/64).
+Related: A010/A017/A018, C081/C085, [#64](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/64).
 Starting main: `b63a90443c3b71d086a340785e83751c441190fc`.
 Paper source/render: `caef0bca056a997250a46a52bbeee1dd1c8c59f6`.
 
@@ -16,7 +16,7 @@ suggestions were applied and independently read back before acceptance.
 The author/integrator reviewed the ordinary argument and exact primary-source
 statements. The `publication_proof_review` agent has a separate read-only
 assignment covering the terminal construction, finite-tree argument and their
-Lean semantics. Its [final readback](https://github.com/mhenglein/subtail/issues/64#issuecomment-5750475163)
+Lean semantics. Its [final readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/64#issuecomment-5750475163)
 is pinned to `5a43064`, which includes the final paper source `caef0bc`. It inherited the conversation and existing manuscript; this
 is an independent review of the supplied argument, not a blind independent
 discovery or external human peer review. No worker may alter a theorem to make

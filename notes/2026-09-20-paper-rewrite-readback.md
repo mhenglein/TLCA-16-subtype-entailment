@@ -1,8 +1,8 @@
 # Standalone paper rewrite and readback
 
 Date: 2026-09-20. Actor/session: `paper-rewrite-20260920`, parent writer and
-owner-authorized documentation integrator. Issue [#56](https://github.com/mhenglein/subtail/issues/56),
-coordination [#37](https://github.com/mhenglein/subtail/issues/37), A010/A018.
+owner-authorized documentation integrator. Issue [#56](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/56),
+coordination [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37), A010/A018.
 Base: `987bd2f348507d62a3393770487cce599a2edf96`.
 
 ## Target and route
@@ -168,13 +168,13 @@ undefined citation, overfull/underfull box or font-size warning. One benign
 Pandoc template notice remains: `Unused \captionsetup[table]`.
 
 Main `987bd2f`'s previously pending Lean CI completed PASS during this work:
-[run 35484749771](https://github.com/mhenglein/subtail/actions/runs/35484749771).
+[run 35484749771](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35484749771).
 That evidence is separate from this documentation revision. The new changes
 match the Research checks workflow, but do not trigger Lean, experiment or
 replay workflows. An absent run is not a new pass. Final main SHA, actual CI
 outcome, stable tag and integration lease release are recorded in
-[#56](https://github.com/mhenglein/subtail/issues/56) and
-[#37](https://github.com/mhenglein/subtail/issues/37).
+[#56](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/56) and
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37).
 
 The owned branch and prior checkpoints are retained. No unrelated workspace,
 branch, stash or unpublished contribution is claimed to have been audited or

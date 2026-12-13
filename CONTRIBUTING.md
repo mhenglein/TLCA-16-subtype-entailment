@@ -1,4 +1,4 @@
-# Collaborating on Subtail
+# Contributing to TLCA 16
 
 Start with [the problem](research/problem.md), [current shared memory](STATE.md), [the research tracker](research/README.md), and [claims and evidence](research/claims.md). The September 4 [review](REVIEW.md) is the initial snapshot; the tracker records later progress.
 
@@ -19,7 +19,7 @@ checks remain maintained. See [the operating rules](AGENTS.md).
 ## Pick and claim work
 
 1. Find an untried approach or a useful next step in a tried record. Read its history before repeating work.
-2. Read the [active tasks and owned files](STATE.md#active-work-and-file-ownership), relevant issues and their recent comments. Before nontrivial work, post a scoped claim with the approach, question, base commit, branch and exact write paths. Use an existing issue when it fits; coordinate shared paths in [#37](https://github.com/mhenglein/subtail/issues/37).
+2. Read the [active tasks and owned files](STATE.md#active-work-and-file-ownership), relevant issues and their recent comments. Before nontrivial work, post a scoped claim with the approach, question, base commit, branch and exact write paths. Use an existing issue when it fits; coordinate shared paths in [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37).
 3. Agree ownership, then update `research/approaches.json` to `active` through the integrator. Work on a named branch in a separate worktree. Only the owner-authorized integrator publishes reviewed and checked contributions to `main`; a pull request is optional when direct integration is authorized.
 4. Post progress, blockers and handoffs in the owning issue. Release paths explicitly when work completes or stops, and update the active-work record. A queued task or an old timestamp does not reserve or release files.
 
@@ -106,5 +106,3 @@ as covering every finite alphabet. Keep every unproved hypothesis explicit.
 | Compact reproducible outputs | `results/` |
 | Sources and provenance | `papers/` |
 | Working analysis | `notes/` |
-
-Share access through the private repository's collaborator settings. Adding an issue or naming an owner does not grant access.

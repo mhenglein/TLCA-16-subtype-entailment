@@ -148,7 +148,7 @@ I found no additional semantic blocker in these source interfaces. I did not run
 
 ## 5. Remote evidence directly verified in this review
 
-The authoritative dedicated run is [35451616693](https://github.com/mhenglein/subtail/actions/runs/35451616693), job [105919649027](https://github.com/mhenglein/subtail/actions/runs/35451616693/job/105919649027).
+The authoritative dedicated run is [35451616693](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35451616693), job [105919649027](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35451616693/job/105919649027).
 
 The run metadata ties it to PR #49 head d85e203. The decoded checkout log explicitly records test merge `998c6fbfc6c82bd715261c229515a429baa2e163`, merging that head into main `7185b15140fbc629bf1825063d1652d4feb8a43f`. The environment reports Lean 4.33.1, Lake 5.0.0, Ubuntu 24.04.5 x86_64 and Python 3.11.16.
 
@@ -186,14 +186,14 @@ The strongest reviewed formal conclusion is unconditional finite-expression enta
 
 Original audit/reference work is complete and pushed. The independent normalization readback is complete with this publication. The submitted proof/reference PRs were open, not merged, at the inspected snapshot. Integration and the complete subtype decision remain different milestones.
 
-Only this new note is published by the review session. Scope was announced in [#31](https://github.com/mhenglein/subtail/issues/31#issuecomment-5743298995) and [#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5743299500). No integration lease was acquired. All note/review scope is released in the final commit-pinned handoff. Other agents' local workspaces, stashes and unpushed changes were not inspected or claimed clean.
+Only this new note is published by the review session. Scope was announced in [#31](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5743298995) and [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5743299500). No integration lease was acquired. All note/review scope is released in the final commit-pinned handoff. Other agents' local workspaces, stashes and unpushed changes were not inspected or claimed clean.
 
 ## Source links
 
-- [Reviewed core](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail/ExpressionNormalization.lean).
-- [Reviewed uniqueness/counts/regression module](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail/ExpressionNormalizationAudit.lean).
-- [Inherited arbitrary-tree semantics](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail/TreeSemantics.lean).
-- [Reviewed dedicated workflow](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/.github/workflows/lean-expression-normalization.yml).
-- [Reviewed finite-set/native checker](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/experiments/check_expression_normalization_lean.py).
-- [Inspected default import graph](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail.lean).
-- [Lean contribution PR #49](https://github.com/mhenglein/subtail/pull/49) and [separate Python reference PR #50](https://github.com/mhenglein/subtail/pull/50).
+- [Reviewed core](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail/ExpressionNormalization.lean).
+- [Reviewed uniqueness/counts/regression module](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail/ExpressionNormalizationAudit.lean).
+- [Inherited arbitrary-tree semantics](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail/TreeSemantics.lean).
+- [Reviewed dedicated workflow](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/.github/workflows/lean-expression-normalization.yml).
+- [Reviewed finite-set/native checker](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/experiments/check_expression_normalization_lean.py).
+- [Inspected default import graph](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/lean/Subtail.lean).
+- [Lean contribution PR #49](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/49) and [separate Python reference PR #50](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/50).

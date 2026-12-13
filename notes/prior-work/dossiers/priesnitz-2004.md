@@ -2,7 +2,7 @@
 
 **Source:** Tim Priesnitz, *Subtype Satisfiability and Entailment*, Saarland thesis, title-page year 2004; colloquium 1 April 2005. [Primary PDF](https://d-nb.info/986396834/34). The definition and lemma were checked against page images, not only extracted formulas. Printed p. 111 is PDF page index 124; printed p. 113 is index 126.
 
-**Scope of this finding:** a counterexample to the literal Lemma 11.1. It was first recorded in [issue #36, comment 5737842853](https://github.com/mhenglein/subtail/issues/36#issuecomment-5737842853) and recalculated during consolidation. Independent mathematical review is still requested. It is not a refutation of Theorem 11.1 or of the entire thesis.
+**Scope of this finding:** a counterexample to the literal Lemma 11.1. It was first recorded in [issue #36, comment 5737842853](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/36#issuecomment-5737842853) and recalculated during consolidation. Independent mathematical review is still requested. It is not a refutation of Theorem 11.1 or of the entire thesis.
 
 ## Source statement under test
 

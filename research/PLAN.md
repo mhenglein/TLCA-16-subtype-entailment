@@ -1,11 +1,8 @@
-# Research plan
+# Research plan (September 2026 archive)
 
-**21 September current checkpoint:** the [publication integration](../notes/2026-09-21-publication-candidate.md)
-records five released contributions, the frozen-paper review and expanded fresh
-reproduction. C089–C091 are ordinary companion results with separate limits.
-The #68 producer remains explicitly deferred pending handoff. The
-[completion map](COMPLETION.md) separates remaining research from owner-deferred
-release metadata. Older dated plans below preserve history, not new assignments.
+For current results see [STATE](../STATE.md). The [checked explicit-top decision](claims.md#c088)
+supersedes the earlier compiler and formalization tasks below.
+
 
 Updated: 2026-09-20 (hardness and explicit-top integration)
 
@@ -62,8 +59,8 @@ its ordinary theorem is now proved. Tight complexity and further literature
 transfers remain open. JSON handling, extraction and graph finiteness remain Python.
 
 The remaining items are proposals, not active worker assignments. Ownership and reservations
-remain in [the registry](approaches.json), [#63](https://github.com/mhenglein/subtail/issues/63)
-and [#37](https://github.com/mhenglein/subtail/issues/37). The owner deferred
+remain in [the registry](approaches.json), [#63](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63)
+and [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37). The owner deferred
 licensing and requested author/affiliation placeholders. No license grant or
 publication-ready authorship is asserted.
 
@@ -84,7 +81,7 @@ or produce a complete shared-word symbolic cover. For the opposing route,
 seek an encoding genuinely outside the now-decidable bounded-source setting.
 No general SEP decision or computable source-visit bound is claimed.
 
-## Current research priorities (2026-09-09)
+## Research priorities (2026-09-09)
 
 This is an organizational change following collaborator feedback, not a new
 proof, experiment, or change to the decidability status. The operating rules

@@ -721,7 +721,7 @@ The optional modules have their own build/kernel/dependency/regression CI.
 [original independent review](../notes/2026-09-19-c030-independent-review.md),
 [Lean certification](../notes/2026-09-19-c030-certification.md), and
 [independent source readback and combined validation](../notes/2026-09-20-repository-reconciliation.md).
-Formal budget preservation remains [#73](https://github.com/mhenglein/subtail/issues/73).
+Formal budget preservation remains [#73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73).
 
 <a id="c031"></a>
 
@@ -1523,14 +1523,13 @@ all three domains. Finite corpus checks do not establish the all-input result.
 **Statement.** Finite conjunction entailment between finite expressions over
 variables, bottom, explicit top and one covariant binary product is decidable
 under all arity-consistent labelled-tree valuations, including arbitrary
-infinite and nonregular trees. After finite exact naming there is a reduction
+infinite and nonregular trees. There is a direct reduction
 to at most four calls to C081. There is no satisfiability promise; inconsistent
 premises entail every query.
 
-**Status.** `WRITTEN PROOF + INDEPENDENT REVIEW + SELECTIVE LEAN + REPRO`.
-This is a complete ordinary mathematical decision reduction. Its central
-language lifting and entailment decomposition are Lean-checked; its whole
-labelled-tree/expression theorem is not an end-to-end Lean implementation.
+**Status.** Lean checks the [labelled-tree theorem](../lean/Subtail/TLCA16.lean)
+and the [finite expression compiler](../lean/Subtail/ExplicitTopDecision.lean).
+See the [statement comparison and review](../reviews/2026-12-13.md).
 
 Totalized observations give P=non-bottom and H=top, with Q=complement(H).
 Trees correspond to prefix-closed P,Q covering all words. Subtyping is forward
@@ -1548,7 +1547,7 @@ query decomposition, with two consistency tests and two query tests.
 `negative_projection_surjective`, `satisfiable_iff_projections`,
 `entails_iff_projections` and `positive_countermodel_lift` check arbitrary
 predicate-language claims. No regularity, decidable membership, witness cap
-or caller lifting lemma is assumed. The optional module imports only Std;
+or caller lifting lemma is assumed. The language module imports only Std;
 its 29 explicit declarations receive build, kernel and dependency audits.
 
 **Evidence.** [Full ordinary construction](../notes/2026-09-20-explicit-top-dual-projection.md),
@@ -1559,10 +1558,8 @@ its 29 explicit declarations receive build, kernel and dependency audits.
 [E064 finite corpus](../results/explicit-top-dual-projection.json),
 [combined validation](../notes/2026-09-20-hardness-top-integration.md).
 
-**Limits.** Labelled-tree representation/order, finite naming and syntax-to-
-projection compilation, and final executable composition remain ordinary
-proofs. No native explicit-top solver, JSON parser or formal expression-level
-endpoint is delivered here. A preserved separating word is a totalized
+**Limits.** The JSON interface accepts the bottom/product fragment.
+A preserved separating word is a totalized
 observation address, not necessarily an actual node in both source domains.
 The corpus's 217 systems without two bounded witnesses remain UNKNOWN.
 Finite/regular explicit-top theorems, additional constructors, other variance,

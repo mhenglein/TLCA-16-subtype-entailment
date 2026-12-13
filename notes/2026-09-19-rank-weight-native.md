@@ -14,12 +14,12 @@ qualitative decider, toolchain, shared ledger or existing workflow was changed.
 Proof-source checkpoint: **`0b5d9de57a36591f3fd7cb38940afde3c7f9500b`**.
 Base: `3ce7cf18899ad24a5562d4b614f738bec8bc8427`.
 Branch: `lean/rank-weight-native-20260919`.
-Contribution: [PR #48](https://github.com/mhenglein/subtail/pull/48), not merged
+Contribution: [PR #48](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/48), not merged
 by this session. The final documentation/result commit preserves the checked
 proof, driver and workflow blobs unchanged.
 
-Prior ordinary counterexample and route: [PR #47](https://github.com/mhenglein/subtail/pull/47),
-[full report at its immutable checkpoint](https://github.com/mhenglein/subtail/blob/42be43f35a98d4d23a4ba26439833730bbcd6510/notes/2026-09-19-rank-query-weight-counterexample.md).
+Prior ordinary counterexample and route: [PR #47](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/47),
+[full report at its immutable checkpoint](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/42be43f35a98d4d23a4ba26439833730bbcd6510/notes/2026-09-19-rank-query-weight-counterexample.md).
 That record and its failed-bound history remain preserved, not overwritten.
 
 ## 1. Exact results and their limits
@@ -238,7 +238,7 @@ or finite-model restriction is used.
 ## 3. Executed evidence and reproducibility
 
 **Full native CI PASS at 0b5d9de57a36591f3fd7cb38940afde3c7f9500b:**
-[run 35452368681](https://github.com/mhenglein/subtail/actions/runs/35452368681),
+[run 35452368681](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35452368681),
 job 105921634191. The completed job and its individual steps were read back.
 The exact unchanged machine-readable audit is committed as
 [results/rank-weight-native.json](../results/rank-weight-native.json), rather

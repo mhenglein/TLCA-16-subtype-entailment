@@ -7,11 +7,11 @@ Scope: ordinary exposition and declaration correspondence; no authorship of the 
 ## Scope and evidence
 
 I reviewed the manuscript at commit
-[`6d8fc58`](https://github.com/mhenglein/subtail/commit/6d8fc58318940b6606c3becfef85792c0ec65086),
+[`6d8fc58`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/6d8fc58318940b6606c3becfef85792c0ec65086),
 the declaration map and reproducible paper material at
-[`609fb79`](https://github.com/mhenglein/subtail/commit/609fb798088690ae09fcc5c22b8e13e7ca36bf2d),
+[`609fb79`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/609fb798088690ae09fcc5c22b8e13e7ca36bf2d),
 and the source definitions and theorem statements at the C081 source checkpoint
-[`c946d86`](https://github.com/mhenglein/subtail/commit/c946d86b9e65da2877e0df42c710abbdcb5a4037).
+[`c946d86`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/c946d86b9e65da2877e0df42c710abbdcb5a4037).
 The readback covered `paper/manuscript.md`, `paper/lean-map.json`, the mapped
 P8--P17 declarations, and the P4/P5 declarations used by the composition.
 The manuscript writer's ordinary argument and source files were read-only for
@@ -260,9 +260,9 @@ by itself prove decidability.
 
 Date: 2026-09-20
 Parent revisions reviewed: manuscript/exposition revision
-[`28bbfb6`](https://github.com/mhenglein/subtail/commit/28bbfb6926ede16cf9db6af67f89c183b1348967)
+[`28bbfb6`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/28bbfb6926ede16cf9db6af67f89c183b1348967)
 and declaration-map revision
-[`4306d4d`](https://github.com/mhenglein/subtail/commit/4306d4d1465487bd3a5acdb8cd46120adffb9578)
+[`4306d4d`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/4306d4d1465487bd3a5acdb8cd46120adffb9578)
 
 I re-read every passage changed in response to the seven findings above and
 the current P10 map entries for `RankQueryCoverage.Ext` and

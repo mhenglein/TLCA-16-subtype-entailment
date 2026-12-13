@@ -122,7 +122,7 @@ existential total-computability statement in [Q004](../research/conjectures/Q004
 The separate reviewer checked this corollary and the actual terminal theorem's
 hypotheses in a follow-up read-only pass and confirmed it, including k=0,
 effectiveness and representation. Its conclusion is recorded in the
-[coordination handoff](https://github.com/mhenglein/subtail/issues/37#issuecomment-5745427824).
+[coordination handoff](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5745427824).
 
 This is an ordinary proof, not a new Lean declaration or implemented R.
 It gives no practical bound, closed formula, C080's particular F, C030
@@ -234,7 +234,7 @@ record explicitly. Parent resumed it in the local isolated checkout, retained
 the independent fixture justifications, and added whole-process-group timeout
 cleanup, explicit entrypoint coverage and strict smoke execution. The complete
 native run's checker source is `e867092`; its mathematical source is still
-9f7d57c. [Scope and provenance](https://github.com/mhenglein/subtail/issues/31#issuecomment-5745474531).
+9f7d57c. [Scope and provenance](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5745474531).
 The consolidated CI runs the completed smoke cases strictly and compares their
 answers/source identities with the saved full diagnostic run. Expensive
 UNKNOWN probes are preserved as diagnostic evidence and are not made into

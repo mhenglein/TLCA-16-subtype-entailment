@@ -10,12 +10,12 @@ regressions. **Not delivered:** a Lean normalizer/proof or full subtype decision
 The normalization obligation is now implemented and tested in Python; its
 kernel-checked allocation and model-preservation theorem remains open.
 
-This follows the released [ordinary normalization advisory](https://github.com/mhenglein/subtail/blob/c33d0c8d65158fc7ba53e5bc24c14132f071dc42/notes/2026-09-19-finite-expression-normalization-advisory.md)
+This follows the released [ordinary normalization advisory](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/c33d0c8d65158fc7ba53e5bc24c14132f071dc42/notes/2026-09-19-finite-expression-normalization-advisory.md)
 in PR #45, not a new discovery of conservative naming. It also follows the
-[end-to-end audit](https://github.com/mhenglein/subtail/blob/99d951077ace1c93d0fec604839674fb3f19dbc9/notes/2026-09-19-end-to-end-semantic-audit.md)
+[end-to-end audit](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/99d951077ace1c93d0fec604839674fb3f19dbc9/notes/2026-09-19-end-to-end-semantic-audit.md)
 in PR #44. Neither advisory PR is implicitly merged by this contribution.
 
-The existing [TreeSemantics](https://github.com/mhenglein/subtail/blob/3ce7cf18899ad24a5562d4b614f738bec8bc8427/lean/Subtail/TreeSemantics.lean)
+The existing [TreeSemantics](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/3ce7cf18899ad24a5562d4b614f738bec8bc8427/lean/Subtail/TreeSemantics.lean)
 interfaces remain the target: arbitrary prefix-closed product-node predicates,
 bottom, one covariant binary product, and the four normalized constraints.
 No existing source, proof, ledger, import aggregator, workflow, or toolchain is
@@ -366,8 +366,8 @@ separately. No timings or nondeterministic ordering are part of this result.
 Tests write only the explicitly requested output file. They do not contact GitHub
 or change any source, shared state, or existing stored experimental evidence.
 
-Scope was announced in [#31](https://github.com/mhenglein/subtail/issues/31#issuecomment-5742920005)
-and [#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5742926577).
+Scope was announced in [#31](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5742920005)
+and [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5742926577).
 Only the four new paths in section 1 and this note are owned. The final issue/PR
 handoff records publication SHA, remote blob readback, observed CI, and release
 of this scope. Other workers' unpushed work/stashes/worktrees were not inspected;

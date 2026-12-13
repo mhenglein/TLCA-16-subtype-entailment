@@ -448,7 +448,7 @@ Execution receipt: **PASS**, remotely on the pinned source below. The isolated
 workflow `.github/workflows/explicit-top-dual-projection.yml` ran at commit
 `6c967957e94f537bc6a74c8dac8cccc9082fdd97`; the module was introduced unchanged
 at `50835ab03c0853b918adc7a8ca15b5d55a139e4b`. GitHub Actions run
-[35516481506](https://github.com/mhenglein/subtail/actions/runs/35516481506),
+[35516481506](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35516481506),
 job `106093182926`, completed successfully on 2026-09-20. Its actual logs were
 read, not inferred from a queued or skipped status.
 

@@ -7,14 +7,14 @@ Scope: the conditional terminal and C029 backend envelopes only
 ## Evidence and boundary
 
 I read the complexity note at
-[`6ec3163`](https://github.com/mhenglein/subtail/commit/6ec31634ab6279ddd7d977ddaf11bc0353d393eb),
+[`6ec3163`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/6ec31634ab6279ddd7d977ddaf11bc0353d393eb),
 which is unchanged at parent revision
-[`cfb46f5`](https://github.com/mhenglein/subtail/commit/cfb46f516b4da8aacfc01eac14653d11368b84bd),
+[`cfb46f5`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/cfb46f516b4da8aacfc01eac14653d11368b84bd),
 and compared its current formulas with the source at `c946d86`:
 `Basic.lean`, `PeriodicMonitor.lean`, `InfiniteDecision.lean`, and
 `FiniteSearch.lean`. I also read the quantitative branch statements from
-[`0b5d9de`](https://github.com/mhenglein/subtail/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b)
-and the handoff in [issue #48](https://github.com/mhenglein/subtail/issues/48),
+[`0b5d9de`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b)
+and the handoff in [issue #48](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/48),
 including `RankQueryWeightBound.weightBudget`, `improvedBound`,
 `RankQueryLengthBound.growth`, and `witnessBound`.
 

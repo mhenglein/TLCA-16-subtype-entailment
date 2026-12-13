@@ -21,12 +21,12 @@ Related work: A010/A018; the finite-syntax obligation in #31; tracking #34; inte
 
 Sources read for the original investigation, pinned rather than silently replaced by later main:
 
-- [Problem and notation](https://github.com/mhenglein/subtail/blob/064fc7306b679bf607b91e7d8de259823f200c62/research/problem.md).
-- [STATE: current-frontier sections](https://github.com/mhenglein/subtail/blob/064fc7306b679bf607b91e7d8de259823f200c62/STATE.md).
-- [Claims ledger: relevant semantics, bridge, and normalization entries](https://github.com/mhenglein/subtail/blob/064fc7306b679bf607b91e7d8de259823f200c62/research/claims.md).
-- [Complete TreeSemantics source](https://github.com/mhenglein/subtail/blob/064fc7306b679bf607b91e7d8de259823f200c62/lean/Subtail/TreeSemantics.lean).
+- [Problem and notation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/064fc7306b679bf607b91e7d8de259823f200c62/research/problem.md).
+- [STATE: current-frontier sections](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/064fc7306b679bf607b91e7d8de259823f200c62/STATE.md).
+- [Claims ledger: relevant semantics, bridge, and normalization entries](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/064fc7306b679bf607b91e7d8de259823f200c62/research/claims.md).
+- [Complete TreeSemantics source](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/064fc7306b679bf607b91e7d8de259823f200c62/lean/Subtail/TreeSemantics.lean).
 
-Publication coordination: [scope in #31](https://github.com/mhenglein/subtail/issues/31#issuecomment-5742582198) and [notice in #37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5742584780). The owner first requested a read-only advisory and subsequently explicitly requested publication of its findings. Only this new note is owned by the publication scope. No existing proof, interface, STATE/claims/approach ledger, import aggregator, workflow, toolchain, main ref, or another worker's files are modified by this contribution. Proposed canonical-index wording is supplied below for serialized integration.
+Publication coordination: [scope in #31](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5742582198) and [notice in #37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5742584780). The owner first requested a read-only advisory and subsequently explicitly requested publication of its findings. Only this new note is owned by the publication scope. No existing proof, interface, STATE/claims/approach ledger, import aggregator, workflow, toolchain, main ref, or another worker's files are modified by this contribution. Proposed canonical-index wording is supplied below for serialized integration.
 
 At the original snapshot, finite-expression normalization was explicitly listed separately from C029 and final executable composition. This note discharges the ordinary mathematical normalization argument only; it neither completes C029 nor claims that Problem 1.7 or the full executable composition has been checked. Conservative naming was already an intended stage-6 obligation; no novelty or priority claim for the technique is made.
 

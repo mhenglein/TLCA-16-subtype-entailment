@@ -32,7 +32,7 @@ malformed-result guard and corrected cold-unsatisfiable fixture. The review
 found no correctness blocker in reverse-pop orientation/completeness, forced
 roots, rooted graph finiteness, zero-variable/query-only syntax or UNKNOWN
 handling. It confirmed the SAT census's limited scope. [Exact source-pinned
-report and release](https://github.com/mhenglein/subtail/issues/58#issuecomment-5747715457).
+report and release](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/58#issuecomment-5747715457).
 The reviewer made no edits, builds or Lean runs; those checks were performed
 separately by the author and parent on the revisions named below.
 

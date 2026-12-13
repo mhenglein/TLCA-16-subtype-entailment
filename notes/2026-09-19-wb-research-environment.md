@@ -1,7 +1,7 @@
 # wb-marcus research environment
 
 Date: 2026-09-19. Owner-authorized operational setup, coordinated in
-[#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5738426072).
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5738426072).
 This continues the earlier [tooling investigation](2026-09-19-agent-tooling.md).
 No mathematical investigation or unattended research job was started.
 
@@ -164,7 +164,7 @@ Evidence: `validation-69f3be2.log`, `validation-69f3be2.exit` (value `0`),
 session ended. The standard-library experiment suite did not change between
 the two checked revisions and was not repeated. The added enumeration census
 and every per-module axiom audit were not rerun separately on this host;
-the existing [main Lean CI run](https://github.com/mhenglein/subtail/actions/runs/35415095361)
+the existing [main Lean CI run](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35415095361)
 was independently read back as successful on exact revision `69f3be2`.
 
 These are environment and regression checks, not independent mathematical

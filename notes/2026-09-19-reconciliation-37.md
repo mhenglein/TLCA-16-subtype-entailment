@@ -2,12 +2,12 @@
 
 Date: 2026-09-19 UTC (September 18 in New York).
 Actor: ChatGPT reconciliation integrator, authorized by the repository owner.
-Coordination: [#37](https://github.com/mhenglein/subtail/issues/37).
-Operational change: [#38](https://github.com/mhenglein/subtail/pull/38).
+Coordination: [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37).
+Operational change: [#38](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/38).
 
 This is a dated operational inventory, not a second scientific claims ledger.
 The canonical scientific status remains in STATE.md, the claims/approach
-records and [#34](https://github.com/mhenglein/subtail/issues/34). No accepted
+records and [#34](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/34). No accepted
 proof, query definition, experiment implementation, toolchain, import aggregator
 or scientific status is changed by this operational patch.
 
@@ -74,18 +74,18 @@ No whole-tree semantic equivalence audit of every alternative module is claimed.
 
 ## A live claim not established by the initial remote-branch list
 
-The coverage author's [00:31 UTC claim in #28](https://github.com/mhenglein/subtail/issues/28#issuecomment-5737860979)
+The coverage author's [00:31 UTC claim in #28](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/28#issuecomment-5737860979)
 names `lean/rank-query-coverage-2026-09-19`, new coverage/chain modules,
 enumeration integration, shared imports, A018 and tracker updates. That branch
 was not in the initial seven-branch snapshot. This does not establish that its
 local work is absent or abandoned.
 
-The earlier enumeration [delivery](https://github.com/mhenglein/subtail/issues/28#issuecomment-5736459709)
+The earlier enumeration [delivery](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/28#issuecomment-5736459709)
 released its six source paths and requested integration, but the newer claim
 already reserves that integration. This session therefore did NOT independently
 merge the enumeration, modify its interfaces or take the shared aggregator and
 ledger paths. A narrow handoff request was posted in
-[#28](https://github.com/mhenglein/subtail/issues/28#issuecomment-5737944465).
+[#28](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/28#issuecomment-5737944465).
 The coverage proof itself remains with its worker.
 
 Readback of the delivered enumeration confirms that `mem_diagrams` concerns an
@@ -121,20 +121,20 @@ conclusion. Its `finish_run_notEnd` instead derives both endpoint permissions
 from a Run. This is a candidate repair, not evidence that the entire finishing
 query is correct. Both module headers explicitly exclude full finishQuery /
 Witness equivalence. The issue-level finding and authoritative-branch request
-are [in #30](https://github.com/mhenglein/subtail/issues/30#issuecomment-5737965530).
+are [in #30](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/30#issuecomment-5737965530).
 
 ## Transport/reconstruction disposition requires owner reconciliation
 
-The [15:01 UTC support handoff](https://github.com/mhenglein/subtail/issues/29#issuecomment-5731890012)
+The [15:01 UTC support handoff](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/29#issuecomment-5731890012)
 reports a checked portal helper and calls the run-transport branch superseded.
-The [reverse-proof delivery](https://github.com/mhenglein/subtail/issues/29#issuecomment-5732218829)
+The [reverse-proof delivery](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/29#issuecomment-5732218829)
 says the portal helper was not imported because equivalent lemmas are in the
 canonical module, and flags the reconstruction branch's overlapping target.
-The later [00:22 UTC run-support report](https://github.com/mhenglein/subtail/issues/29#issuecomment-5737796876)
+The later [00:22 UTC run-support report](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/29#issuecomment-5737796876)
 again describes the repaired run-transport result. The closed issue's initial
 "Unclaimed" text is not the live ownership record.
 
-The [reconciliation request](https://github.com/mhenglein/subtail/issues/29#issuecomment-5737970328)
+The [reconciliation request](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/29#issuecomment-5737970328)
 asks owners to identify unique reusable results, replacements, consumers and
 local-only work before integration or archival. A closed proof obligation does
 not by itself release every supporting branch or prove it can be deleted.

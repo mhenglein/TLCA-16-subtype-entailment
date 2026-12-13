@@ -27,12 +27,12 @@ in #37 and the contribution PR identify whether this source has been merged.
 - Original independent mathematical review input:
   `064fc7306b679bf607b91e7d8de259823f200c62`.
 - The ordinary proof, independent checker, replay wrapper and historical
-  evidence were integrated through [PR #46](https://github.com/mhenglein/subtail/pull/46)
+  evidence were integrated through [PR #46](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/46)
   at main `7185b15140fbc629bf1825063d1652d4feb8a43f`.
 - This isolated formalization branch, `lean/c030-direct-20260919`, starts from
   that integrated checkpoint. No existing source or shared record is changed.
 - **Checked Lean source:** `44725541a67675e050d00a20ea6f684bb1c025f4`.
-- **Successful execution:** [C030 run 35451614047](https://github.com/mhenglein/subtail/actions/runs/35451614047),
+- **Successful execution:** [C030 run 35451614047](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35451614047),
   job `105919641790`. Compilation, independent kernel replay, the complete
   declaration audit and the independent exact-tree regression all PASS.
 - This final documentation update does not change the checked Lean or workflow

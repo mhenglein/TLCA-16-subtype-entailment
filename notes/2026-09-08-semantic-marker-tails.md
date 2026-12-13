@@ -21,8 +21,8 @@ last-aligned comparison. Unary runs can be arbitrarily long; target states and
 productive marker cycles can occur arbitrarily often before the retained tail.
 
 The finite-prefix/reference machinery is adapted from the exact common-reference
-powerset invariant in [the PR #10 source](https://github.com/mhenglein/subtail/blob/6a13dfb3bf90da83deefe3cf5749cbf6949fa052/experiments/target_frontier.py)
-and [its proof](https://github.com/mhenglein/subtail/blob/6a13dfb3bf90da83deefe3cf5749cbf6949fa052/notes/2026-09-06-target-frontier.md).
+powerset invariant in [the PR #10 source](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/6a13dfb3bf90da83deefe3cf5749cbf6949fa052/experiments/target_frontier.py)
+and [its proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/6a13dfb3bf90da83deefe3cf5749cbf6949fa052/notes/2026-09-06-target-frontier.md).
 The changes are substantive: prefix sources are allowed in **every** original
 state, first-target detection is removed, and the target restriction is a
 position in the word, not a restriction on which state labels may recur.
@@ -312,7 +312,7 @@ finite raw-marker-tail bound is FALSE. Apply the exact uniform code
 
     C(0)=00, C(1)=10
 
-to the old five-state obstruction from [PR #9](https://github.com/mhenglein/subtail/pull/9).
+to the old five-state obstruction from [PR #9](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/9).
 Keep flags on original-state boundaries; helpers have no flags or Bad labels.
 The code is injective and length two, so boundary-aligned suffix comparisons
 correspond in both directions. The resulting ten-state terminal instance is

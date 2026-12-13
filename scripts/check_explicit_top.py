@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Check the explicit-top language core and two independent finite corpora.
 
-The full labelled-tree/expression reduction is an ordinary theorem. This gate
-does not certify or expose an executable Lean explicit-top decision procedure.
+The expression compiler and final Boolean are audited by check_entailment_decision.py.
 """
 from __future__ import annotations
 
@@ -126,8 +125,8 @@ def main() -> int:
         receipt["status"] = error.status if isinstance(error, CheckFailure) else "FAIL"
         receipt["error"] = str(error)
     receipt["limits"] = [
-        "Labelled-tree identification, finite naming/projection and the four-call decision remain ordinary proofs.",
-        "This is no native explicit-top solver, parser or end-to-end Lean theorem.",
+        "This audit covers the projection lemmas and two bounded corpora.",
+        "The expression decision is audited separately by check_entailment_decision.py.",
         "Finite diagnostic corpora supply no universal model bound; capped misses remain UNKNOWN.",
         "The hardness theorem is ordinary mathematics for arbitrary and regular trees, not finite trees.",
     ]

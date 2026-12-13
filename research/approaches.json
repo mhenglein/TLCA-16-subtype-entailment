@@ -118,7 +118,7 @@
         "papers/README.md",
         "REVIEW.md"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/1"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/1"
     },
     {
       "id": "A008",
@@ -146,7 +146,7 @@
         "experiments/check_source_capture.py",
         "results/source-capture.json"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/2"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/2"
     },
     {
       "id": "A009",
@@ -179,9 +179,9 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-09-21",
-      "summary": "C081/C085 and C086 remain checked; C087 hardness and C088 ordinary explicit-top decision retain their precise boundaries. C089 fixed arity, C090 graph-only preimages and C091 function-only characterization/obstruction are reviewed ordinary companion results. Publication-candidate review/reproduction and native diagnostics do not strengthen the theorem or solve remaining stress cases.",
-      "next_step": "Read the September 21 publication receipt and current issue claims. #68 producer core is deferred pending explicit author handoff. #66 measured optimization, #67 automatic terminal coverage, #70 tighter complexity, #72 multiple constructors and #74 general function entailment remain separate. Release metadata stays owner-deferred; no worker or write scope is assigned by this record.",
+      "updated": "2026-12-13",
+      "summary": "C081, C085 and C088 have executable Lean decisions. C088 includes explicit top on arbitrary labelled trees. C087 is an ordinary PSPACE lower bound for the bottom/product fragment.",
+      "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
       "record": "research/approaches/A010.md",
       "evidence": [
         "notes/2026-09-04-bridge-foundation.md",
@@ -305,9 +305,12 @@
         "notes/2026-09-20-standalone-first-return-astra.md",
         "results/standalone-first-return-astra.json",
         "notes/2026-09-20-function-only-transfer.md",
-        "results/function-only-transfer.json"
+        "results/function-only-transfer.json",
+        "lean/Subtail/TLCA16.lean",
+        "lean/Subtail/ExplicitTopDecision.lean",
+        "reviews/2026-12-13.md"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/63"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63"
     },
     {
       "id": "A011",
@@ -343,7 +346,7 @@
         "lean/Subtail/TerminalRealizationAudit.lean",
         "notes/2026-09-19-c030-certification.md"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/73"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73"
     },
     {
       "id": "A012",
@@ -400,7 +403,7 @@
         "experiments/check_source_capture.py",
         "results/source-capture.json"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/15"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/15"
     },
     {
       "id": "A013",
@@ -450,7 +453,7 @@
         "experiments/check_entailment_decision.py",
         "results/entailment-decision.json"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/31"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31"
     },
     {
       "id": "A014",
@@ -664,7 +667,7 @@
         "notes/prior-work/publication-comparison-2026-09-21.md",
         "scripts/check_research_submissions.py"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/69"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/69"
     },
     {
       "id": "A018",
@@ -672,9 +675,9 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-09-21",
-      "summary": "C081/C085 and C086 remain checked; C087 hardness and C088 ordinary explicit-top decision retain their precise boundaries. C089 fixed arity, C090 graph-only preimages and C091 function-only characterization/obstruction are reviewed ordinary companion results. Publication-candidate review/reproduction and native diagnostics do not strengthen the theorem or solve remaining stress cases.",
-      "next_step": "Read the September 21 publication receipt and current issue claims. #68 producer core is deferred pending explicit author handoff. #66 measured optimization, #67 automatic terminal coverage, #70 tighter complexity, #72 multiple constructors and #74 general function entailment remain separate. Release metadata stays owner-deferred; no worker or write scope is assigned by this record.",
+      "updated": "2026-12-13",
+      "summary": "C081, C085 and C088 have executable Lean decisions. C088 includes explicit top on arbitrary labelled trees. C087 is an ordinary PSPACE lower bound for the bottom/product fragment.",
+      "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
       "record": "research/approaches/A018.md",
       "evidence": [
         "lean/README.md",
@@ -873,9 +876,12 @@
         "notes/2026-09-20-standalone-first-return-astra.md",
         "results/standalone-first-return-astra.json",
         "notes/2026-09-20-function-only-transfer.md",
-        "results/function-only-transfer.json"
+        "results/function-only-transfer.json",
+        "lean/Subtail/TLCA16.lean",
+        "lean/Subtail/ExplicitTopDecision.lean",
+        "reviews/2026-12-13.md"
       ],
-      "issue": "https://github.com/mhenglein/subtail/issues/63"
+      "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63"
     }
   ]
 }

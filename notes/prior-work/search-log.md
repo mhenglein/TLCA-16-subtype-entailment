@@ -2,7 +2,7 @@
 
 ## What this record can establish
 
-The September 18 initial pass organized known sources. It was then correctly reopened in [issue #36](https://github.com/mhenglein/subtail/issues/36) because organization had been overstated as broad discovery. The subsequent discovery comment [5737842853](https://github.com/mhenglein/subtail/issues/36#issuecomment-5737842853) contains the thesis example, Schubert locators and specialist-paper findings. Those are preserved here rather than left only in an issue conversation.
+The September 18 initial pass organized known sources. It was then correctly reopened in [issue #36](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/36) because organization had been overstated as broad discovery. The subsequent discovery comment [5737842853](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/36#issuecomment-5737842853) contains the thesis example, Schubert locators and specialist-paper findings. Those are preserved here rather than left only in an issue conversation.
 
 The consolidation baseline is `df222241dc1a55ac6ee5da3cba3aedf662b3e285`. Its five-file prior-work directory lacked the new dossiers. The present pass refreshed primary sources selectively and corrected bibliographic metadata. It did not rerun an exhaustive citation database export or inspect every page of every paper. No unverifiable count of papers read or sites searched is claimed.
 

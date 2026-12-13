@@ -3,8 +3,8 @@
 Date: 2026-09-20. Actor: finite-decision-20260920. C085, E057, A010/A018.
 Base: `52e790fb7360ec676ca76f5a391c9a35375a912b`.
 Checked source: `4159c58` on `codex/finite-decision-20260920`.
-Coordination: [#58](https://github.com/mhenglein/subtail/issues/58),
-integrator lease in [#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5747764108).
+Coordination: [#58](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/58),
+integrator lease in [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5747764108).
 
 ## Exact result
 
@@ -78,8 +78,8 @@ negative branches, trace proof, zero-control case and normalization composition.
 This is source-based adversarial review, not a claim of blind rediscovery or
 human peer review.
 
-- [Mathematical/source readback](https://github.com/mhenglein/subtail/issues/58#issuecomment-5747824420).
-- [Final checker/CLI/workflow review](https://github.com/mhenglein/subtail/issues/58#issuecomment-5747841570).
+- [Mathematical/source readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/58#issuecomment-5747824420).
+- [Final checker/CLI/workflow review](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/58#issuecomment-5747841570).
 
 The reviewer found the old semantic audit did not cover the new modules and
 still described the classifier as ordinary Python. The new dedicated checker

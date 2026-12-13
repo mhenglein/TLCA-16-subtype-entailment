@@ -15,7 +15,7 @@ accounting result, not a new Lean theorem or a claim about the current native
 runtime.
 
 The current main documentation checkpoint is
-[`29cda9a`](https://github.com/mhenglein/subtail/commit/29cda9a89f56a3f0a2fffb5001b773f3c08a21fb).
+[`29cda9a`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/29cda9a89f56a3f0a2fffb5001b773f3c08a21fb).
 I read the exact definitions in `ExpressionNormalization.lean`,
 `StackSummary.lean`, `SummaryAutomaton.lean`, `CanonicalReachability.lean`,
 `InfiniteDecision.lean`, `FiniteSearch.lean`, and `RankQueryDecision.lean`.
@@ -32,7 +32,7 @@ RankQueryDecision.lean        51fef747bb443d313559e57d8fb8e3c1ce68b804eb4883a7d5
 ```
 
 The quantitative terminal endpoint is the independently reviewed PR #48
-proof source [`0b5d9de`](https://github.com/mhenglein/subtail/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b),
+proof source [`0b5d9de`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b),
 especially `RankQueryLengthBound.terminal_witness_bound_iff`, with the
 corrected `Uhat`/`Fhat` recurrence described in the C080 readback
 [`2026-09-20-c080-quantitative-independent-readback.md`](2026-09-20-c080-quantitative-independent-readback.md).
@@ -661,7 +661,7 @@ It found no blocker in the ordinary total-recursive bound. Its follow-ups
 clarified repeated subset construction and the nonempty carrier above.
 Historical PR/main status remains pinned to its date; C082's completed
 integration is recorded in the preceding section.
-[Review coverage and release](https://github.com/mhenglein/subtail/issues/53#issuecomment-5746357472).
+[Review coverage and release](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/53#issuecomment-5746357472).
 The reviewer ran no new build or large enumeration. These bounds concern
 well-formed typed input; a public parser's malformed-input behavior is a
 separate implementation contract, tested for the new JSON interface.

@@ -1,10 +1,10 @@
 # Issue 67: full-checkout replay and acceptance boundary
 
 Actor: `publication-sequence-20260920`, parent integrator. Related A017/A018,
-E061 and [#67](https://github.com/mhenglein/subtail/issues/67).
+E061 and [#67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67).
 The author explicitly released the four new paths at
 `da74a4327579ac090846e142f7a1fb834451a7bb`; the
-[review/replay claim](https://github.com/mhenglein/subtail/issues/67#issuecomment-5750510396)
+[review/replay claim](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67#issuecomment-5750510396)
 precedes this work. Existing compiler and Lean interfaces remain unchanged.
 
 ## Result and reproduction
@@ -48,7 +48,7 @@ of the unmodified local receipts preserve the exact execution provenance.
 The separate `publication_proof_review` agent accepted the contribution at
 its exact restricted scope, finding no substantive bug in the S-only projection,
 literal oracle, complete DAG enumeration or evidence boundaries.
-[Full review with exact source lines](https://github.com/mhenglein/subtail/issues/67#issuecomment-5750568599).
+[Full review with exact source lines](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67#issuecomment-5750568599).
 The reviewer read the supplied argument, harness and pinned production definitions;
 this was independent review, not blind rediscovery. It edited nothing and ran no
 builds. Parent execution is separate evidence. The full readback is preserved

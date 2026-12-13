@@ -82,7 +82,7 @@ The released C080 native follow-up has two different results that must remain
 separate.
 
 1. At proof-source checkpoint
-   [`0b5d9de`](https://github.com/mhenglein/subtail/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b),
+   [`0b5d9de`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b),
    `RankQueryWeightCounterexample.terminal_counterexample` proves that the
    unchanged concrete preimage does not satisfy the old bundled contract
    with
@@ -134,7 +134,7 @@ The earlier evaluator envelope below is retained as history, but it is too
 dependent on an unreviewed cost model to serve as the current quantitative
 claim. The cleanest explicit route currently available is conditional on the
 quantitative branch at the exact proof-source checkpoint
-[`0b5d9de`](https://github.com/mhenglein/subtail/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b).
+[`0b5d9de`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b).
 That checkpoint kernel-checks
 `RankQueryLengthBound.terminal_witness_bound_iff`, but the module is not on the
 C081 main checkpoint.

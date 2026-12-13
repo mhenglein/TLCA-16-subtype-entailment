@@ -11,7 +11,7 @@ The total finite-expression compiler and its model/entailment/address theorems a
 
 **Review boundary:** this is the advisory author's constructive continuation and same-session statement readback, NOT an independent cross-session review. That review remains pending. No main integration, shared import change, ledger promotion, C029 proof, general entailment decision, or C080 quantitative bound is claimed here.
 
-The original ordinary proof is preserved in [advisory PR #45](https://github.com/mhenglein/subtail/pull/45), at `c33d0c8d65158fc7ba53e5bc24c14132f071dc42`. Its mathematical investigation inspected `064fc7306b679bf607b91e7d8de259823f200c62`. This implementation started from main `3ce7cf18899ad24a5562d4b614f738bec8bc8427` on a separate branch.
+The original ordinary proof is preserved in [advisory PR #45](https://github.com/mhenglein/TLCA-16-subtype-entailment/pull/45), at `c33d0c8d65158fc7ba53e5bc24c14132f071dc42`. Its mathematical investigation inspected `064fc7306b679bf607b91e7d8de259823f200c62`. This implementation started from main `3ce7cf18899ad24a5562d4b614f738bec8bc8427` on a separate branch.
 
 ## Exact implemented input and output
 
@@ -106,7 +106,7 @@ The Lean audit separately proves `infinite_input_model`, `infinite_input_not_ent
 
 **Validated source checkpoint:** `01e276eed795d017df656875a06da6445152db53`.
 **Actual PR merge snapshot checked:** `4fe5f307f83a64f369b6269327c6de0c603b3b16`, combining that head with main `7185b15140fbc629bf1825063d1652d4feb8a43f`.
-**Passing dedicated run:** [35451433222](https://github.com/mhenglein/subtail/actions/runs/35451433222), job `105919161375`. Run steps and decoded logs were inspected, not inferred from publication. Research checks also passed at that head in run `35451433242`.
+**Passing dedicated run:** [35451433222](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35451433222), job `105919161375`. Run steps and decoded logs were inspected, not inferred from publication. Research checks also passed at that head in run `35451433242`.
 
 The checked code blobs are core `41a58630c8cad15a15d380d4032d338ca8adc8c2`, audit `42a7b82f3e012f644be67554f4377d5374d19a30`, and Python checker `eb46f0bb3972be35eb62f2f86b53b55b7903559b`. The later packaging rename preserves these exact bytes and changes only the dedicated workflow's checker path; the PR handoff pins the final head and any final-tree replay separately.
 
@@ -125,7 +125,7 @@ mkdir -p tmp
 python3 experiments/check_expression_normalization_lean.py --lean-output tmp/normalization-native.jsonl
 ```
 
-The original isolated [workflow](https://github.com/mhenglein/subtail/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/.github/workflows/lean-expression-normalization.yml) also prints dependency closures for all 82 named declarations and separately for the 36 non-theorem declarations, checks an explicit axiom allowlist, and rejects incomplete/custom-axiom source. Anonymous small `example`s are kernel-replayed with the audit module; they are not falsely included in the named-declaration count. Standard `propext`/`Quot.sound` appear in erased indexing/extensionality proofs. Actual printed closures contain no `Classical.choice`, including the executable compiler and native exporter. Shell pipelines use `pipefail` so failed Lean invocations cannot be hidden by `tee`.
+The original isolated [workflow](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/d85e203e0d96bb5b452c89a4b06a6cc772195320/.github/workflows/lean-expression-normalization.yml) also prints dependency closures for all 82 named declarations and separately for the 36 non-theorem declarations, checks an explicit axiom allowlist, and rejects incomplete/custom-axiom source. Anonymous small `example`s are kernel-replayed with the audit module; they are not falsely included in the named-declaration count. Standard `propext`/`Quot.sound` appear in erased indexing/extensionality proofs. Actual printed closures contain no `Classical.choice`, including the executable compiler and native exporter. Shell pipelines use `pipefail` so failed Lean invocations cannot be hidden by `tee`.
 
 Actual local Python-only replay used `/usr/bin/python3` 3.13.5 on Linux x86_64, with 20 CPU seconds, 256 MiB address-space and 30-second wall caps. Runs with `PYTHONHASHSEED=0` and `1` both passed with byte-identical JSON. The source SHA256 was `010f6ff29b67fa5653fa5a93cf2505eb35ee326b547e39bf0f4a6fad99349c3e`. No local Lean build is claimed: Lean was unavailable and local GitHub DNS resolution failed. An earlier capped virtualenv-Python attempt exited by signal 9 without diagnostics; its cause is unknown, not a semantic negative. The system-Python replays and remote Python run are the positive evidence.
 
@@ -137,7 +137,7 @@ The first core build failed on two arithmetic proof closures and an unavailable 
 
 At `4df65545808368e7f2643e6852bbd33b92be7da7`, both modules, kernel replay and axiom audits passed, but an unused-simp warning was mixed into the native JSON output, causing strict parsing to fail (run `35451341684`). Removing the unused proof hint made the complete run pass at the checkpoint above. The checker was not weakened to silently discard malformed output, and the failed runs remain in history.
 
-During final readback, the separate Python implementation PR #50 was discovered to propose the same generic checker/results paths on another branch. This worker renamed ONLY its own files to the `_lean` / `-lean` names, preserving the checker blob, and announced that amendment in [#31](https://github.com/mhenglein/subtail/issues/31#issuecomment-5743006803). No other branch or main file was overwritten. PR #50 is a separate reference implementation, not the source compiled by the theorem in #49; its correctness/evidence must not be silently attributed to this Lean compiler or vice versa.
+During final readback, the separate Python implementation PR #50 was discovered to propose the same generic checker/results paths on another branch. This worker renamed ONLY its own files to the `_lean` / `-lean` names, preserving the checker blob, and announced that amendment in [#31](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5743006803). No other branch or main file was overwritten. PR #50 is a separate reference implementation, not the source compiled by the theorem in #49; its correctness/evidence must not be silently attributed to this Lean compiler or vice versa.
 
 ## Integration and next obligation
 

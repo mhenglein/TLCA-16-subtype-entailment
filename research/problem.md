@@ -1,4 +1,8 @@
-# Problem and notation
+# Subtype entailment
+
+[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) asks whether every valuation satisfying a finite list of inequalities also satisfies a query. Terms use variables, bottom, top and one covariant binary constructor. [C088](claims.md#c088) decides this on arbitrary labelled trees. The [statement comparison](../reviews/2026-12-13.md) gives the precise semantics.
+
+## Bottom/product core
 
 **Result:** [C081](claims.md#c081) gives a Lean-checked executable decision for Problem 1.7 of [the August 31 memo](../papers/sep-topfree.pdf). The exact scope and semantic contract remain below.
 
@@ -38,7 +42,7 @@ existence into the C029 infinite-continuation branch and a terminal branch;
 both now have checked total Booleans. Their negated disjunction, followed by
 normalization, gives the unconditional C081 entailment theorem.
 
-The formal input is a finite list over `Expr (Fin n)`. A finite named constraint
+The formal input is a finite list over `Expr n` with variables in `Fin n`. A finite named constraint
 set and variable query embed by choosing finite variable indices and listing
 the constraints; repetitions do not change their universal interpretation.
 This is an effective input encoding, not a theorem about a text/JSON parser.

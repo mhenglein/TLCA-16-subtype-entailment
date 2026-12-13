@@ -160,7 +160,7 @@ ordinary semantic review; this turn does not claim a fresh original-PDF audit.
 
 The complete checked source is commit
 `69747b91f01a20f417f1cc6d400a0d88ccd09628`. The actual completed
-[run 35327770505](https://github.com/mhenglein/subtail/actions/runs/35327770505),
+[run 35327770505](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35327770505),
 job `105544765450`, used Lean 4.33.1 (toolchain commit
 `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`). It passed the explicit three-module
 build, bundled kernel replay, all 77 named public declaration dependency

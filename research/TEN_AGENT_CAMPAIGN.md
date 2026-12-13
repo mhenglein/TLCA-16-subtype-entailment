@@ -22,11 +22,11 @@ question is still open; polynomial-size skeletons cannot be assumed.
 
 Read the exact problem, current scientific STATE, relevant notes and failed
 attempts. Source checkpoints:
-- [Scientific STATE](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/STATE.md).
-- [Run profiles and remaining marker bound](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/research/RUN_PROFILES.md).
-- [Target-frontier saturation](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/research/TARGET_FRONTIER.md).
-- [Delimited convolution and negative-certificate obstruction](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/research/DELIMITED.md).
-- [Whole-word synchronization and representation lower bounds](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/research/WORD_SYNC.md).
+- [Scientific STATE](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/STATE.md).
+- [Run profiles and remaining marker bound](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/research/RUN_PROFILES.md).
+- [Target-frontier saturation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/research/TARGET_FRONTIER.md).
+- [Delimited convolution and negative-certificate obstruction](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/research/DELIMITED.md).
+- [Whole-word synchronization and representation lower bounds](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/research/WORD_SYNC.md).
 
 ## The goal and what counts as finishing
 

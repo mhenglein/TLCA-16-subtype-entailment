@@ -4,7 +4,7 @@ Date: 2026-09-20. Actor: Astra, `reconcile-prs-20260920`.
 Base main: `bfa50cc53e8d6f5d7699cc699ceb266a8686168b`.
 Owner instruction: merge every PR, close stale issues and create the remaining
 work before calling the project done. Lease:
-[#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5749924173).
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5749924173).
 
 ## Result and preserved ancestry
 
@@ -67,7 +67,7 @@ hypothesis on I. The non-entailment theorem inherits classical choice through
 the existing semantic separating-address theorem; executable constructors
 remain choice-free. **Fixed-budget preservation is not proved by these Lean
 declarations.** Its ordinary proof and existing reproduction remain separate,
-with formalization tracked in [#73](https://github.com/mhenglein/subtail/issues/73).
+with formalization tracked in [#73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73).
 
 The historical-patch reviewer compared the original PR files and merged blobs,
 checked the sole conflict and the distinction between a refuted universal
@@ -124,7 +124,7 @@ in the closing #37 handoff. A queued or skipped CI job is not a passing check.
 ## Issue disposition and remaining work
 
 [The completion map](../research/COMPLETION.md) and
-[#63](https://github.com/mhenglein/subtail/issues/63) now distinguish final paper
+[#63](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63) now distinguish final paper
 and reproducible-release gates (#64/#65) from stronger research (#66–#73).
 The latter covers raw-summary cost, terminal-promotion stress, verified producer,
 original C080 questions, tight complexity, explicit top, other signatures and

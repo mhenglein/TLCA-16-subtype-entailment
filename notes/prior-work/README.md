@@ -1,6 +1,6 @@
 # Prior work: agent entry point
 
-This is the durable scholarship map for **Problem 1.7**, not a second claims ledger. Start with the [detailed September 19 review](review-2026-09-19.md) and [bounded agent tasks](agent-tasks.md). It consolidates the September 18–19 literature investigation recorded in [issue #36](https://github.com/mhenglein/subtail/issues/36). The publication baseline is `df222241dc1a55ac6ee5da3cba3aedf662b3e285`. Read current [STATE](../../STATE.md) and [claims](../../research/claims.md) before relying on any scientific-status snapshot here.
+This is the durable scholarship map for **Problem 1.7**, not a second claims ledger. Start with the [detailed September 19 review](review-2026-09-19.md) and [bounded agent tasks](agent-tasks.md). It consolidates the September 18–19 literature investigation recorded in [issue #36](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/36). The publication baseline is `df222241dc1a55ac6ee5da3cba3aedf662b3e285`. Read current [STATE](../../STATE.md) and [claims](../../research/claims.md) before relying on any scientific-status snapshot here.
 
 **Scope:** semantic `{bottom, covariant binary product}` over arbitrary, possibly infinite trees. No top constructor does not mean no greatest infinite tree. Historical full-signature NSSE results need a transfer argument. See [the exact problem](../../research/problem.md).
 

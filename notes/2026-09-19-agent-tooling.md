@@ -1,7 +1,7 @@
 # Agent tooling setup and remote-host investigation
 
 Date: 2026-09-19. Owner authorization and path scope:
-[#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5738226482).
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5738226482).
 Base: `5e156fc67b3516c9c3955f41b2cc7940dccfd210`.
 This is operational work. Mathematical research remains paused and C080's
 status is unchanged.
@@ -10,7 +10,7 @@ status is unchanged.
 
 Marcus reports the Actions billing/access issue fixed and is investigating
 cheaper alternatives himself. New runs were executing successfully during this
-session, including [35412487327](https://github.com/mhenglein/subtail/actions/runs/35412487327).
+session, including [35412487327](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35412487327).
 No alternative CI service or runner was configured, and no unrelated workflow
 was rerun as a billing test.
 

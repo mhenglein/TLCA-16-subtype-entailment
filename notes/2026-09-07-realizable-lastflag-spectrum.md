@@ -335,5 +335,5 @@ References within the repository:
 [C037 graph proof](2026-09-05-nonflat-overlap.md),
 [C038 terminal exponent](2026-09-05-terminal-period-bound.md),
 [September 7 decomposition](2026-09-07-terminal-bad-language-decomposition.md),
-[scientific-branch negative-budget proof](https://github.com/mhenglein/subtail/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-06-delimited-convolution.md).
+[scientific-branch negative-budget proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/fbce4a9825c60169db94f204c706436011345a5d/notes/2026-09-06-delimited-convolution.md).
 The scientific branch is not merged or promoted by this contribution.

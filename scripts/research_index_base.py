@@ -119,7 +119,7 @@ def validate_registry(data):
             if target is None or not target.is_file():
                 raise ValueError(key + ": missing repository file: " + reference)
         if row["issue"] is not None and not re.fullmatch(
-                r"https://github\.com/mhenglein/subtail/issues/\d+", row["issue"]):
+                r"https://github\.com/mhenglein/TLCA-16-subtype-entailment/issues/\d+", row["issue"]):
             raise ValueError(key + ": issue must belong to this repository")
     expected = {local_target(row["record"], ROOT) for row in data["approaches"]}
     if len(expected) != len(data["approaches"]):
@@ -137,10 +137,10 @@ def render(data):
     rows = data["approaches"]
     counts = {status: sum(r["status"] == status for r in rows) for status in STATUSES}
     lines = ["# Research tracker", "",
-             "Problem 1.7 has a complete Lean-checked decision theorem ([C081](claims.md#c081)). This map preserves current work, prior attempts and failures.", "",
+             "Lean checks [the explicit-top decision](claims.md#c088) and the [bottom/product core](claims.md#c081).", "",
              f"**{counts['tried']} tried · {counts['untried']} not tried · {counts['blocked']} blocked · {counts['active']} active · {counts['retired']} retired**", "",
              "Read [the problem and notation](problem.md), [claims and evidence](claims.md), and [the experiment index](../experiments/README.md).", "",
-             "Use [the research plan](PLAN.md) for the eleven proposed angles, priorities, and dependencies, including the Lean workstream.", "",
+             "The [September research plan](PLAN.md) preserves the original routes and dependencies.", "",
              "Choose a record below to see its scope, attempt history, evidence, and limitations. Retired work is retained for history and is not a standing task. Nobody has been assigned automatically.", "",
              "## How to read the status", "",
              "- **Not tried:** a proposed approach; reading a related paper does not count as trying it.",

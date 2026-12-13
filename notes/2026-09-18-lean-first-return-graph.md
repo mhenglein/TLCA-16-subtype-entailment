@@ -135,9 +135,9 @@ regression coverage, not the all-word justification for the Lean theorems.
 ## 5. Evidence and limitations
 
 The original complete graph source passed run
-[35311455230](https://github.com/mhenglein/subtail/actions/runs/35311455230).
+[35311455230](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35311455230).
 The new source at `57896b5610ac296498bf41dd287b7e874af7aace` passed run
-[35328724436](https://github.com/mhenglein/subtail/actions/runs/35328724436):
+[35328724436](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35328724436):
 default build, explicit query-interface target, bundled kernel replay, every
 public declaration's dependency-axiom audit, native/literal graph comparisons,
 the original RankQuery differential, the earlier Lean core and its unchanged

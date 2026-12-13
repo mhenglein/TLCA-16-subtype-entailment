@@ -1,7 +1,7 @@
 # Clean project-cache reproduction
 
 Date: 2026-09-20. Session: `publication-sequence-20260920`.
-Related: A010/A018, C081/C084/C085, C030, [#65](https://github.com/mhenglein/subtail/issues/65).
+Related: A010/A018, C081/C084/C085, C030, [#65](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/65).
 Operator: parent integrator. No separate reproduction agent was launched.
 
 ## Result and exact scope

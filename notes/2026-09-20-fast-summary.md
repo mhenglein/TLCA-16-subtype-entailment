@@ -283,7 +283,7 @@ versions and their validation separately.
 ## CI build-order follow-up
 
 The first published CI run,
-[35484509265](https://github.com/mhenglein/subtail/actions/runs/35484509265),
+[35484509265](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35484509265),
 failed before the new solver checks. An existing `Stack*.lean` audit found
 `StackSummaryFast.lean`, but its optional module had not yet been built. Lean
 reported that `StackSummaryFast.olean` did not exist. No theorem check or native

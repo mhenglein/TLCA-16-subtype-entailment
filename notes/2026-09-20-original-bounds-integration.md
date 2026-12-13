@@ -2,8 +2,8 @@
 
 Date: 2026-09-20. Session: `issue69-integration-20260920`.
 Workstreams A017/A018; claims C080/C082/C086; issue #69 and PR #78.
-[Integration scope](https://github.com/mhenglein/subtail/issues/37#issuecomment-5750999463),
-[scope refinement](https://github.com/mhenglein/subtail/issues/69#issuecomment-5751037614),
+[Integration scope](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5750999463),
+[scope refinement](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/69#issuecomment-5751037614),
 [machine-readable receipt](../results/original-bounds-integration-20260920.json).
 
 ## Result

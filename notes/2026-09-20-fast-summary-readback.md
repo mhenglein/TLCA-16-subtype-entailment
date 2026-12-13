@@ -13,7 +13,7 @@ parent-authored modules. The author did not independently review their own
 saturation module. Both reviewers saw the submitted arguments; this was
 mathematical readback and code review, not independent rediscovery.
 
-The [reviewer's exact handoff](https://github.com/mhenglein/subtail/issues/55#issuecomment-5746936528)
+The [reviewer's exact handoff](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/55#issuecomment-5746936528)
 records no correctness blocker and releases the read-only scope. The parent
 ran builds, kernel checks and native probes separately; the reviewer did not.
 The original C081 theorem and the original terminal argument were inherited

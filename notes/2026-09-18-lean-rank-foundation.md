@@ -34,7 +34,7 @@ module must not be described as a Lean verification of the entire rank driver.
 ## Executed verification
 
 At proof commit `e905c7c7938cd26aa45b0101d321cdd7f1f1b80d`, the dedicated
-[Lean rank foundation run](https://github.com/mhenglein/subtail/actions/runs/35307090239)
+[Lean rank foundation run](https://github.com/mhenglein/TLCA-16-subtype-entailment/actions/runs/35307090239)
 completed successfully. It compiled the new module, replayed its declarations
 with the pinned bundled `leanchecker`, and audited all 13 named runtime/theorem
 dependency closures. Only standard logical axioms are permitted for theorems;

@@ -71,7 +71,7 @@ finite hardness theorem. The older note is retained as provenance.
 
 The read-only literature reviewer checked the primary papers and reported
 exact theorem numbers, signatures, tree domains and metadata in
-[#59](https://github.com/mhenglein/subtail/issues/59#issuecomment-5747928334).
+[#59](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/59#issuecomment-5747928334).
 The parent reconciled that report with the manuscript and existing dossier.
 This is bounded agent review, not human peer review or a complete forward
 citation search. No source papers or earlier receipts were changed.

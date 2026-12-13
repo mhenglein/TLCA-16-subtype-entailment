@@ -20,9 +20,9 @@ They do **not yet** provide an end-to-end executable decision for the full finit
 
 ### Revision provenance
 
-- Detailed source inspection: [`064fc7306b679bf607b91e7d8de259823f200c62`](https://github.com/mhenglein/subtail/commit/064fc7306b679bf607b91e7d8de259823f200c62), 2026-09-19 13:22:38 UTC, "Record checked subtype bridge and remaining infinite branch (#31, #37)".
-- Final audit snapshot and documentation branch base: [`e1e8f635f0374d5c8112c8ee25c4220fc10198be`](https://github.com/mhenglein/subtail/commit/e1e8f635f0374d5c8112c8ee25c4220fc10198be), 2026-09-19 13:51:26 UTC, merge of the structured literature review.
-- The [comparison](https://github.com/mhenglein/subtail/compare/064fc7306b679bf607b91e7d8de259823f200c62...e1e8f635f0374d5c8112c8ee25c4220fc10198be) was inspected: intervening changes were restricted to prior-work documentation/tooling. No audited Lean or decision-runtime source changed. STATE and SubtypeTerminalBridge were reread at e1e8f635; the mathematical decision boundary was unchanged.
+- Detailed source inspection: [`064fc7306b679bf607b91e7d8de259823f200c62`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/064fc7306b679bf607b91e7d8de259823f200c62), 2026-09-19 13:22:38 UTC, "Record checked subtype bridge and remaining infinite branch (#31, #37)".
+- Final audit snapshot and documentation branch base: [`e1e8f635f0374d5c8112c8ee25c4220fc10198be`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/e1e8f635f0374d5c8112c8ee25c4220fc10198be), 2026-09-19 13:51:26 UTC, merge of the structured literature review.
+- The [comparison](https://github.com/mhenglein/TLCA-16-subtype-entailment/compare/064fc7306b679bf607b91e7d8de259823f200c62...e1e8f635f0374d5c8112c8ee25c4220fc10198be) was inspected: intervening changes were restricted to prior-work documentation/tooling. No audited Lean or decision-runtime source changed. STATE and SubtypeTerminalBridge were reread at e1e8f635; the mathematical decision boundary was unchanged.
 - The repository reports combined build/kernel/dependency/native validation at parent checkpoint `85a9e812544e1fb055f7fc2f5f8beb157ed33a0d`. That is prior recorded evidence, not execution performed by this reviewer. See the pinned [bridge validation record][bridge-note].
 
 The original request was read-only. No file edit or GitHub post was part of the initial mathematical audit. The owner then explicitly requested preservation of all findings on GitHub. This publication owns only this new note and its review-branch/PR handoff; it does not alter proofs, definitions, shared ledgers, toolchain, or other workers' branches.
@@ -354,7 +354,7 @@ For the existing primitive-period forward monitor, prove the invariant before re
 
 A nonprimitive-cycle/rotation formulation needs its own exact phase-equivalence theorem; raw congruence modulo the displayed cycle-word length is not a substitute for primitive periodic equality. Prove the chosen representation's relation to actual infinite tails. Then prove both directions between successful monitoring and an original finite witness with a retained infinite safe future.
 
-At publication preparation, #31 already had an active `c029-cycle-monitor-20260919` owner considering a simpler safe-cycle enumeration / rotation-based route. Its [scope claim](https://github.com/mhenglein/subtail/issues/31#issuecomment-5742392557) excludes normalization and U/F. Do not duplicate or overwrite that implementation. The alternative route is a proposal by that worker, not an additional theorem certified by this audit.
+At publication preparation, #31 already had an active `c029-cycle-monitor-20260919` owner considering a simpler safe-cycle enumeration / rotation-based route. Its [scope claim](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5742392557) excludes normalization and U/F. Do not duplicate or overwrite that implementation. The alternative route is a proposal by that worker, not an additional theorem certified by this audit.
 
 ### 5.2 Normalize finite syntax conservatively over models
 
@@ -385,7 +385,7 @@ The explicit U/F estimate and C030 converse realization remain useful independen
 
 ## 6. Publication and evidence handoff
 
-Publication adds only this note. No source/interface, scientific status, shared ledger, generated index, or workflow is changed. Scope was announced on [#33](https://github.com/mhenglein/subtail/issues/33#issuecomment-5742581899) and [#37](https://github.com/mhenglein/subtail/issues/37#issuecomment-5742584823). Integration and any shared-ledger cross-reference remain with the current integrator; the publication does not claim a main integration lease.
+Publication adds only this note. No source/interface, scientific status, shared ledger, generated index, or workflow is changed. Scope was announced on [#33](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/33#issuecomment-5742581899) and [#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37#issuecomment-5742584823). Integration and any shared-ledger cross-reference remain with the current integrator; the publication does not claim a main integration lease.
 
 The final PR/issue handoff records the actual publication commit, changed-file readback and any observed documentation CI result. Documentation CI is not a substitute for the NOT RUN Lean/kernel/axiom/semantic tests above. No background research or follow-up worker was launched by this publication. Other agents' local workspaces, stashes and unpushed work were not inspected or claimed clean.
 

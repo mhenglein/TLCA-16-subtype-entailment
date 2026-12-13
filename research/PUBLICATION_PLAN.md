@@ -1,18 +1,15 @@
-# Publication, solver and extension-proof plan
+# Publication, solver and extension-proof plan (September 2026 archive)
 
-**21 September current checkpoint:** the [publication integration](../notes/2026-09-21-publication-candidate.md)
-records five released contributions, the frozen-paper review and expanded fresh
-reproduction. C089–C091 are ordinary companion results with separate limits.
-The #68 producer remains explicitly deferred pending handoff. The
-[completion map](COMPLETION.md) separates remaining research from owner-deferred
-release metadata. Older dated plans below preserve history, not new assignments.
+For current results see [STATE](../STATE.md). The [checked explicit-top decision](claims.md#c088)
+supersedes the earlier compiler and formalization tasks below.
+
 
 Date: 2026-09-20. Reviewed baseline: `0ef097576686a5d3886fb89cbce504d03dc0bfa9`.
-Coordination: [#54](https://github.com/mhenglein/subtail/issues/54), integration
-[#37](https://github.com/mhenglein/subtail/issues/37). Related workstreams: A010/A018.
+Coordination: [#54](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/54), integration
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37). Related workstreams: A010/A018.
 
 **Current completion map:** [COMPLETION.md](COMPLETION.md) and
-[#63](https://github.com/mhenglein/subtail/issues/63) now track the remaining
+[#63](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/63) now track the remaining
 acceptance gates. C081/C085, complete ordinary extraction and the first solver
 acceptance milestones are done. E060 retains 38/38 fixed and 19/19 deeper
 completions; six-variable raw stress remains UNKNOWN. The dated updates below
@@ -142,7 +139,7 @@ manuscript-first mathematical review, refreshed HR97/HR98/NP99/NP03 comparison,
 corrections, source checks and PDF validation. These are bounded agent reviews,
 not human peer review or a global novelty search. No new Lean proof, extension
 theorem or performance result is claimed by the rewrite. Author information
-and licensing remain owner-deferred. Issue [#56](https://github.com/mhenglein/subtail/issues/56)
+and licensing remain owner-deferred. Issue [#56](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/56)
 contains the exact integration scope and release.
 
 ## Execution update: cached solver proof

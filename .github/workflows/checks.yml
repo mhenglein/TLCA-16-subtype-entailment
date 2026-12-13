@@ -1,11 +1,5 @@
 name: Research checks
 
-# CI diet (2026-09-19, #37): this workflow now carries only the cheap
-# organization and small document/literal checks, on every change (docs included). The
-# experiment suites moved to experiments.yml and the Lean job to lean.yml, both
-# path-filtered. Branch pushes do not run CI: open a DRAFT pull request to get
-# CI on a branch (each push then runs once, not twice).
-
 on:
   push:
     branches: [main]
@@ -24,6 +18,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7.0.0
         with:
           python-version: '3.11'
@@ -41,16 +37,8 @@ jobs:
           python3 experiments/check_finite_trees.py --output /tmp/finite-tree-experiment.json
       - name: Check paper declarations and literal examples
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          import subprocess
-          mapping = json.loads(Path("paper/lean-map.json").read_text())
-          revisions = {row.get("source_revision", mapping["source_revision"]) for row in mapping["entries"]}
-          for revision in sorted(revisions):
-              subprocess.run(["git", "fetch", "--no-tags", "--depth=1", "origin", revision], check=True)
-          PY
           python3 paper/check.py
+          python3 -c 'from scripts.reproduce_release import paper_artifacts; paper_artifacts()'
       - name: Replay extension boundary evidence
         run: python3 experiments/check_extension_boundaries.py --check results/extension-boundaries.json
       - name: Release evidence guards and accepted ordinary extension corpora

@@ -276,7 +276,7 @@ the cycle author reviewed the root's monitor. They inherited the route context,
 so these are independent source readbacks, not blind derivations or external
 human review. Neither found a defect. Additional ephemeral exhaustive monitor
 checks were reported separately in #31, including a script preserved in the
-[final readback](https://github.com/mhenglein/subtail/issues/31#issuecomment-5742565372).
+[final readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/31#issuecomment-5742565372).
 They are not counted as repository CI or combined with the committed corpus.
 
 ## Exact next task and release contract

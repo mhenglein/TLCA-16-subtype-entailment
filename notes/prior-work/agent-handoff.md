@@ -3,8 +3,8 @@
 ## Current authority and the dated review
 
 Read current [STATE](../../STATE.md), [PLAN](../../research/PLAN.md), and issues
-[#34](https://github.com/mhenglein/subtail/issues/34) and
-[#37](https://github.com/mhenglein/subtail/issues/37) for scientific status,
+[#34](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/34) and
+[#37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37) for scientific status,
 owner instructions and reservations. This file does not pause or resume work.
 The [September 19 review](review-2026-09-19.md) gives a commit-pinned relevance
 map; it must not override later canonical records.

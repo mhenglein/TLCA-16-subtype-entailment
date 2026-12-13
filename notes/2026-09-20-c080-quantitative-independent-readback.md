@@ -14,11 +14,11 @@ bound
 ## Evidence and review boundary
 
 I read the proof-source checkpoint
-[`0b5d9de`](https://github.com/mhenglein/subtail/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b),
+[`0b5d9de`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/0b5d9de57a36591f3fd7cb38940afde3c7f9500b),
 the publication head
-[`881d4be`](https://github.com/mhenglein/subtail/commit/881d4beeb903d679d7d36a8a9abc2aa0efa60a52),
+[`881d4be`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/881d4beeb903d679d7d36a8a9abc2aa0efa60a52),
 the ordinary author note
-[`rank-weight-native.md`](https://github.com/mhenglein/subtail/blob/881d4beeb903d679d7d36a8a9abc2aa0efa60a52/notes/2026-09-19-rank-weight-native.md),
+[`rank-weight-native.md`](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/881d4beeb903d679d7d36a8a9abc2aa0efa60a52/notes/2026-09-19-rank-weight-native.md),
 and the current main source checkpoint `c946d86`. The three imported source
 modules used by the new files are byte-identical between the proof checkpoint
 and current main; the three new quantitative modules are only on PR #48.
