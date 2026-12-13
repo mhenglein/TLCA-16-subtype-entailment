@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ("one", "blocked", "chain2", "diamond", "crossing", "equal64",
-         "arms8", "arms32", "arms64", "arms128")
+         "arms8", "arms32", "arms64", "arms128", "arms512")
 
 
 def build(directory: Path) -> Path:
@@ -81,7 +81,7 @@ def check_probes(binary: Path) -> None:
             raise ValueError(f"unexpected probe record {line}")
         rows.setdefault(case, []).append(int(raw))
     expected = {"equal64": list(range(64))}
-    for n in (8, 32, 64, 128):
+    for n in (8, 32, 64, 128, 512):
         width = 8 * (n + 1)
         expected[f"arms{n}"] = [0, width, width + 1, 2 * width]
     if {case: sorted(xs) for case, xs in rows.items()} != expected:

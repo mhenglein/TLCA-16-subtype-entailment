@@ -112,6 +112,7 @@ def runCase (m : Bool) (name : String) : IO Unit := do
   else if name == "arms32" then runArms name m 32
   else if name == "arms64" then runArms name m 64
   else if name == "arms128" then runArms name m 128
+  else if name == "arms512" then runArms name m 512
   else throw (IO.userError s!"unknown case {name}")
 
 def counts (n : Nat) (s : List (Arm n)) (old new : Recover.Graph (forkB n) s) : IO Unit := do
@@ -149,7 +150,7 @@ def shapes : IO Unit := do
       Poset.chosen I equalRows B true equalPlan == [4] do
     throw (IO.userError "wrong diamond, crossing or tie choice")
   IO.println "arms,rows,overlap_stops,poset_stops,overlap_entries,poset_entries,overlap_vertices,poset_vertices"
-  for n in [1,8,32,64,128] do inspectArms n
+  for n in [1,8,32,64,128,512] do inspectArms n
 
 /-- Instrument the groups separately from both shortcuts and the timer. -/
 def traceCuts (name : String) (I : Instance k) (T : Test k D) (B : Reference k)
@@ -167,7 +168,7 @@ def traceCuts (name : String) (I : Instance k) (T : Test k D) (B : Reference k)
 
 def probes : IO Unit := do
   traceCuts "equal64" (fork 1) equalRows (forkB 1) (fun x => 2*x.1.val + x.2.toNat)
-  for n in [8,32,64,128] do
+  for n in [8,32,64,128,512] do
     traceCuts s!"arms{n}" (fork n) (PosetArms.response n) (forkB n) (fun x => x.val.val)
 
 end Subtail.FP.PosetBench
