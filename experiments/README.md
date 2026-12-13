@@ -23,6 +23,16 @@ normalization and full entailment. This index is larger than CI; a registered
 command is not automatically run by a workflow. Check the exact trigger and
 step before claiming automatic coverage.
 
+## Optional fixed-point solver
+
+[Finite partial orders](../notes/2026-12-13-poset.md#reproduce) gives the
+Lean checks and macOS benchmark commands. Compare [live stop deletion](../notes/2026-12-13-live.md),
+[overlapping ranges](../notes/2026-12-13-overlap.md) and
+[complete local dominance](../notes/2026-12-13-poset.md). The
+[paired measurements](fp_poset_timings.csv) include a case where
+checking equality takes longer. These tests exercise the promotion
+solver separately from the public entailment decision.
+
 ## Result rules
 
 - `YES` includes a returned witness.

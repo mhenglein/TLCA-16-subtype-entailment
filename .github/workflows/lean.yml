@@ -151,6 +151,13 @@ jobs:
           lake env leanchecker Subtail.RankWitnessReference
           lake env leanchecker Subtail.RankQueryDecision
           lake env leanchecker Subtail.ExpressionNormalizationAudit
+      - name: Check exact dominance on finite partial orders
+        working-directory: lean
+        run: |
+          lake build +Subtail.FPPosetEval +Subtail.FPPosetArms +Subtail.FPOverlapChain +Subtail.FPLiveSize
+          lake env leanchecker Subtail.FPPosetEval
+          lake env lean ../experiments/fp_poset_compare.lean
+          lake env lean ../experiments/fp_poset_witness.lean
       - name: Exercise explicit top and reject incomplete proofs
         run: |
           python3 -m unittest discover -s scripts -p 'test_check_lean_sources.py'
