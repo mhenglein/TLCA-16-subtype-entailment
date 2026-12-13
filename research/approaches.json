@@ -680,6 +680,12 @@
       "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
       "record": "research/approaches/A018.md",
       "evidence": [
+        "notes/2026-12-13-sparse.md",
+        "lean/Subtail/FPSparseCheck.lean",
+        "experiments/fp_sparse_compare.lean",
+        "experiments/fp_sparse_bench.lean",
+        "experiments/fp_sparse_trace.lean",
+        "experiments/fp_sparse_timings.csv",
         "notes/2026-12-13-antichain.md",
         "lean/Subtail/FPMax.lean",
         "lean/Subtail/FPMaxEval.lean",
