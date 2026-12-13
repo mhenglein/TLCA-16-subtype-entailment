@@ -6,6 +6,8 @@ on:
     paths:
       - 'lean/**'
       - 'scripts/check_lean.py'
+      - 'scripts/check_lean_sources.py'
+      - 'scripts/test_check_lean_sources.py'
       - 'scripts/check_rank_decision.py'
       - 'scripts/check_subtype_summary.py'
       - 'scripts/check_infinite_witness.py'
@@ -44,6 +46,8 @@ on:
     paths:
       - 'lean/**'
       - 'scripts/check_lean.py'
+      - 'scripts/check_lean_sources.py'
+      - 'scripts/test_check_lean_sources.py'
       - 'scripts/check_rank_decision.py'
       - 'scripts/check_subtype_summary.py'
       - 'scripts/check_infinite_witness.py'
@@ -148,12 +152,10 @@ jobs:
           lake env leanchecker Subtail.RankQueryDecision
           lake env leanchecker Subtail.ExpressionNormalizationAudit
       - name: Exercise explicit top and reject incomplete proofs
-        working-directory: lean
         run: |
-          lake env lean Examples16.lean
-          if grep -nE '\b(sorry|sorryAx|admit|native_decide|implemented_by)\b|^[[:space:]]*(axiom|opaque|unsafe)[[:space:]]' Subtail/*.lean *.lean; then
-            exit 1
-          fi
+          python3 -m unittest discover -s scripts -p 'test_check_lean_sources.py'
+          python3 scripts/check_lean_sources.py
+          (cd lean && lake env lean Examples16.lean)
       - name: Audit terminal border proof dependencies (13 declarations)
         run: |
           mkdir -p tmp
