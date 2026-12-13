@@ -827,12 +827,18 @@ jobs:
         run: |
           python3 experiments/check_entailment_decision.py --phase smoke --strict --output /tmp/entailment-smoke.json
           python3 - <<'PYCODE'
-          import json
+          import hashlib, json, subprocess
           from pathlib import Path
+          from experiments.issue67_native_probe import BASE
           saved = json.loads(Path('results/entailment-decision.json').read_text())
           actual = json.loads(Path('/tmp/entailment-smoke.json').read_text())
           assert actual['status'] == 'PASS'
-          assert actual['source_sha256'] == saved['source_sha256']
+          # The September run supplies answers. The reviewed proof commit pins the sources.
+          pinned = {path: hashlib.sha256(subprocess.check_output(
+              ['git', 'show', f'{BASE}:{path}'])).hexdigest() for path in saved['source_sha256']}
+          assert actual['source_sha256'] == pinned, 'Smoke sources differ from ' + BASE
+          from experiments.check_entailment_decision import SMOKE_NAMES
+          assert len(actual['rows']) == 17 and {row['name'] for row in actual['rows']} == SMOKE_NAMES
           expected = {row['name']: row for row in saved['rows']}
           for row in actual['rows']:
               old = expected[row['name']]
