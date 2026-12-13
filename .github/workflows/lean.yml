@@ -158,6 +158,9 @@ jobs:
           lake env leanchecker Subtail.FPPosetEval
           lake env lean ../experiments/fp_poset_compare.lean
           lake env lean ../experiments/fp_poset_witness.lean
+      - name: Distinguish finishing steps from runs
+        working-directory: lean
+        run: lake env lean ../experiments/finish_step_counterexample.lean
       - name: Exercise explicit top and reject incomplete proofs
         run: |
           python3 -m unittest discover -s scripts -p 'test_check_lean_sources.py'
