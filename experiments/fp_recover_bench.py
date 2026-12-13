@@ -6,7 +6,7 @@ import tempfile
 
 root = Path(__file__).resolve().parents[1]
 mode, *args = sys.argv[1:]
-if mode == "one":
+if mode in ("one", "rebuild"):
     file = "fp_sparse_bench.lean"
     edits = [
         ("import Subtail.FPSparseCheck", "import Subtail.FPRecoverEval"),
@@ -31,13 +31,18 @@ elif mode == "two":
     if not args or args[0] not in ("all", "single", "bool", "finish", "chain", "trace", "control"):
         raise SystemExit("two requires a benchmark or trace name")
 else:
-    raise SystemExit("select one or two")
+    raise SystemExit("select one, rebuild or two")
 
 source = (root / "experiments" / file).read_text()
 for old, new in edits:
     if source.count(old) != 1:
         raise ValueError(f"Unexpected baseline: {old}")
     source = source.replace(old, new)
+if mode == "rebuild":
+    control = (root / "experiments/fp_recover_control.lean").read_text()
+    source = source.replace("import Subtail.FPTerminal", control)
+    source = source.replace("else Nest.check I T B 1", "else Control.check I T B")
+    source = source.replace('else "nested"', 'else "rebuild"')
 (root / "tmp").mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=root / "tmp") as work:
     driver = Path(work) / "Compare.lean"
