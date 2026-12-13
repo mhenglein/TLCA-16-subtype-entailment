@@ -1339,9 +1339,20 @@ readback and native/instance-proof regression evidence. Source originated at
 [separate readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-regular-countermodels-readback.md),
 [reproduction driver](../scripts/check_regular_certificate.py).
 
-**Limits.** The complete canonical NFA extractor and its termination argument
-are ordinary reviewed Python/mathematics, not a Lean-verified extraction
-function. `--verify-certificate` generates a particular non-entailment theorem
+**Separate graph producer.** For the same original bottom/product inputs,
+[`produce_none_iff`](../lean/Subtail/RegularCountermodelProducer.lean)
+proves that `produce G s t = none` exactly when `ExprEntails G s t` holds.
+Otherwise `produce_complete` gives a finite graph, roots and a word.
+By `produce_sound`, the valuation satisfies every premise and the word
+belongs to the left tree but not the right. The [language construction](../lean/Subtail/RegularLanguageGraph.lean)
+preserves the chosen word. Cycles are allowed. See the [ordinary proof](../notes/2026-09-20-regular-producer-68.md),
+[independent review](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68#issuecomment-5750970300)
+and [reproduction steps](../lean/README.md#produce-a-countermodel).
+
+**Limits.** This producer does not construct the expression map or simulation
+relation required by `check`. The Python extractor has a separate ordinary
+argument. Its agreement with the Lean implementation remains unproved.
+`--verify-certificate` generates a particular non-entailment theorem
 using `check_not_entails ... (by decide)` and reports VERIFIED only after the
 whole Lean process succeeds. JSON parsing and source emission remain outside
 the kernel boundary; resource limits can yield UNKNOWN. No new finite-tree,

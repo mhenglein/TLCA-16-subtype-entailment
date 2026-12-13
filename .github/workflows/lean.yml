@@ -28,6 +28,7 @@ on:
       - 'scripts/test_profile_raw_backend.py'
       - 'scripts/test_profile_entailment.py'
       - 'scripts/check_regular_certificate.py'
+      - 'scripts/check_regular_producer_68.py'
       - 'scripts/check_finite_tree_reduction.py'
       - 'scripts/check_finite_tree_decision.py'
       - 'scripts/finite_trees.py'
@@ -68,6 +69,7 @@ on:
       - 'scripts/test_profile_raw_backend.py'
       - 'scripts/test_profile_entailment.py'
       - 'scripts/check_regular_certificate.py'
+      - 'scripts/check_regular_producer_68.py'
       - 'scripts/check_finite_tree_reduction.py'
       - 'scripts/check_finite_tree_decision.py'
       - 'scripts/finite_trees.py'
@@ -241,6 +243,20 @@ jobs:
           PY
       - name: Verify regular countermodel certificates
         run: python3 scripts/check_regular_certificate.py
+      - name: Build, replay and exercise the regular countermodel producer
+        run: |
+          python3 scripts/check_regular_producer_68.py --lean --lean-timeout 180 --output tmp/producer.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('tmp/producer.json').read_text())
+          assert report['python_status'] == 'PASS'
+          lean = report['lean']
+          for check in ('version', 'core_build', 'module_build', 'kernel_replay', 'axiom_audit', 'native_producer'):
+              assert lean[check]['status'] == 'PASS', (check, lean[check])
+          assert len(lean['axiom_audit']['closures']) == 73
+          assert len(lean['native_producer']['cases']) == 5
+          PY
       - name: Verify finite-tree semantic lemmas and interface
         run: python3 scripts/check_finite_tree_reduction.py --output /tmp/finite-trees.json
       - name: Verify the unconditional finite-tree decision and native classifier

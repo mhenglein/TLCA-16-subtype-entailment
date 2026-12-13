@@ -37,7 +37,26 @@ python3 scripts/check_explicit_top.py
 python3 scripts/check_finite_tree_decision.py
 ```
 
-The audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. Executable definitions may not use choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../paper/review.md)
+These decision audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. The audited decision functions exclude choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../paper/review.md)
+
+## Produce a countermodel
+
+For bottom and product, the optional [producer](Subtail/RegularCountermodelProducer.lean)
+returns `none` exactly when the query follows. Otherwise it returns a finite
+graph, variable roots and a separating word. A cycle can represent an infinite
+tree. The [certificate checker](Subtail/RegularTreeCertificate.lean) also
+requires an expression map and a simulation relation.
+
+Run the [producer checks](../scripts/check_regular_producer_68.py) from the repository root.
+
+```sh
+python3 scripts/check_regular_producer_68.py --lean --lean-timeout 900 --output tmp/producer.json
+```
+
+Check that Python and all six Lean stages report `PASS`. A timeout leaves the result
+unknown. Some producer definitions depend on `Classical.choice` through proofs.
+The [proof and audit](../notes/2026-09-20-regular-producer-68.md) explain the
+limits of the generated code review and the separate Python implementation.
 
 ## Optional fixed-point solver
 

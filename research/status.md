@@ -6,7 +6,7 @@
 |---|---|
 | [C088](claims.md#c088) | Bottom, explicit top and product. At most four bottom/product decisions. |
 | [C081](claims.md#c081) and [C085](claims.md#c085) | Bottom and product, with separate arbitrary-tree and finite-tree decisions. |
-| [C084](claims.md#c084) | Lean checks supplied finite-graph countermodels. The extractor and JSON parser are separate. |
+| [C084](claims.md#c084) | Lean checks supplied certificates. A separate [producer](../lean/README.md#produce-a-countermodel) constructs a graph and separating word for failed bottom/product queries. |
 | [C086](claims.md#c086) | Terminal witness bound. The earlier concrete compiler estimate remains refuted. |
 | [C087](claims.md#c087) | PSPACE hardness for arbitrary and regular bottom/product trees. The paper gives the reduction. |
 | [C089](claims.md#c089), [C090](claims.md#c090) and [C091](claims.md#c091) | Fixed arity, graph preimages and an obstruction for function types. These have separate hypotheses. |
@@ -28,7 +28,7 @@ The [equality proof](../notes/2026-12-13-equality.md) shows why point queries al
 | [65](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/65) | Author and affiliation metadata, licensing and a tagged release remain owner decisions. |
 | [66](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/66) | Can the raw six-variable case finish under the same 20-second limit? |
 | [67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67) | Exercise successful depth-two terminal promotion automatically and through full expressions. A synthetic promotion test alone is insufficient. |
-| [68](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) | Complete the countermodel producer handoff and verify the certificate, finite-tree and parser boundaries. |
+| [68](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) | Construct the remaining certificate data and verify the Python extractor, finite-tree case and JSON boundary. |
 | [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Determine the exact complexity and a separate lower bound for finite trees. |
 | [72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | Extend the proof to competing constructors and other variances. |
 | [73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73) | Check budget preservation in Lean for the direct terminal realization (C030). |
@@ -38,6 +38,6 @@ The [equality proof](../notes/2026-12-13-equality.md) shows why point queries al
 
 ## Active work and file ownership
 
-Use [issue 37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37) and the relevant [open issues](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues) for current reservations. The [countermodel producer](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) remains separate.
+Use [issue 37](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/37) and the relevant [open issues](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues) for current reservations. The [producer snapshot](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68#issuecomment-7677187652) preserves the author's work and leaves the source reservation in place.
 
 [Research tracker](README.md) · [Claim ledger](claims.md) · [Earlier state and failed approaches](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/7df2216127d065e952e6b639a4074608df78ba7c/STATE.md) · [Sources and credits](../paper/credits.md)
