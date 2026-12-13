@@ -1,0 +1,67 @@
+branch	reviewed_tip	relation_to_candidate	handoff_issue_and_comment
+codex/absorbing-terminal-20260919	c46a2d1603f1544379b66892d6c1b561e70fb2f3	same files in history	preserve
+codex/bridge-continuation-20260919	064fc7306b679bf607b91e7d8de259823f200c62	ancestor	37#5742252759
+codex/c029-bounded-cycle-20260919	36548917f7afc1842793591e496abac33311e29d	same files in history	preserve
+codex/c029-completion-20260919	e21c599388e32e3d024f3efcde9e3500e838bdcd	ancestor	37#5743600677
+codex/c029-cycle-monitor-20260919	3ce7cf18899ad24a5562d4b614f738bec8bc8427	ancestor	37#5742644514
+codex/c029-periodic-monitor-20260919	e72ae95d053fb215f7a4f75cd517d3e042a496e9	same files in history	preserve
+codex/c029-periodic-run-20260919	7c72fb444034d5434795e761fa55e0a593bfdf0c	same files in history	preserve
+codex/c029-periodic-tail-20260919	bfc19b5e1ee19348053dbd20ca12e0795d036573	same files in history	preserve
+codex/c081-complexity-20260919	138a15199f5d13015f74877ce781ac2069c338d0	same files in history	preserve
+codex/c081-novelty-20260919	88319942c1e30ae91399d05152e515e1d1bafd92	same files in history	preserve
+codex/certificate-20260920	7a3bcd3148d7b0c2e706c8e21593ab0bcc9d4dc3	same files in history	preserve
+codex/countermodels-20260920	bb9295429ccdeb0cdbad5655e30582eaf77f6361	ancestor	37#5747584227
+codex/entailment-completion-20260919	c946d86b9e65da2877e0df42c710abbdcb5a4037	ancestor	37#5745621281
+codex/entailment-review-20260919	5803e361a3f2aeb40fda91fe3aeb66c4e6d2abc0	ancestor	37#5745621281
+codex/f-only-astra-20260920	6aa7047cc6cbccd44c64223209b7563cf2824b8e	ancestor	37#5750573188
+codex/fast-summary-20260920	987bd2f348507d62a3393770487cce599a2edf96	ancestor	37#5747136628
+codex/fast-validation-20260920	7e780166dd66ca66e1d7c1f382f8fc01db110d55	same files in history	preserve
+codex/finite-decision-20260920	341f2d041832e3e18faaf02e88621f11c402a342	ancestor	37#5747876827
+codex/finite-tree-proof-20260920	9c2f730fecf9c7bca94a408162be79ce126646e8	same files in history	preserve
+codex/finite-trees-20260920	52e790fb7360ec676ca76f5a391c9a35375a912b	ancestor	37#5747747188
+codex/hardness-top-integration-20260920	fed560c6682e5ac1e1661d5c60e595f948e768ba	ancestor	37#5751443958
+codex/hr-topfree-transfer-70-20260920	371b97c40d532f076fbe09fc640db9333734c91c	ancestor	37#5750417410
+codex/infinite-lazy-validation-20260920	76fb9ebd26bbdd97bb550f5edc194721e9dace6c	same files in history	preserve
+codex/issue67-independent-fixtures-20260920	da74a4327579ac090846e142f7a1fb834451a7bb	same files in history	preserve
+codex/issue67-native-followup-20260920	3135cd075e8ce31292fa609d3e9b3a80b2b9bb35	ancestor	37#5751100818
+codex/issue69-integration-20260920	d190256860a6e80b9eb2a40e2644bf8130271f53	ancestor	37#5751205219
+codex/issue71-dual-projection-20260920	0eff4818d990821fd1c08f704a2392f2d0047cf5	ancestor	37#5750461669
+codex/paper-finite-20260920	3ce866e6361da7404704eab05317c1e8cba01d67	ancestor	37#5748017667
+codex/paper-rewrite-20260920	25e5c124d4fc1dc3c31bcf13ab1b420d835c8639	ancestor	37#5747393745
+codex/pop-acyclic-20260920	66f2032f4ec35352fb20aeaad2142e2e959c8ae5	same files in history	preserve
+codex/post-c081-20260919	0ef097576686a5d3886fb89cbce504d03dc0bfa9	ancestor	37#5746565627
+codex/prepared-validation-20260920	c9f5daea7153ccca4d5fffcf788893d2eacee5b1	same files in history	preserve
+codex/publication-audit-20260920	9f4b95784a212c322c48a957b80645a1077543ed	ancestor	37#5750626097
+codex/publication-candidate-20260921	a6debdd634a8a50a7cceee5f02d613aa400cfe37	ancestor	37#5754883457
+codex/publication-plan-20260920	c36096631acbd0c20bdcbaeec3245dc7e1679142	ancestor	37#5746709176
+codex/raw-backend-20260920	5adaa2949ffaeab94c4b7687d12b8ca6bd84ee94	ancestor	37#5748515866
+codex/raw-summary-20260920	bfa50cc53e8d6f5d7699cc699ceb266a8686168b	ancestor	37#5749892321
+codex/reconcile-prs-20260920	b63a90443c3b71d086a340785e83751c441190fc	ancestor	37#5750039689
+codex/regular-producer-68-20260920	049aa110cf13688d4058b1cbecf80aa0fc3a7fb6	distinct sources	preserve
+codex/solver-profile-20260920	b02352efba0ceabec1c542da66e534bdc5675890	ancestor	37#5748273665
+codex/stack-saturation-20260920	e532a21b521bf8852f3a4d1881504543a6ad0d1e	same files in history	preserve
+codex/submission-review-20260920	2ffdbd8384f5d98aa257d476c1901cfc3deddd8f	same files in history	preserve
+codex/summary-cache-validation-20260920	b44b2b5ef6b241e2751c408f7503cbc645d27677	same files in history	preserve
+codex/terminal-decision-20260919	9508e8c6455140012d21e0919985ec3c17144a64	ancestor	37#5739179247
+codex/ternary-transfer-20260920	3fca2e8bf8a0036469867cb528b3ff96b9d9eb96	ancestor	37#5750476236
+codex/tlca16-antichain	331bd885db579c1c090117f7401aabbe830b762e	ancestor	37#7670527917
+codex/tlca16-fixed-point	e7ea0698085e9816d6ea8a69c50acf24c3e380f1	ancestor	37#7665070106
+codex/tlca16-live	a231fc6b2f219a631eb896318c21b0bf9c58ab35	ancestor	37#7673162738
+codex/tlca16-nested	f1386350410b50180e0e9a1c2141b0286bf73068	ancestor	37#7671919104
+codex/tlca16-overlap	0800357d8df044823baddc54e548479cd8e75df0	ancestor	37#7673705064
+codex/tlca16-poset	fcb30e16c1daff232044762c450f0abd3be90991	ancestor	current integration
+codex/tlca16-publication	d9af33ef17ed8bad29e8c7df83df3caa40b13204	ancestor	37#7664491723
+codex/tlca16-recover	425da88a09441ba9eafaadd0b4f709a3bea8b2d5	ancestor	37#7672240629
+codex/tlca16-sparse	0445423aeec387412dabd565337a635ac89800a8	ancestor	37#7670758320
+codex/tlca16-trim	17de2baa5f89d2b4100038f83b3458aff921bde1	ancestor	37#7672638954
+codex/wb-semantic-pilot-20260919	a7c29093fcbdfc9c2a3dc58aeefc4547770542c2	ancestor	37#5738923581
+codex/witness-reference-20260919	9f453dec00d59d7f3a856114f99233a8151d2dad	same files in history	preserve
+lean/closure-reconstruction-2026-09-18	10f1c9892a6fd24f37c9d754a4e04cee5fc15d1a	distinct sources	preserve
+lean/diagram-enumeration-2026-09-18	35fcd103fcc0d89588524f5cec1f0e77ab67f108	ancestor	28#5738539628
+lean/finish-query-facts-2026-09-18	098a0bdc60c393ee10737ae42aec6dce2cc4186b	distinct workflow	preserve
+lean/finish-query-support-2026-09-18	8d479c2021477beef178b641bb379d4bea5acf32	distinct sources	preserve
+lean/global-marks-2026-09-18	da032fc89da5f54a825b8114dac659d41ee96ebb	distinct sources	preserve
+lean/portal-transport-support-2026-09-18	7d5c6b3cd81aa9f77f741e3dc5d684b857d4daa8	distinct sources	preserve
+lean/rank-weight-native-20260919	881d4beeb903d679d7d36a8a9abc2aa0efa60a52	distinct workflow	preserve
+lean/run-transport-support-2026-09-18	8d6b9522b69e2fddcdff9cda12d22c45910826be	distinct sources	preserve
+main	14941434c77240482d65734970e1fdc144bc29be	ancestor	default

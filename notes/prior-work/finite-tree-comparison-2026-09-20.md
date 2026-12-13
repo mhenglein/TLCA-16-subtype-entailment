@@ -3,7 +3,7 @@
 Date: 2026-09-20. C085, A010/A018; issue #59 under #37.
 Status: bounded primary-source review; no publication-priority claim.
 The theorem and evidence remain in [C085](../../research/claims.md#c085).
-The ordinary presentation is in [manuscript Section 13](../../paper/manuscript.md#13-entailment-over-finite-trees).
+The ordinary presentation is in [manuscript Section 13](../../output/pdf/subtail-paper.pdf#page=27).
 
 ## Statement being compared
 

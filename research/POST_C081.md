@@ -102,7 +102,7 @@ proposals do not reserve paths or launch workers.
 
 ## Checkpoint evidence and next work
 
-- [Ordinary paper](../paper/manuscript.md), [source map](../paper/lean-map.md),
+- [Ordinary paper](../output/pdf/subtail-paper.pdf), [source map](../paper/lean-map.md),
   [initial and follow-up exposition readback](../notes/2026-09-19-post-c081-paper-readback.md).
 - [Focused novelty review](../notes/prior-work/c081-review-2026-09-19.md): inherited,
   candidate-new and uncertain claims, exact signatures, backward/forward trail.

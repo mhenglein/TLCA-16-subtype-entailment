@@ -1,6 +1,6 @@
 # Completion checklist (September 2026 archive)
 
-For current results see [STATE](../STATE.md). The [checked explicit-top decision](claims.md#c088)
+For the [current list of open issues](../STATE.md#remaining-work), see STATE. The [checked explicit-top decision](claims.md#c088)
 supersedes the earlier compiler and formalization tasks below.
 
 

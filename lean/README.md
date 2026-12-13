@@ -38,3 +38,23 @@ python3 scripts/check_finite_tree_decision.py
 ```
 
 The audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. Executable definitions may not use choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../reviews/2026-12-13.md)
+
+## Optional fixed-point solver
+
+[Exact local dominance](Subtail/FPPosetGroups.lean) works on any finite
+input preorder with a decidable comparison and a covering list. The
+[solver](Subtail/FPPosetEval.lean) still starts from bottom. It keeps
+one stop per maximal class and proves agreement with the earlier
+[interval solver](Subtail/FPOverlapEval.lean) for every safe reference
+and finite depth. These modules are separate from the default library.
+From the repository root, run
+
+```sh
+cd lean
+lake build +Subtail.FPPosetEval +Subtail.FPPosetArms +Subtail.FPOverlapChain +Subtail.FPLiveSize
+lake env leanchecker Subtail.FPPosetEval
+lake env lean ../experiments/fp_poset_compare.lean
+lake env lean ../experiments/fp_poset_witness.lean
+```
+
+[Ordinary proof, examples and measurements](../notes/2026-12-13-poset.md)

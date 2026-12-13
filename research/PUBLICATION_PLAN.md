@@ -126,7 +126,7 @@ cases. Neither is assigned by this update.
 
 ## Execution update: standalone paper rewrite
 
-The [revised manuscript](../paper/manuscript.md) now follows the narrative and
+The [revised manuscript](../output/pdf/subtail-paper.pdf) now follows the narrative and
 notation plan below. It includes the complete shared-word terminal preimage,
 coverage, reconstruction and termination arguments, worked diagrams, and the
 ordinary regular-model and guarded constant-free transfers. Conventional
@@ -178,7 +178,7 @@ planning baseline and preserve its earlier measurements.
   multiple constructors and contravariance have separate proof obligations.
   A feasibility study does not discharge them.
 
-Evidence: [manuscript](../paper/manuscript.md), [matched receipt](../results/entailment-lazy.json),
+Evidence: [manuscript](../output/pdf/subtail-paper.pdf), [matched receipt](../results/entailment-lazy.json),
 [extension proof and obstructions](../notes/2026-09-19-post-c081-extensions.md),
 [novelty matrix](../notes/prior-work/novelty-matrix.md). These are source and
 saved-result readbacks, not fresh Lean builds or new benchmark executions.

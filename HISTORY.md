@@ -1,6 +1,6 @@
 # Sources and credits
 
-Jakob Rehof submitted [Problem 16](https://tlca.di.unito.it/opltlca/problem16.pdf) in 1996. The [paper](paper/manuscript.md#11-relation-to-previous-work) explains the use of constraint automata and earlier results by Henglein and Rehof, and Niehren and Priesnitz.
+Jakob Rehof submitted [Problem 16](https://tlca.di.unito.it/opltlca/problem16.pdf) in 1996. The [paper](output/pdf/subtail-paper.pdf#page=3) explains the use of constraint automata and earlier results by Henglein and Rehof, and Niehren and Priesnitz.
 
 The starting approach goes back to Paweł Urzyczyn in 2003. Fritz Henglein, Jakob Rehof and Marcus Henglein contributed to the research. [Kernel](https://kernel.ai/) supported it. The [original project credits](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/7df2216127d065e952e6b639a4074608df78ba7c/README.md#background-and-contributors) record Fable and Astra's contributions and credit Astra with the original manuscript.
 

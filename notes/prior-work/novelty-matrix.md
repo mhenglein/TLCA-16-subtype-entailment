@@ -55,7 +55,7 @@ PSPACE completeness, since their input fragments differ.
 
 ## September 20 standalone-paper comparison
 
-The [manuscript](../../paper/manuscript.md) now integrates this lineage in
+The [manuscript](../../output/pdf/subtail-paper.pdf) now integrates this lineage in
 Sections 1.1, 2 and 12. The fresh bounded primary-source review is recorded in
 [the rewrite readback](../2026-09-20-paper-rewrite-readback.md). The following
 are inherited results, not claims of a C081 complexity classification:

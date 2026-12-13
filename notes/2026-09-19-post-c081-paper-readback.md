@@ -6,7 +6,7 @@ Scope: ordinary exposition and declaration correspondence; no authorship of the 
 
 ## Scope and evidence
 
-I reviewed the manuscript at commit
+I reviewed the [historical manuscript](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/6d8fc58318940b6606c3becfef85792c0ec65086/paper/manuscript.md) at commit
 [`6d8fc58`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/6d8fc58318940b6606c3becfef85792c0ec65086),
 the declaration map and reproducible paper material at
 [`609fb79`](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/609fb798088690ae09fcc5c22b8e13e7ca36bf2d),

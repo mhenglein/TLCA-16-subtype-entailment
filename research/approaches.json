@@ -211,7 +211,7 @@
         "experiments/check_entailment_decision.py",
         "results/entailment-decision.json",
         "research/POST_C081.md",
-        "paper/manuscript.md",
+        "output/pdf/subtail-paper.tex",
         "paper/lean-map.md",
         "paper/dependency-map.md",
         "notes/2026-09-19-post-c081-paper-readback.md",
@@ -680,6 +680,9 @@
       "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
       "record": "research/approaches/A018.md",
       "evidence": [
+        "notes/2026-12-13-publication.md",
+        "results/2026-12-13-branch-review.tsv",
+        "experiments/finish_step_counterexample.lean",
         "notes/2026-12-13-poset.md",
         "experiments/fp_poset_bench.lean",
         "experiments/fp_poset_bench.py",

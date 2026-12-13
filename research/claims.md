@@ -1,6 +1,6 @@
 # Claims ledger
 
-Index updated: 2026-09-20. Original C001-C020 review: 2026-09-04.
+Index updated: 2026-12-13. Original C001-C020 review: 2026-09-04.
 Later claims retain the evidence and review scope of their linked records.
 
 This ledger gives stable IDs for claims about Problem 1.7 and its BorderAvoid
@@ -14,6 +14,12 @@ semantic readback are recorded separately from finite native tests. The
 original terminal witness bound is now checked separately as [C086](#c086),
 using a smaller compiler. The old concrete compiler estimate in C080 remains
 refuted. The memo's original census has not been reproduced.
+
+[C088](#c088) covers the original question with explicit top, including the
+expression compiler and tree semantics. The [optional fixed-point proof](../notes/2026-12-13-poset.md)
+checks exact local dominance, a common legal extension and agreement on
+terminal promotion at every finite depth. It gives no new bound on the
+complexity of the full decision.
 
 ## Evidence labels
 
@@ -309,7 +315,7 @@ by finite-instance classification; it does not establish C080's specific F.
 
 **Evidence.** [Review](../REVIEW.md#1-what-the-problem-actually-asks);
 [proof audit](../notes/proof-audit.md#consequence-for-the-attack);
-[bounded literature check](../notes/literature-check.md#status).
+[bounded literature check](../notes/literature-check.md#results-and-non-implications-retained-from-the-earlier-audit).
 
 **Limit.** A source search is not proof that no later result exists. Do not
 promote the memo's unavailable source census or a bounded search to a global
@@ -1415,7 +1421,7 @@ The later [executable bridge](../lean/Subtail/FiniteTreeDecision.lean),
 classifier gap. The CLI now uses the Lean naming construction and decision;
 the separate Python growth implementation is diagnostic only.
 
-The [paper's Theorem 1.2 and Section 13](../paper/manuscript.md#13-entailment-over-finite-trees)
+The [paper's Theorem 1.2 and Section 13](../output/pdf/subtail-paper.pdf#page=27)
 now present the full ordinary argument. The [declaration map](../paper/lean-map.md)
 preserves both proof revisions, and the [revision readback](../notes/2026-09-20-finite-paper-readback.md)
 records the checked correspondence and example. The [finite literature review](../notes/prior-work/finite-tree-comparison-2026-09-20.md)
@@ -1503,7 +1509,7 @@ edges, empty words and logspace output are included in the proof.
 
 **Evidence.** [Ordinary reduction and preserved failed repairs](../notes/2026-09-20-hr-topfree-transfer-70.md),
 [primary-source and independent submission review](../notes/2026-09-20-submission-review.md),
-[paper Theorem 12.3](../paper/manuscript.md#123-a-pspace-lower-bound-for-bottomproduct-entailment),
+[paper Theorem 12.3](../output/pdf/subtail-paper.pdf#page=25),
 [E063 corpus](../results/hr-topfree-transfer-70.json),
 [combined integration and fresh checks](../notes/2026-09-20-hardness-top-integration.md).
 Henglein–Rehof 1998 Section 4 supplies the PSPACE-hard CLOSED-UNIV source
@@ -1552,7 +1558,7 @@ its 29 explicit declarations receive build, kernel and dependency audits.
 
 **Evidence.** [Full ordinary construction](../notes/2026-09-20-explicit-top-dual-projection.md),
 [independent submission review](../notes/2026-09-20-submission-review.md),
-[paper Section 14](../paper/manuscript.md#14-adding-an-explicit-top-element),
+[paper Section 14](../output/pdf/subtail-paper.pdf#page=29),
 [selective Lean core](../lean/Subtail/ExplicitTopDualProjection.lean),
 [continuing audit](../scripts/check_explicit_top.py),
 [E064 finite corpus](../results/explicit-top-dual-projection.json),
