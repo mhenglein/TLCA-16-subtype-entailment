@@ -680,6 +680,12 @@
       "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
       "record": "research/approaches/A018.md",
       "evidence": [
+        "notes/2026-12-13-antichain.md",
+        "lean/Subtail/FPMax.lean",
+        "lean/Subtail/FPMaxEval.lean",
+        "experiments/fp_max_bench.lean",
+        "experiments/fp_max_compare.lean",
+        "experiments/fp_max_timings.csv",
         "notes/2026-12-13-fixed-point.md",
         "lean/Subtail/FPEval.lean",
         "lean/Subtail/FPDecision.lean",
