@@ -11,21 +11,15 @@ variable (I : Instance k) (T : Test k D) (B : Reference k)
 abbrev Key := Pos B × Bool × Fin k
 abbrev Store (D : Type) := State (Key B) (PairT D)
 
-/-- Evaluate the old part only to stability, even for large function spaces. -/
-def inputs (a : Bool) (i : Pos B) (x : D) :=
+/-- Solve each cut once, independently of the cursor and suffix. -/
+def oldSolution (ax : Bool × D) : List D :=
   let G := prefixGraph I B
-  row G (settle (baseStep T a G x) (base_mono T a G x) 0 (Nat.zero_le _)).val i
+  List.ofFn (settle (baseStep T ax.1 G ax.2) (base_mono T ax.1 G ax.2) 0 (Nat.zero_le _)).val
 
-theorem inputs_eq (a : Bool) (i : Pos B) : inputs I T B a i = rows I T B a i := by
-  funext x
-  dsimp only [inputs]
-  rw [(settle _ _ 0 _).property]
-  rfl
-
-def expand (s : Store B D) (key : Key B) : List (PairT D) :=
+def expandWith (v : Bool × D → Pos B → D) (s : Store B D) (key : Key B) : List (PairT D) :=
   let (i,a,q) := key
   let c := oldColour I B i
-  let u := inputs I T B a i
+  let u := fun x => row (prefixGraph I B) (v (a,x)) i
   if clear I c q then
     if i.val = B.word.length then [lastT I T c a q u]
     else EnumF.all.flatMap fun b => EnumF.all.flatMap fun p =>
@@ -34,11 +28,13 @@ def expand (s : Store B D) (key : Key B) : List (PairT D) :=
       else []
   else []
 
+def expand := expandWith I T B (fun ax => base T ax.1 (prefixGraph I B) ax.2)
+
 theorem expand_last (s : Store B D) (a : Bool) (q : Fin k) (t : PairT D) :
     t ∈ expand I T B s (endpoint B,a,q) ↔
     clear I (oldColour I B (endpoint B)) q = true ∧
     t = pair I T B a (endpoint B) q [] := by
-  simp [expand, inputs_eq, endpoint, pair]
+  simp [expand, expandWith, endpoint, pair] <;> exact fun _ => Iff.rfl
 
 theorem expand_more (s : Store B D) (i : Pos B) (a : Bool) (q : Fin k) (t : PairT D)
     (hn : i.val ≠ B.word.length) :
@@ -46,7 +42,7 @@ theorem expand_more (s : Store B D) (i : Pos B) (a : Bool) (q : Fin k) (t : Pair
     clear I (oldColour I B i) q = true ∧
     ∃ b p, step I p b = some q ∧ ∃ u ∈ s (adv B i b,a,p),
       nextT I T (oldColour I B i) a q b (rows I T B a i) u = t := by
-  simp [expand, inputs_eq, hn, EnumF.all, EnumF.mem]
+  simp [expand, expandWith, hn, EnumF.all, EnumF.mem] <;> exact fun _ => Iff.rfl
 
 def Exact (s : Store B D) :=
   ∀ i a q t, t ∈ s (i,a,q) → ∃ rest, Tail I B i q rest ∧ pair I T B a i q rest = t
@@ -69,7 +65,7 @@ def invariant (s : Store B D) :=
 
 theorem round_ok (s : Store B D) (hs : invariant I T B prune s) :
     invariant I T B prune (grow prune s (expand I T B s)) := by
-  rw [grow,cache_eq]
+  unfold grow
   constructor
   · intro i a q t ht
     rcases List.mem_append.mp (survivor prune ht) with h | h
@@ -78,9 +74,24 @@ theorem round_ok (s : Store B D) (hs : invariant I T B prune s) :
   · rintro rfl key
     exact maximal _
 
-def output :=
-  solve prune (expand I T B) (invariant I T B prune) (round_ok I T B prune)
+/-- Materializing the old values here avoids re-solving the old graph for
+each comparison. The proof identifies the cached rule with the abstract one. -/
+def output : {s : Store B D // invariant I T B prune s ∧ closed s (expand I T B s) = true} :=
+  let data := materialize (oldSolution I T B)
+  let gen := expandWith I T B (fun ax i => ((read [] data ax)[i.val]?).getD Dom.bot)
+  have he : gen = expand I T B := by
+    unfold gen data expand
+    rw [cache_eq]
+    apply congrArg (expandWith I T B)
+    funext ax i
+    have solved := (settle (baseStep T ax.1 (prefixGraph I B) ax.2)
+      (base_mono _ _ _ _) 0 (Nat.zero_le _)).property
+    simp [oldSolution, base, solved]
+    erw [dif_pos i.isLt]
+    rfl
+  let out := solve prune gen (invariant I T B prune) (by rw [he]; exact round_ok I T B prune)
     (fun _ => []) ⟨fun _ _ _ _ h => (by cases h),fun _ _ => .nil⟩
+  ⟨out.val, out.property.1, by rw [← he]; exact out.property.2⟩
 
 abbrev lists := (output I T B prune).val
 
@@ -113,6 +124,11 @@ theorem covers_iff_tail (i : Pos B) (a : Bool) (q : Fin k) (r : PairT D) :
   · rintro ⟨rest,h,hle⟩
     obtain ⟨t,ht,le⟩ := complete I T B prune a h
     exact ⟨t,ht,Dom.trans hle le⟩
+
+theorem same_coverage : down (lists I T B true) = down (lists I T B false) := by
+  funext ⟨i,a,q⟩ r
+  exact Bool.eq_iff_iff.mpr ((covers_iff_tail I T B true i a q r).trans
+    (covers_iff_tail I T B false i a q r).symm)
 
 def check : Bool :=
   let s := lists I T B prune

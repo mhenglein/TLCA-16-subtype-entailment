@@ -70,15 +70,15 @@ theorem maximal (xs : List A) : Antichain (thin true xs) := by
 variable [EnumF K]
 
 /-- Materialize the finite key space once per round. Never tabulate A. -/
-def cache (f : K → List A) : K → List A :=
-  let entries := EnumF.all.map fun k => (k,f k)
-  fun k => ((entries.find? fun e => @decide (e.1 = k) (EnumF.decEq _ _)).map Prod.snd).getD []
+def materialize {V : Type} (f : K → V) := EnumF.all.map fun k => (k,f k)
 
-omit [Dom A] in
-@[simp] theorem cache_eq (f : K → List A) : cache f = f := by
+def read {V : Type} (defaultValue : V) (entries : List (K × V)) : K → V :=
+  fun k => ((entries.find? fun e => @decide (e.1 = k) (EnumF.decEq _ _)).map Prod.snd).getD defaultValue
+
+@[simp] theorem cache_eq {V : Type} (v : V) (f : K → V) : read v (materialize f) = f := by
   letI : DecidableEq K := EnumF.decEq
   funext k
-  unfold cache
+  unfold read materialize
   generalize he : List.find? _ _ = r
   cases r with
   | none =>
@@ -101,7 +101,7 @@ def closed (s new : State K A) :=
   simp [closed, EnumF.all, EnumF.mem]
 
 def grow (prune : Bool) (s new : State K A) :=
-  cache fun k => thin prune (new k ++ s k)
+  fun k => thin prune (new k ++ s k)
 
 theorem grow_le [EnumF A] (prune : Bool) (s new : State K A) :
     down s ⊑ down (grow prune s new) := by
@@ -109,7 +109,6 @@ theorem grow_le [EnumF A] (prune : Bool) (s new : State K A) :
   obtain ⟨b,hb,hab⟩ := covers_iff.mp h
   obtain ⟨c,hc,hbc⟩ := kept prune (List.mem_append_right (new k) hb)
   unfold grow
-  rw [cache_eq]
   exact covers_iff.mpr ⟨c,hc,Dom.trans hab hbc⟩
 
 theorem grow_ne (prune : Bool) {s new : State K A} (h : closed s new ≠ true) :
@@ -120,7 +119,7 @@ theorem grow_ne (prune : Bool) {s new : State K A} (h : closed s new ≠ true) :
   intro k a ha
   apply covers_iff.mp
   change down s k a = true
-  rw [he, grow, cache_eq]
+  rw [he]
   exact covers_iff.mpr (kept prune (List.mem_append_left (s k) ha))
 
 variable [EnumF A]
@@ -133,13 +132,15 @@ def solve [EnumF A] (prune : Bool) (expand : State K A → State K A)
     (step : ∀ s, Inv s → Inv (grow prune s (expand s)))
     (s : State K A) (hs : Inv s) :
     {t : State K A // Inv t ∧ closed t (expand t) = true} :=
-  let new := cache (expand s)
+  let new := read [] (materialize (expand s))
   if h : closed s new then
     ⟨s, hs, by simpa [new] using h⟩
   else
-    solve prune expand Inv step (grow prune s new) (by simpa [new] using step s hs)
+    let next := read [] (materialize (grow prune s new))
+    solve prune expand Inv step next (by simpa [new,next] using step s hs)
 termination_by remaining s
 decreasing_by
+  rw [cache_eq]
   exact (above_step (grow_le prune s new) (grow_ne prune h) _).2 (EnumF.mem _)
 
 end Subtail.FP.Max
