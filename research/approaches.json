@@ -680,6 +680,10 @@
       "next_step": "See the open questions in STATE.md and issue 37 before taking a new scope.",
       "record": "research/approaches/A018.md",
       "evidence": [
+        "notes/2026-12-13-fixed-point.md",
+        "lean/Subtail/FPEval.lean",
+        "lean/Subtail/FPDecision.lean",
+        "experiments/fp_compare.lean",
         "lean/README.md",
         "notes/2026-09-04-lean-core.md",
         "lean/Subtail/Conditional.lean",

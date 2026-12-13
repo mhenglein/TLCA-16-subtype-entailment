@@ -48,3 +48,49 @@ With A fixed, the least Boolean solution is exactly finite successful derivation
 For Finish, store at each non-end vertex and each state q the possibility of a safe finite completion starting at q. Allow immediate success at the original initial state. Otherwise follow K_b to a non-end vertex with an allowed predecessor p, exactly as in Section 8. To make destination tests local, store a second copy of the completion bit guarded by the destination safety checks. At e read the unguarded bit at F(e) for the end state. These positive equations express the finite walks by induction on their length in one direction and on the iteration number in the other. In particular the empty walk imposes no fresh safety check on the starting cursor.
 
 Use the disjunction of zero through k−2 iterations of Pre on Finish. Products of the test domains implement disjunction. Lemma 5.2 and the existing one-letter reduction in Section 9 now give the same terminal answer, with the empty word checked separately. The split, periodic branch, arbitrary-tree interpretation, finite-tree consequence and explicit-top reduction are unchanged. This argument neither proves a smaller numerical witness bound nor predicts faster execution. Enumerating pairs of tables can be prohibitively expensive.
+
+## Lean verification
+
+The [uniform theorem](../lean/Subtail/FPEval.lean#L175) takes a test and the original instance. Its construction never receives the reference. Its proof quantifies over the actual coloured prefix graph of every safe reference and requires one whole labelled extension.
+
+```lean
+(pre I T).check (prefixGraph I B) = true ↔
+  ∃ C, FirstReturnExt I B C ∧ T.check (prefixGraph I C) = true
+```
+
+The [local equations](../lean/Subtail/FPTest.lean) and [cut](../lean/Subtail/FPCut.lean) identify the least solution after restoring the entry. The [scanner](../lean/Subtail/FPScan.lean) and [suffix proof](../lean/Subtail/FPSuffix.lean) use lower bounds for both tables. [Evaluation](../lean/Subtail/FPEval.lean) proves the exact table identities and reconstructs the generator even from an arbitrary supplied extension. [Finish](../lean/Subtail/FPFinish.lean) checks the endpoint test against the original path semantics. The [terminal proof](../lean/Subtail/FPTerminal.lean) chooses a depth and uses the existing rank bound.
+
+The [comparison theorems](../lean/Subtail/FPDecision.lean#L176) prove Boolean equality for every terminal instance, every bottom/product expression input and every explicit-top expression input. Both entailment theorems use the original semantics for arbitrary trees. The proofs of correctness come first and do not appeal to these equalities. The finite-tree decision and the original numerical bounds remain available via the published route.
+
+### Dependency comparison
+
+[Checked revision](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/be99f159f0be4652e37807b0f6d0b0974002c80a). The [audit](../experiments/fp_compare.lean) follows types and bodies recursively, counting distinct declarations rooted at `Subtail`, including generated declarations. The numbers measure neither the number of handwritten lemmas nor elapsed time.
+
+| Correctness proof | Published | Fixed point | Fewer |
+|---|---:|---:|---:|
+| Terminal witness under terminal finals | 2,068 | 1,014 | 51.0% |
+| Arbitrary trees, bottom and product | 2,931 | 1,895 | 35.3% |
+| Arbitrary labelled trees, explicit top included | 3,214 | 2,167 | 32.6% |
+
+The local preimage results have different statements. The published general query closure reaches 1,729 declarations. The endpoint lemma reaches 672. The proof on the right retains 67 declarations in RankQueryCoverage, 96 in RankQuerySound and four in RankQueryCompiler, including the trace representation, surgery and colour maps. The audit rejects dependencies on the old diagram compiler, closure theorems and terminal or entailment procedures. The broad file imports remain. A clean build therefore compiles both routes. No old proof files or default imports were changed.
+
+### Verification commands
+
+Use the repository's Lean 4.33.1 toolchain. From the repository root run
+
+```sh
+cd lean
+lake build +Subtail.FPDecision
+lake env leanchecker Subtail.FPDecision
+lake env lean ../experiments/fp_compare.lean
+lake env lean --run ../experiments/fp_cases.lean
+lake env lean ../experiments/fp_terminal.lean
+lake env lean Examples16.lean
+lake env lean ../experiments/fp_examples.lean
+```
+
+A fresh checkout passed the 59-job build, kernel replay and the declaration audit. Both executable entailment definitions depend on `propext` and `Quot.sound`. The correctness theorems additionally use `Classical.choice`. The original and alternative passed the same ten expression examples. These can terminate through shortcuts. Two terminal controls and four tests of the finishing walk check the zero-depth case, a safe step, a bad state, an unwanted return and a forbidden flag. The seven direct scanner cases exercise actual preimages on Boolean tests, including one- and two-letter returns, a self-loop without a base case, a failure edge and a blocked state.
+
+### Cost and scope
+
+The proof defines a finite algorithm, but the tables can be enormous. For a three-state instance Finish has seven Boolean coordinates, hence 128 possible values. A single preimage permits 128^256 pairs of tables, before assigning anything to vertices. The algorithm stops at a stable assignment and checks each proposed bound before following the next scan bit. It still enumerates candidate tables. The direct tests do not demonstrate practical evaluation of a promoted three-state Finish test. There is no speedup claim. The next practical question is whether one can retain only maximal reachable table pairs, with a proof that pruning preserves the common extension.
