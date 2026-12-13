@@ -1,7 +1,7 @@
 {
   "status": "Canonical LaTeX manuscript",
   "canonical_source": "output/pdf/subtail-paper.tex",
-  "repository_revision_at_render": "68356831768d0fb20f150457ecbd055aaeca4158",
+  "repository_revision_at_render": "e89e0e29faca7fdf7a3e4caa6530990b04c0f37e",
   "source_files_match_render_revision": true,
   "mathematical_source_revisions": [
     "4159c58bd3ff683d837d23b3eb4c18eef82e8d4d",
@@ -13,12 +13,13 @@
   },
   "source_date_epoch": 1797110400,
   "sources": {
-    "output/pdf/subtail-paper.tex": "f5e36efaa674b7f87cfb830fb17bb18c9cc979c0958c98707c48a40c33fdf4eb",
-    "paper/build.py": "de280f9cfbda8a64bb0052cb8c022eabed59e96814b21a22a95048669e2a5f70",
-    "paper/check.py": "baef87c39cf1fc9469ed3ab77f923ac9e0253b035a894b57af6c10f166cfab84",
+    "output/pdf/subtail-paper.tex": "e9b01989bc4c2562a236465b8383163b1b6f0b3612fa8ef44728b3a4b497e493",
+    "paper/build.py": "b68d413675ff34d219490619c07138e32cf7897291946f900a12334d7a2b990a",
+    "paper/check.py": "41f274c549a12893585afc650f18d9fa4290599f6a0c77f094c3e5d4b2b708b8",
     "paper/lean-map.json": "54d908e9c9b73ab911bdc00cc25b42f193ae594a84782b7352cb02a631ab1cc8",
     "paper/references.bib": "1c55b4fd8d95dfbe5cdffabac3c47124fd8a094f7b77753deb0612d8af00f047"
   },
-  "pdf_sha256": "3b17b67e5424c2cb44e7152f7cce48578b52776ae020ee4469eeadca3ade03db",
+  "package_sha256": "832f2bddb8e5d2062d2120ba0df506ae497736c04f89d61f9c5a9799aba6c932",
+  "pdf_sha256": "4ca9d1cf6e0193ef6c266f21a06a964ec21f36490f4cda62e7c3c4b92d7ddf71",
   "validation": "LaTeX checked by paper/check.py and compiled directly with Tectonic."
 }
