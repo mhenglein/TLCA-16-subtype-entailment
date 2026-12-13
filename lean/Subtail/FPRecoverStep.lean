@@ -57,20 +57,21 @@ theorem arcs_extend (v : Node B (x::S)) (hv : Real I T B a (x::S) v) :
   funext j
   cases j using Fin.cases <;> rfl
 
-def solveCut : Pos B → D :=
-  let data := Max.oldSolution I T B (a,x)
-  fun i => (data[i.val]?).getD Dom.bot
+def readCut (data : List D) (i : Pos B) : D := (data[i.val]?).getD Dom.bot
 
-theorem solveCut_eq : solveCut I T B a x = cut I T B a x := by
+theorem readCut_eq : readCut B (Max.oldSolution I T B (a,x)) = cut I T B a x := by
   funext i
   have solved := (settle (baseStep T a (prefixGraph I B) x)
     (base_mono _ _ _ _) 0 (Nat.zero_le _)).property
-  simp [solveCut,Max.oldSolution,cut,base,solved]
+  simp [readCut,Max.oldSolution,cut,base,solved]
   erw [dif_pos i.isLt]
   rfl
 
 def refineGraph (g : Graph B S) : Graph B (x::S) :=
-  let z := solveCut I T B a x
+  -- Materialize before partial application. A function returning a function
+  -- can otherwise recompute the entire cut at every lookup.
+  let data := Max.oldSolution I T B (a,x)
+  let z := readCut B data
   let roots := g.1.map (extendStop I T B a S x z)
   (roots,walk (extend I T B a S x g z) [] roots)
 
@@ -78,7 +79,8 @@ def refineGraph (g : Graph B S) : Graph B (x::S) :=
 theorem refine_eq :
     refineGraph I T B a S x (model I T B a S) = model I T B a (x::S) := by
   unfold refineGraph
-  rw [solveCut_eq]
+  dsimp only
+  rw [readCut_eq]
   change ((stops I T B a S).map _,walk _ [] ((stops I T B a S).map _)) = _
   rw [stops_extend]
   refine Prod.ext rfl ?_
