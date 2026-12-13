@@ -48,6 +48,33 @@ instance (n : Nat) [Code A] : Code (Fin n → A) where
     intro f g h
     exact funext fun i => List.map_inj_left.mp (codes_inj h) i (List.mem_finRange i)
 
+-- Work directly with strict lexicographic order so the finite comparison
+-- proofs require no classical choice.
+private theorem code_anti {xs ys : List Nat} (h : xs ≤ ys) (g : ys ≤ xs) : xs = ys := by
+  induction xs generalizing ys with
+  | nil =>
+    cases ys with
+    | nil => rfl
+    | cons => exact False.elim (g .nil)
+  | cons x xs ih =>
+    cases ys with
+    | nil => exact False.elim (h .nil)
+    | cons y ys =>
+      have e := Nat.le_antisymm (Nat.le_of_not_lt fun a => h (.rel a))
+        (Nat.le_of_not_lt fun a => g (.rel a))
+      subst y
+      exact congrArg (x :: ·) (ih (fun a => h (.cons a)) (fun a => g (.cons a)))
+
+private theorem code_trans {x y z : List Nat} (h : x ≤ y) (g : y ≤ z) : x ≤ z := by
+  by_cases a : x < y
+  · exact fun b => g (List.lt_trans b a)
+  · exact code_anti h a ▸ g
+
+private theorem code_total (x y : List Nat) : x ≤ y ∨ y ≤ x := by
+  by_cases h : x < y
+  · exact .inl (fun g => List.lex_irrefl Nat.lt_irrefl x (List.lt_trans h g))
+  · exact .inr h
+
 variable [Dom A] [Code A]
 def before (x y : A) : Bool := decide (encode x ≤ encode y)
 
@@ -64,11 +91,11 @@ def box (xs : List A) : Box A where
     (by
       intro a b c h g
       simp only [before,decide_eq_true_eq] at *
-      exact List.le_trans h g)
+      exact code_trans h g)
     (by
       intro a b
       simp only [before,Bool.or_eq_true,decide_eq_true_eq]
-      exact List.le_total _ _) _
+      exact code_total _ _) _
 
 theorem box_mem {x : A} {xs : List A} (h : x ∈ (box xs).items) : x ∈ xs :=
   Max.survivor true (List.mem_mergeSort.mp h)
@@ -102,14 +129,40 @@ theorem member_of_incl {s t : Box A} (h : Incl s t) (g : Incl t s) {x : A}
   have e := box_anti s hx hz (Dom.trans le le')
   exact (Dom.anti le (Dom.trans le' (sub_of_eq e.symm))).symm ▸ hy
 
+omit [Dom A] in
+private theorem sorted_unique {xs ys : List A}
+    (s : xs.Pairwise fun x y => before x y = true)
+    (t : ys.Pairwise fun x y => before x y = true)
+    (u : xs.Nodup) (v : ys.Nodup) (same : ∀ a, a ∈ xs ↔ a ∈ ys) : xs = ys := by
+  induction xs generalizing ys with
+  | nil => cases ys with
+    | nil => rfl
+    | cons y ys => cases ((same y).mpr (.head _))
+  | cons x xs ih =>
+    cases ys with
+    | nil => cases ((same x).mp (.head _))
+    | cons y ys =>
+      obtain ⟨sx,s⟩ := List.pairwise_cons.mp s
+      obtain ⟨ty,ts⟩ := List.pairwise_cons.mp t
+      have e : x = y := by
+        rcases List.mem_cons.mp ((same x).mp (.head _)) with e | hx
+        · exact e
+        rcases List.mem_cons.mp ((same y).mpr (.head _)) with e | hy
+        · exact e.symm
+        exact inj (code_anti (of_decide_eq_true (sx y hy)) (of_decide_eq_true (ty x hx)))
+      subst y
+      obtain ⟨ux,u⟩ := List.nodup_cons.mp u
+      obtain ⟨vx,v⟩ := List.nodup_cons.mp v
+      refine congrArg (x :: ·) (ih s ts u v fun a => ?_)
+      by_cases ha : encode a = encode x
+      · simp [inj ha,ux,vx]
+      · simpa [show a ≠ x from fun e => ha (congrArg encode e)] using same a
+
 theorem box_unique {s t : Box A} (h : Incl s t) (g : Incl t s) : s = t := by
   have nd (u : Box A) : u.items.Nodup :=
     List.Pairwise.imp (fun {_ _} hh e => hh.1 (sub_of_eq e)) u.anti
-  have perm := (List.perm_ext_iff_of_nodup (nd s) (nd t)).mpr
+  have eq := sorted_unique s.sorted t.sorted (nd s) (nd t)
     (fun _ => ⟨member_of_incl h g,member_of_incl g h⟩)
-  have eq := List.Perm.eq_of_pairwise (le := fun x y => before x y = true)
-    (fun _ _ _ _ a b => inj (List.le_antisymm (of_decide_eq_true a) (of_decide_eq_true b)))
-    s.sorted t.sorted perm
   cases s; cases t; cases eq; rfl
 
 instance : Dom (Box A) where
