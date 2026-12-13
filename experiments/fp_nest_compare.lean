@@ -28,13 +28,31 @@ theorem finish_correct (I : Instance k) (n : Nat) (B : Reference k) (hB : SafeRe
       ∃ C, Promotes I n B C ∧ Sat (prefixGraph I C) (finishQuery I) := by
   simp only [check_correct _ _ _ _ hB,finish_iff]
 
+-- Match the two evaluators used by the timing harness on arbitrary tests.
+theorem sparse_pre_correct (I : Instance k) (T : Test k D) (B : Reference k) (hB : SafeReference I B) :
+    Sparse.check I (pre I T) B = true ↔
+      ∃ C, Promotes I 2 B C ∧ T.check (prefixGraph I C) = true := by
+  rw [Sparse.check_correct _ _ _ hB]
+  constructor
+  · rintro ⟨A,ha,ok⟩
+    obtain ⟨C,hc,h⟩ := (pre_correct I T A ha.safe).mp ok
+    exact ⟨C,.step ha (.step hc (.refl C)),h⟩
+  · rintro ⟨C,hc,ok⟩
+    obtain ⟨A,ha,h⟩ := promotes_succ_iff.mp hc
+    obtain ⟨E,he,hz⟩ := promotes_succ_iff.mp h
+    exact ⟨A,ha,(pre_correct I T A ha.safe).mpr ⟨C,promotes_zero_eq hz ▸ he,ok⟩⟩
+
+theorem two_correct [Code D] (I : Instance k) (T : Test k D) (B : Reference k) (hB : SafeReference I B) :
+    check I T B 2 = true ↔ ∃ C, Promotes I 2 B C ∧ T.check (prefixGraph I C) = true :=
+  check_correct I T B 2 hB
+
 end Subtail.FP.Nest
 
 open Subtail.FP
 run_cmd do
   let env ← getEnv
   for n in [``Sparse.check_correct, ``Nest.reuse_eq, ``Nest.reuse_correct, ``depth_correct,
-            ``Nest.finish_correct, ``Nest.check_correct, ``Nest.same_depth] do
+            ``Nest.sparse_pre_correct, ``Nest.two_correct, ``Nest.finish_correct, ``Nest.check_correct, ``Nest.same_depth] do
     let all := visit env [n]
     if all.contains ``sorryAx then throwError "Placeholder in {n}"
     logInfo m!"{n} {(all.toList.filter fun c => c.getRoot == `Subtail).length}"
