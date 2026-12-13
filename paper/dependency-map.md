@@ -1,9 +1,8 @@
 # Proof dependency map
 
-The first graph gives the mathematical route used by C081 at source checkpoint
-`c946d86b9e65da2877e0df42c710abbdcb5a4037`. Numbered results refer to the
-[ordinary manuscript](manuscript.md); exact declarations and source identities
-are in the [Lean map](lean-map.md).
+Theorem 14.4 reduces the question with top to Theorem 1.1. The graph below
+shows how the bottom/product decision works. See the [paper](manuscript.md)
+and the [declaration map](lean-map.md) for precise statements.
 
 ```mermaid
 flowchart TD
@@ -36,7 +35,7 @@ stronger quantitative hypothesis. Finite native tests, CI status and agreement
 between reviewers are evidence records, not edges replacing a mathematical proof.
 
 The [generated import closure](imports.md) lists the actual source modules
-reachable from `Subtail.EntailmentDecision` and `Subtail.FiniteTreeDecision`. It is a different object: imports
+reachable from all three decisions. It is a different object: imports
 may carry unused theorems and fixture definitions. The full default `Subtail`
 aggregator also retains exploratory results. Use declaration-level dependency
 and axiom audits to identify proof dependencies; do not infer them merely from
@@ -44,7 +43,6 @@ an import edge.
 
 ## Finite-tree consequence
 
-The C085 declarations use source pin `4159c58bd3ff683d837d23b3eb4c18eef82e8d4d`.
 The arbitrary theorem above remains a dependency; the finite extension does not
 replace its terminal argument.
 
@@ -70,28 +68,24 @@ this graph implies no new global shortest-witness estimate.
 
 ## Explicit-top decision and hardness
 
-C088's ordinary full-expression theorem is paper Theorem 14.4. The core
-language lemmas use `0eff4818d990821fd1c08f704a2392f2d0047cf5`. This optional
-Std-only module is built and audited explicitly; it is not in the default
-C081/C085 import closure.
+[Theorem 14.4](../lean/Subtail/TLCA16.lean) uses totalized labelled trees.
+Each step below has a checked proof.
 
 ```mermaid
 flowchart TD
-  L[Arbitrary labelled bottom/product/top trees] -->|Lemma 14.1; ordinary| P[Covering prefix-closed language pairs]
-  E[Finite explicit-top expressions] -->|Exact naming and projections; ordinary| S[Positive and negative top-free systems]
+  L[Arbitrary labelled bottom/product/top trees] -->|Lemma 14.1| P[Covering prefix-closed language pairs]
+  E[Finite explicit-top expressions] -->|Compile both projections| S[Positive and negative top-free systems]
   S --> H[Least forced-top languages]
   H -->|Lemma 14.2; Lean language core| I[Right ideals, containment and exclusion]
   I -->|Lemma 14.3; Lean language core| U[Every projected model lifts under opposite SAT]
   P --> V[Source SAT and query decomposition]
   U --> V
   S --> Q[At most four C081 calls]
-  V -->|Theorem 14.4; ordinary final composition| D[Explicit-top arbitrary-tree decision]
+  V -->|Theorem 14.4| D[Explicit-top arbitrary-tree decision]
   Q --> D
 ```
 
-The labelled-tree identification, expression compiler and final executable
-composition are ordinary proofs, not complete Lean source interfaces. The
-forced-top family is not enumerated at runtime. Neither projection alone
+The forced-top family is not enumerated at runtime. Neither projection alone
 reflects source entailment; the opposite-SAT premise and vacuity gates matter.
 
 C087 is separate from this graph: HR98's binary CLOSED-UNIV source reduces

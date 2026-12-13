@@ -25,7 +25,6 @@ def main():
     source = (PAPER / "manuscript.md").read_text()
     title, body = source.split("\n", 1)
     title = title.removeprefix("# ")
-    body = body.replace("Authors and affiliations: **[placeholders]**.\n", "", 1)
     # Promote section levels after extracting the title; numbers are authored.
     body = re.sub(r"^##", "#", body, flags=re.M)
     # Keep the proof-end symbol with the preceding sentence.
@@ -47,7 +46,7 @@ def main():
         if not local.is_file():
             raise ValueError(f"Missing manuscript link: {target}")
         suffix = sep + fragment if sep else ""
-        return f"[{label}](https://github.com/mhenglein/subtail/blob/{revision}/{rel}{suffix})"
+        return f"[{label}](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/{revision}/{rel}{suffix})"
     body = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", absolute_link, body)
     # Force a separate contents page after the abstract and before Section 1.
     body = body.replace("# 1. Introduction", "\\newpage\n\\begingroup\\fontsize{9}{10}\\selectfont\n\\tableofcontents\n\\endgroup\n\\newpage\n\n# 1. Introduction", 1)
@@ -60,8 +59,8 @@ def main():
     md.write_text(body)
     tex = OUT / "subtail-paper.tex"
     run(["pandoc", str(md), "--from=markdown+tex_math_dollars+raw_tex", "--standalone",
-         "--to=latex", "--metadata", f"title={title}", "--metadata", "author=Author and affiliation placeholders",
-         "--metadata", "date=21 September 2026",
+         "--to=latex", "--metadata", f"title={title}",
+         "--metadata", "date=13 December 2026",
          "--citeproc", "--bibliography", str(PAPER / "references.bib"),
          "--csl", str(PAPER / "references.csl"), "--metadata", "link-citations=true",
          "--variable", "documentclass=article", "--variable", "fontsize=11pt", "--variable", "papersize=a4",
@@ -84,7 +83,7 @@ def main():
     source_matches = all(committed_source_matches(p) for p in source_paths)
     mapping = json.loads((PAPER / "lean-map.json").read_text())
     manifest = {
-        "status": "research draft; licensing pending; author placeholders",
+        "status": "Mathematical manuscript",
         "repository_revision_at_render": revision,
         "source_files_match_render_revision": source_matches,
         "mathematical_source_revisions": sorted({

@@ -1,13 +1,13 @@
-# Subtype entailment for bottom and binary product, with an explicit-top extension
-
-Authors and affiliations: **[placeholders]**.
+# Deciding subtype entailment for bottom, top and binary product
 
 ## Abstract
 
-We give a terminating decision procedure for entailment between finite type
-expressions built from variables, bottom, and one covariant binary product.
+We decide whether a finite set of subtype constraints implies a given
+inequality. Expressions contain variables, bottom, top and binary product.
+The two arguments of the product are covariant.
 Variables range over arbitrary trees, including infinite nonregular trees.
-The proof reduces failure of entailment to a finite automaton problem with
+We first remove top by two complementary projections (Section 14).
+For the resulting top-free problem, the proof reduces failure of entailment to a finite automaton problem with
 constraints on agreeing suffixes. The automata obtained from subtyping have
 an absorption property that separates this problem into a terminal case and
 an infinite-continuation case. The latter admits a finite periodic monitor.
@@ -28,10 +28,9 @@ finite models; without such a cycle, every failed query has a finite canonical
 countermodel. This dichotomy gives a second executable decision theorem,
 also formalized in Lean. A separate logspace reduction from all-accepting
 automaton universality proves PSPACE-hardness over arbitrary and regular
-bottom/product trees. Finally, a dual projection reduces arbitrary-tree
-entailment with an explicit top element to at most four top-free entailment
-tests. The latter reduction has an ordinary mathematical proof and a Lean
-formalization of its language-level lifting argument.
+bottom/product trees. The executable reduction for explicit top uses at most
+four top-free calls. Lean proves its correctness for labelled trees under
+the greatest relation satisfying the root rule.
 
 ## 1. Introduction and main result
 
@@ -42,7 +41,16 @@ may find some consistent assignment without deciding what holds in all of
 them. Recursive types add a second difficulty, because a counterexample may
 require an infinite tree even though the input expressions are finite.
 
-We study the signature consisting of bottom and one covariant binary product.
+Rehof's Problem 16 [@TLCA16] asks for a decision in the presence of both
+bottom and top. Theorem 14.4 answers it for a covariant binary constructor.
+For example, $\top\le\top\times\top$ fails at the root. Replacing top by
+the infinite all-product tree would turn that failure into equality.
+We distinguish two questions at each address: is the label different from
+bottom, and is it different from top? The first observation grows with the
+tree in the subtype order, while the second shrinks. Section 14 proves why
+counterexamples found using one observation can be lifted to actual trees.
+
+We start with bottom and one covariant binary product.
 Variables range over all trees in this signature, with no regularity
 restriction. The main result is a terminating decision procedure for the full
 finite-expression entailment problem in this domain. Its central ingredient
@@ -73,7 +81,7 @@ structural from nonstructural subtyping, and finite from infinite semantics,
 in both algorithms and complexity claims.
 
 Our order is nonstructural: bottom lies below products of arbitrary shape.
-The variable domain, however, has no explicit top-labelled leaf. The presence
+In Sections 2--13 the variable domain has no explicit top-labelled leaf. The presence
 of a greatest infinite product tree does not identify these two signatures.
 In particular, a lower-bound construction whose constraints mention only
 products can still use top in its valuations. The Henglein--Rehof hardness
@@ -137,12 +145,8 @@ The contributions can therefore be separated as follows.
    arbitrary and regular bottom/product valuations by a logspace construction.
    This gives a lower bound, not a matching complexity classification.
 4. Section 14 proves a reduction with at most four top-free calls for arbitrary
-   bottom/product/top trees. Its language-level lifting lemmas are checked in
-   Lean; its labelled-tree and expression-level composition is an ordinary
-   mathematical proof.
-
-These statements specify the results proved here; their priority remains a
-separate literature question.
+   bottom/product/top trees. Lean checks the expression-level decision on
+   labelled trees via the covering pairs of Lemma 14.1.
 
 ### 1.2 Proof strategy
 
@@ -1554,9 +1558,6 @@ lemma, and is not used as a decision theorem. These comparisons delimit the
 results on which the present proof relies. Section 14 treats explicit top
 with the same single covariant binary constructor; additional constructors
 and contravariant arguments are not covered by that extension.
-The comparison concerns the stated theorems and their semantic domains;
-it establishes neither publication priority nor the impossibility of another
-reduction to an earlier decidable fragment.
 
 ## 13. Entailment over finite trees
 
@@ -1801,29 +1802,28 @@ involution $d$ that preserves products and satisfies $P(d(t))=Q(t)$.
 
 ### 14.2 Two finite top-free projections
 
-Name every subexpression of the premises and query. Retain one shared name
-for each original variable. For each named constant or product, add its exact
-defining equation. The resulting finite system $S$ has clauses
+Call the input $S$. In the positive projection $S^+$, keep each variable,
+bottom and product, and replace top by a fresh variable $\omega$.
+Add the two inequalities expressing $\omega\times\omega=\omega$.
+The lower bound $\omega\times\omega\le\omega$ alone forces the full
+address set $W$. The root belongs to the left side,
+and whenever a word belongs to $\omega$, prefixing it by either bit
+produces another word in $\omega$. Induction gives all words.
+Conversely $W$ satisfies the equation. Including the upper bound lets
+the solver use it as a premise without a search. In the negative projection $S^-$,
+reverse each inequality, exchange bottom and top, and apply the same
+translation. Write $dS$ for the reversed system with exchanged constants.
+Each projection reserves slot zero and sends variable $i$ to $i+1$.
+The two fresh slots belong to different calls.
 
-$$x\le y,\qquad x=\bot,\qquad x=\top,\qquad x=y\times z,$$
+For the proof, use the expressions themselves as names. In addition to the
+input inequalities, take the defining clauses
+$x=\bot$, $x=\top$ and $x=y\times z$ whenever the expression $x$ has that
+form. No enumeration of expressions is needed. Induction on the syntax
+shows that every assignment to the variables extends uniquely to these
+names by evaluation. The program traverses only the finite input. Its
+top-free solver performs the finite normalization of Lemma 2.1.
 
-and a query $a\le b$. Equations are expressible as two inequalities by
-antisymmetry. Every original model extends by expression evaluation.
-Conversely, induction on finite expressions identifies each name with its
-expression in every normalized model. Restriction then preserves all premises
-and both query values. Thus naming preserves satisfiability and failed queries
-in both directions, including repeated occurrences of the same variable.
-
-Construct $S^+$ by preserving inequalities, bottom equations and product
-equations, replacing every top equation by $x=\omega$, and adding
-$\omega=\omega\times\omega$ for one fresh name. In the top-free domain
-this last equation has the unique solution $W$: it supplies the root and
-closes the language under prefixing by either bit, so induction gives every
-word. Here $W$ is a projection value, not an order-preserving replacement for
-the source top leaf.
-
-Define $dS$ by reversing inequalities, exchanging bottom and top equations,
-and preserving product equations. Put $S^-=(dS)^+$, with its own fresh name.
 Write $\mathcal M^+(S)$ for the families $A=(A_x)$ of prefix-closed languages
 satisfying the following conditions, indexed by the clauses of $S$ before
 applying the projection:
@@ -1835,7 +1835,8 @@ A_x&=&W&\text{if }x=\top,\\
 A_x&=&\{\epsilon\}\cup0A_y\cup1A_z&\text{if }x=y\times z.
 \end{array}$$
 
-These are exactly the restrictions of top-free models of $S^+$. The negative
+These are exactly the families obtained by evaluating the translated
+expressions in top-free models of $S^+$. The negative
 families $\mathcal M^-(S)=\mathcal M^+(dS)$ satisfy reversed inclusions,
 exchanged constants, and the same product-language equations. Every labelled
 model of $S$ gives a family in each class by Lemma 14.1. The converse needs
@@ -1856,8 +1857,7 @@ x=y\times z:& w\in H_y\Longleftrightarrow0w\in H_x,\\
 
 Each equivalence is two inference rules. There is no bottom seed and no
 unconditional product-root seed. This inductive definition allows recurrent
-systems and arbitrarily long derivations. For finite $S$ it is a finite rule
-scheme; the algorithm below does not enumerate its possibly infinite closure.
+systems and arbitrarily long derivations. The rules concern the proof only. The algorithm never enumerates their closure.
 
 **Lemma 14.2.** Every $H_x$ is a right ideal. For every positive family
 $A\in\mathcal M^+(S)$ and every negative family $B\in\mathcal M^-(S)$,
@@ -1924,7 +1924,7 @@ and one covariant binary product is decidable over arbitrary possibly infinite
 trees. There is an effective reduction using at most four entailment calls
 in the top-free domain of Theorem 1.1, with no satisfiability promise.
 
-*Proof.* For normalized names $a,b$, the exact equivalence is
+*Proof.* For query expressions $a,b$, the exact equivalence is
 
 $$\begin{aligned}
 S\models a\le b\quad\Longleftrightarrow\quad
@@ -1946,10 +1946,8 @@ $\bot\times\bot\le\bot$ is false in every top-free valuation. Hence
 $$\operatorname{Unsat}(C)=E(C,\bot\times\bot,\bot)$$
 
 tests inconsistency. Evaluate the right side of (14.3) using these two
-inconsistency tests and the two projected query tests. Naming and projection
-produce finite inputs in the exact top-free signature; each call terminates.
-The infinite family $H$ is used only in the correctness proof. Naming
-preserves the original query, so this proves the full-expression result.
+inconsistency tests and the two projected query tests. The projected inputs are finite. Each call terminates by Theorem 1.1.
+The infinite family $H$ occurs only in the correctness proof.
 $\square$
 
 For example, $\top\le\top\times\top$ is false. The positive projection
@@ -1963,9 +1961,8 @@ Every source query is then vacuously true.
 A separating projected word is preserved as a totalized observation address.
 It need not be an actual node of both source trees: an actual label clash may
 occur at an earlier prefix. The argument establishes the arbitrary-tree
-decision and a language-level lifting theorem. It gives no new tight runtime
-bound, finite-tree extension, theorem for additional constructors or variance,
-or complete expression-level Lean implementation for explicit top.
+decision and a language-level lifting theorem. A tight runtime bound, finite-tree transfer with explicit top and changes
+to the constructor signature require separate arguments.
 
 ## 15. Formalization and further questions
 
@@ -1985,19 +1982,14 @@ the forced-loop obstruction or the acyclic word bound. Neither is an assumption
 left to the caller. The argument then uses the same normalization and arbitrary
 entailment implementation.
 
-The accompanying artifact [@SubtailArtifact] contains the source, reproduction
-instructions, examples and a result-by-result map with twenty-three checked
-entries and seven ordinary-proof records listed separately:
-seventeen for the lemmas and theorems supporting the arbitrary-tree decision
-in Sections 1--10, four for the finite-tree results in Sections 1 and 13, and
-two for the explicit-top language argument in Section 14. Corollaries 11.1
-and 13.4, Propositions 12.1--12.2, Theorem 12.3, Lemma 14.1 and Theorem 14.4
-are ordinary mathematical results proved here; they are identified separately
-from the checked declarations. The explicit
-seed-dependent estimate (13.2) is derived in the text; the formal semantic
-transfer needs the existence of a uniform bound. The correspondence map
-also distinguishes the mathematical dependencies from the larger source
-import graph.
+The accompanying proof [@SubtailArtifact] checks Theorem 14.4 for trees
+labelled at every address, with each leaf label persisting at all extensions.
+Section 14.1 explains how to prune such a labelling to its actual domain.
+Lean proves the root-rule characterization, realizes covering pairs as trees
+and checks evaluation, projection, lifting and the four tests. It uses the same top-free decision
+procedure with proved shortcuts. The quantitative estimate (13.2) and
+the complexity reduction of Theorem 12.3 are mathematical arguments.
+The finite-tree program needs only the existence of a uniform bound.
 
 Several questions remain. The finite query construction is large, and the
 qualitative argument does not give a tight complexity classification or a
@@ -2010,14 +2002,7 @@ answers, graph finiteness is checked separately at the variable roots.
 Other constructor arities, competing labels, and
 contravariant arguments likewise require separate semantic transfers.
 
-Section 14 resolves the competing bottom/product/top labels by compatible
-projections. Lean checks Lemmas 14.2 and 14.3 over arbitrary predicate languages,
-as well as the paired-language satisfiability and entailment decomposition.
-The labelled-tree correspondence, finite expression naming and projection
-compiler, and final four-call composition remain ordinary mathematical proofs.
-They are not yet a complete expression-level Lean implementation for explicit
-top. Theorem 12.3 is likewise an ordinary reduction, not a checked complexity
-theorem. Its PSPACE lower bound leaves membership in PSPACE for the full
+The PSPACE lower bound leaves membership in PSPACE for the full
 bottom/product problem unresolved.
 
 ## References

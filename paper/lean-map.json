@@ -18,7 +18,8 @@
           "Tree"
         ]
       ],
-      "legacy_id": "P1"
+      "legacy_id": "P1",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1"
     },
     {
       "id": "Theorem 1.2",
@@ -220,7 +221,8 @@
           "fresh_edge_shape"
         ]
       ],
-      "legacy_id": "P10"
+      "legacy_id": "P10",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1"
     },
     {
       "id": "Theorem 7.1",
@@ -259,7 +261,8 @@
           "closure_iff"
         ]
       ],
-      "legacy_id": "P11"
+      "legacy_id": "P11",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1"
     },
     {
       "id": "Lemma 8.1",
@@ -429,9 +432,44 @@
       ]
     },
     {
+      "id": "Lemma 14.1",
+      "statement": "Order and realization of covering pairs on totalized labelled trees. The paper also describes pruning to the actual domain.",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
+      "declarations": [
+        [
+          "TLCA16",
+          "Tree"
+        ],
+        [
+          "TLCA16",
+          "RootRule"
+        ],
+        [
+          "TLCA16",
+          "Below"
+        ],
+        [
+          "TLCA16",
+          "below_iff"
+        ],
+        [
+          "TLCA16",
+          "cover"
+        ],
+        [
+          "TLCA16",
+          "realize"
+        ],
+        [
+          "TLCA16",
+          "eval_below"
+        ]
+      ]
+    },
+    {
       "id": "Lemma 14.2",
       "statement": "Forced-top right ideals, containment and exclusion for arbitrary language families",
-      "source_revision": "0eff4818d990821fd1c08f704a2392f2d0047cf5",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
       "declarations": [
         [
           "ExplicitTopDualProjection",
@@ -453,8 +491,8 @@
     },
     {
       "id": "Lemma 14.3",
-      "statement": "Compatible language projections and their paired-language SAT/entailment consequences; no labelled-tree compiler",
-      "source_revision": "0eff4818d990821fd1c08f704a2392f2d0047cf5",
+      "statement": "Lifting from either projection and decomposition of entailment",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
       "declarations": [
         [
           "ExplicitTopDualProjection",
@@ -489,6 +527,57 @@
           "positive_countermodel_lift"
         ]
       ]
+    },
+    {
+      "id": "Theorem 14.4",
+      "statement": "Executable decision for finite expressions with explicit top over arbitrary labelled trees",
+      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
+      "declarations": [
+        [
+          "ExplicitTopDecision",
+          "Expr"
+        ],
+        [
+          "ExplicitTopDecision",
+          "paired_iff"
+        ],
+        [
+          "ExplicitTopDecision",
+          "compile"
+        ],
+        [
+          "ExplicitTopDecision",
+          "compile_iff"
+        ],
+        [
+          "ExplicitTopDecision",
+          "check_correct"
+        ],
+        [
+          "ExplicitTopDecision",
+          "unsat_correct"
+        ],
+        [
+          "ExplicitTopDecision",
+          "entailsCheck"
+        ],
+        [
+          "ExplicitTopDecision",
+          "entailsCheck_correct"
+        ],
+        [
+          "TLCA16",
+          "Entails"
+        ],
+        [
+          "TLCA16",
+          "entails_iff"
+        ],
+        [
+          "TLCA16",
+          "entailsCheck_correct"
+        ]
+      ]
     }
   ],
   "ordinary_results": [
@@ -516,16 +605,6 @@
       "id": "Theorem 12.3",
       "statement": "Logspace PSPACE hardness for arbitrary and regular bottom/product trees; no finite-tree transfer",
       "evidence": "../notes/2026-09-20-hr-topfree-transfer-70.md"
-    },
-    {
-      "id": "Lemma 14.1",
-      "statement": "Bijection and order between arbitrary labelled trees and covering prefix-closed language pairs",
-      "evidence": "../notes/2026-09-20-explicit-top-dual-projection.md"
-    },
-    {
-      "id": "Theorem 14.4",
-      "statement": "Explicit-top finite-expression arbitrary-tree entailment by at most four top-free calls; full reduction is ordinary mathematics",
-      "evidence": "../notes/2026-09-20-explicit-top-dual-projection.md"
     }
   ]
 }

@@ -6,8 +6,9 @@ This is a module import graph, not a theorem-dependency or axiom audit.
 Some modules also contain unused conditional quantitative theorems; importing
 them does not add their hypotheses to C081. Use the declaration audits for that.
 
-The arbitrary-tree entry point reaches 41 Subtail source modules.
-The union with the finite-tree entry point reaches 48 modules (including both entry points).
+The bottom/product entry point reaches 41 Subtail source modules.
+The explicit-top decision reaches 48 modules.
+The union with the finite-tree entry point reaches 51 modules (including all three entry points).
 
 | Module | Direct Subtail imports |
 |---|---|
@@ -18,6 +19,8 @@ The union with the finite-tree entry point reaches 48 modules (including both en
 | [CanonicalReachabilityFast](../lean/Subtail/CanonicalReachabilityFast.lean) | [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean); [FiniteSearch](../lean/Subtail/FiniteSearch.lean); [StackSummaryFast](../lean/Subtail/StackSummaryFast.lean) |
 | [EntailmentDecision](../lean/Subtail/EntailmentDecision.lean) | [ExpressionNormalization](../lean/Subtail/ExpressionNormalization.lean); [SubtypeTerminalBridge](../lean/Subtail/SubtypeTerminalBridge.lean); [InfiniteDecision](../lean/Subtail/InfiniteDecision.lean) |
 | [EntailmentFast](../lean/Subtail/EntailmentFast.lean) | [TerminalDecisionLazy](../lean/Subtail/TerminalDecisionLazy.lean); [CanonicalReachabilityFast](../lean/Subtail/CanonicalReachabilityFast.lean) |
+| [ExplicitTopDecision](../lean/Subtail/ExplicitTopDecision.lean) | [EntailmentFast](../lean/Subtail/EntailmentFast.lean); [ExplicitTopDualProjection](../lean/Subtail/ExplicitTopDualProjection.lean) |
+| [ExplicitTopDualProjection](../lean/Subtail/ExplicitTopDualProjection.lean) | None |
 | [ExpressionNormalization](../lean/Subtail/ExpressionNormalization.lean) | [TreeSemantics](../lean/Subtail/TreeSemantics.lean) |
 | [FiniteSearch](../lean/Subtail/FiniteSearch.lean) | None |
 | [FiniteTreeDecision](../lean/Subtail/FiniteTreeDecision.lean) | [PopAcyclic](../lean/Subtail/PopAcyclic.lean); [FiniteTreeReduction](../lean/Subtail/FiniteTreeReduction.lean); [EntailmentFast](../lean/Subtail/EntailmentFast.lean) |
@@ -56,6 +59,7 @@ The union with the finite-tree entry point reaches 48 modules (including both en
 | [SubtypeTerminalBridge](../lean/Subtail/SubtypeTerminalBridge.lean) | [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean); [AbsorbingTerminal](../lean/Subtail/AbsorbingTerminal.lean); [RankQueryDecision](../lean/Subtail/RankQueryDecision.lean) |
 | [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean) | [SummaryBridge](../lean/Subtail/SummaryBridge.lean) |
 | [SummaryBridge](../lean/Subtail/SummaryBridge.lean) | [CanonicalReachability](../lean/Subtail/CanonicalReachability.lean) |
+| [TLCA16](../lean/Subtail/TLCA16.lean) | [ExplicitTopDecision](../lean/Subtail/ExplicitTopDecision.lean) |
 | [TerminalDecisionLazy](../lean/Subtail/TerminalDecisionLazy.lean) | [EntailmentDecision](../lean/Subtail/EntailmentDecision.lean) |
 | [TerminalRank](../lean/Subtail/TerminalRank.lean) | [Basic](../lean/Subtail/Basic.lean) |
 | [TreeSemantics](../lean/Subtail/TreeSemantics.lean) | [Basic](../lean/Subtail/Basic.lean) |

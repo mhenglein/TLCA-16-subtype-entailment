@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
   <info>
-    <title>Subtail numeric references</title>
-    <id>https://github.com/mhenglein/subtail/paper/references.csl</id>
+    <title>TLCA 16 numeric references</title>
+    <id>https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/main/paper/references.csl</id>
     <updated>2026-09-20T00:00:00+00:00</updated>
   </info>
   <citation collapse="citation-number">
