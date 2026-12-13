@@ -86,7 +86,27 @@ theorem generates_finish (q : Fin k) :
   rw [end_value] at h
   exact h.2.2 yes
 
+/-- A true final bit at bottom makes the right stop an upper bound
+for every finishing stop. Neither vector can contribute at a fresh end. -/
+theorem constant_upper (p : Fin k) (yes : ((stop I (finish I) B a p).1 Dom.bot).2.2 = true)
+    (q : Fin k) : stop I (finish I) B a q ⊑ stop I (finish I) B a p := by
+  have le : ∀ x, (stop I (finish I) B a q).1 x ⊑ (stop I (finish I) B a p).1 x := by
+    intro x
+    rw [end_value]
+    exact ⟨Dom.low _,Dom.low _,fun _ => (increasing I (finish I) B a p (Dom.low x)).2.2 yes⟩
+  exact ⟨le,le⟩
+
 def finishing : Method I (finish I) := fun B a =>
-  probes I (finish I) B a (basis k) (generates_finish I a B)
+  let row := Poset.entry I (finish I) B a
+  let low := row Dom.bot
+  let rows := low :: (List.finRange k).map (fun p => row (singletonG p))
+  let test := probes I (finish I) B a rows (by
+    simpa only [basis,rows,low,row,List.map_cons,List.map_map,Function.comp_def,Poset.entry]
+      using generates_finish I a B)
+  { le := fun q p => (Poset.read I (finish I) B a p low).2.2 || test.le q p
+    spec := by
+      intro q p
+      rw [Bool.or_eq_true,Poset.read_eq,test.spec]
+      exact ⟨fun h => h.elim (fun yes => constant_upper I a B p yes q) id,Or.inr⟩ }
 
 end Subtail.FP.Equal

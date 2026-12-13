@@ -44,16 +44,17 @@ structure Prepared where
 
 abbrev Method := ∀ (B : Reference k) (a : Bool), Prepared I T B a
 
-def probes (s : List D)
-    (h : ∀ q, Generates s (stop I T B a q).1) : Prepared I T B a :=
-  let rows := s.map (Poset.entry I T B a)
+def probes (rows : List (Poset.Row I T B a))
+    (h : ∀ q, Generates (rows.map (fun r => r.val.1)) (stop I T B a q).1) :
+    Prepared I T B a :=
   { le := fun q p => rows.all fun y =>
       decide (Poset.read I T B a q y ⊑ Poset.read I T B a p y)
     spec := by
       intro q p
-      simp only [rows,List.all_map,List.all_eq_true,Function.comp_apply,decide_eq_true_eq]
-      simp only [Poset.read_eq,Poset.entry]
-      rw [on_probes (h q) (increasing I T B a p)]
+      have suffice := on_probes (h q) (increasing I T B a p)
+      simp only [List.forall_mem_map] at suffice
+      simp only [List.all_eq_true,decide_eq_true_eq,Poset.read_eq]
+      rw [suffice]
       exact ⟨fun le => ⟨le,le⟩, fun le => le.1⟩ }
 
 /-- An endpoint factors through its colour key. In particular a constant
