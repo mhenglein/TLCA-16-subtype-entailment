@@ -21,15 +21,10 @@ def rawNormalizedEntailsCheck (C : List (Constraint n)) (a b : Fin n) : Bool :=
 
 theorem rawNormalizedEntailsCheck_correct (C : List (Constraint n)) (a b : Fin n) :
     rawNormalizedEntailsCheck C a b = true ↔ Entails C a b := by
-  classical
-  have hs : ¬ Entails C a b ↔
-      infiniteWitnessCheck (summaryInstance C a b) = true ∨
-        terminalWitnessCheck (terminalize (summaryInstance C a b)) = true := by
-    rw [not_entails_iff_infinite_or_terminal,
-      infiniteWitnessCheck_correct _ (summary_absorbing C a b)]
-  cases hi : infiniteWitnessCheck (summaryInstance C a b) <;>
-    cases ht : terminalWitnessCheck (terminalize (summaryInstance C a b)) <;>
-    simp_all [rawNormalizedEntailsCheck]
+  have fail := not_entails_iff_infinite_or_terminal C a b
+  rw [← infiniteWitnessCheck_correct _ (summary_absorbing C a b),
+      ← Bool.or_eq_true] at fail
+  simpa [rawNormalizedEntailsCheck] using (not_congr fail).symm
 
 theorem entails_self (C : List (Constraint n)) (a : Fin n) : Entails C a a := by
   intro rho _ w h
@@ -43,37 +38,34 @@ theorem entails_of_premise (C : List (Constraint n)) (a b : Fin n)
 /-- Proved inexpensive cases avoid invoking the exhaustive backend needlessly.
 The supplied empty-address test is sufficient only for a negative answer;
 its failure always falls through to the complete backend. -/
-def normalizedEntailsCheck (C : List (Constraint n)) (a b : Fin n) : Bool :=
+def withShortcuts (C : List (Constraint n)) (a b : Fin n) (fallback : Unit → Bool) : Bool :=
   if a = b then true
   else if Constraint.leq a b ∈ C then true
   else if CanonicalReachability.satCheck C then
     if CanonicalReachability.separationCheck C a b [] then false
-    else rawNormalizedEntailsCheck C a b
+    else fallback ()
   else true
+
+def normalizedEntailsCheck (C : List (Constraint n)) (a b : Fin n) : Bool :=
+  withShortcuts C a b fun _ => rawNormalizedEntailsCheck C a b
 
 theorem normalizedEntailsCheck_correct (C : List (Constraint n)) (a b : Fin n) :
     normalizedEntailsCheck C a b = true ↔ Entails C a b := by
-  by_cases hab : a = b
+  unfold normalizedEntailsCheck withShortcuts
+  split
   · subst b
-    simp [normalizedEntailsCheck, entails_self]
-  by_cases hp : Constraint.leq a b ∈ C
-  · simp [normalizedEntailsCheck, hab, hp, entails_of_premise C a b hp]
-  cases hs : CanonicalReachability.satCheck C with
-  | false =>
-    have he : Entails C a b := by
-      intro rho hm
-      have ht := (CanonicalReachability.satCheck_correct C).mpr ⟨rho, hm⟩
-      simp [hs] at ht
-    simp [normalizedEntailsCheck, hab, hp, hs, he]
-  | true =>
-    cases hw : CanonicalReachability.separationCheck C a b [] with
-    | false =>
-      simpa [normalizedEntailsCheck, hab, hp, hs, hw] using
-        rawNormalizedEntailsCheck_correct C a b
-    | true =>
-      have he : ¬ Entails C a b :=
-        (CanonicalReachability.not_entails_iff_exists_check C a b).mpr ⟨[], hw⟩
-      simp [normalizedEntailsCheck, hab, hp, hs, hw, he]
+    simp [entails_self]
+  split
+  · next hp => simp [entails_of_premise C a b hp]
+  split
+  · split
+    · next hw =>
+        have h := (CanonicalReachability.not_entails_iff_exists_check C a b).mpr ⟨[], hw⟩
+        simp [h]
+    · exact rawNormalizedEntailsCheck_correct C a b
+  · next hs =>
+      have h := unsatisfiable_entails C a b (mt (CanonicalReachability.satCheck_correct C).mpr hs)
+      simp [h]
 
 /-- Total expression-level decision. Only finite syntax is normalized;
 values of the variables are never unfolded or enumerated. -/

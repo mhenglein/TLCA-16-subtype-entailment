@@ -52,7 +52,7 @@ theorem extRef_traceOf_word (B C : Reference k) (h : B.word <+: C.word) :
       exact h.getElem hi
     · rw [List.getElem_append_right (by omega)]
       simp only [List.getElem_map, traceOf]
-      simp only [List.getElem_map, List.getElem_range]
+      simp only [List.getElem_range]
       have hlt : B.word.length + (i - B.word.length) < C.word.length := by omega
       rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hlt, Option.getD_some]
       congr 1
@@ -1074,7 +1074,7 @@ theorem marksOf_getElem_mem {N : Nat} {raw : List Nat} {i : Nat} (hi : i < (mark
   (mem_marksOf.mp (List.getElem_mem hi)).2
 
 theorem marksOf_length_le (N : Nat) (raw : List Nat) : (marksOf N raw).length ≤ raw.length :=
-  (marksOf_nodup N raw).length_le_of_subset fun j hj => (mem_marksOf.mp hj).2
+  (marksOf_nodup N raw).length_le_of_subset fun _ hj => (mem_marksOf.mp hj).2
 
 /-- Group index of a mark. -/
 def idxM (M : List Nat) (p : Nat) : Nat := M.idxOf p
@@ -1150,7 +1150,7 @@ theorem idxM_max {N : Nat} {raw : List Nat} {p : Nat} (hp : p ∈ marksOf N raw)
 def encode : List Nat → List Nat → Nat
   | [], _ => 0
   | _ :: _, [] => 0
-  | s :: ss, d :: ds => d * prodList ss + encode ss ds
+  | _ :: ss, d :: ds => d * prodList ss + encode ss ds
 
 theorem prodList_pos : ∀ {sizes : List Nat}, (∀ s ∈ sizes, 0 < s) → 0 < prodList sizes := by
   intro sizes
@@ -1751,42 +1751,17 @@ theorem blk_last_mem_raw {ai si : Nat} (hai : ai < c.atoms.length) (hsi : si < X
   right; right
   exact ⟨ai, List.mem_range.mpr hai, X.blk ai si, X.blk_mem hsi, by simp [hf]⟩
 
-theorem raw_gt_m : ∀ p ∈ X.rawMarks, B.word.length < p := by
-  intro p hp
-  simp only [rawMarks, List.append_assoc, List.mem_append, List.mem_cons, List.not_mem_nil, or_false,
-    List.mem_filterMap, List.mem_flatMap, List.mem_range] at hp
+/-- Every mark lies in the new strip. Compute both endpoints together:
+a fresh block starts inside the strip and advances one position per step. -/
+theorem raw_bounds {p : Nat} (hp : p ∈ X.rawMarks) : B.word.length < p ∧ p ≤ E.N := by
+  simp only [rawMarks, List.append_assoc, List.mem_append, List.mem_cons, List.not_mem_nil,
+    or_false, List.mem_filterMap, List.mem_flatMap, List.mem_range] at hp
   rcases hp with (rfl | rfl) | ⟨v, -, hv⟩ | ⟨ai, hai, s, hs, hps⟩
-  · omega
-  · exact E.m_lt_N
-  · split at hv
-    · rename_i h; simp only [Option.some.injEq] at hv; omega
-    · simp at hv
-  · split at hps
-    · rename_i hf
-      obtain ⟨si, hsi, hse⟩ := List.getElem_of_mem hs
-      have hsi' : si < X.segCount ai := hsi
-      have hb : X.blk ai si = s := (X.blk_eq hsi').trans hse
-      subst hb
-      simp only [isFresh, decide_eq_true_eq] at hf
-      simp only [List.mem_cons, List.mem_singleton] at hps
-      rcases hps with rfl | rfl | h
-      · exact hf
-      · rw [X.blk_fresh_lastPos hai hsi' (by simpa [isFresh] using hf)]; omega
-      · simp at h
-    · simp at hps
-
-theorem raw_le_N : ∀ p ∈ X.rawMarks, p ≤ E.N := by
-  intro p hp
-  simp only [rawMarks, List.append_assoc, List.mem_append, List.mem_cons, List.not_mem_nil, or_false,
-    List.mem_filterMap, List.mem_flatMap, List.mem_range] at hp
-  rcases hp with (rfl | rfl) | ⟨v, -, hv⟩ | ⟨ai, hai, s, hs, hps⟩
-  · exact E.m_lt_N
-  · exact Nat.le_refl _
+  · exact ⟨Nat.lt_succ_self _, E.m_lt_N⟩
+  · exact ⟨E.m_lt_N, Nat.le_refl _⟩
   · split at hv
     · simp only [Option.some.injEq] at hv
-      rw [← hv]
-      have := (X.τ v).isLt
-      change (X.τ v).val < E.N + 1 at this
+      have hlt : (X.τ v).val < E.N + 1 := (X.τ v).isLt
       omega
     · simp at hv
   · split at hps
@@ -1796,12 +1771,20 @@ theorem raw_le_N : ∀ p ∈ X.rawMarks, p ≤ E.N := by
       have hb : X.blk ai si = s := (X.blk_eq hsi').trans hse
       subst hb
       have hne := X.blk_ne_nil hai hsi'
-      simp only [List.mem_cons, List.mem_singleton] at hps
-      rcases hps with rfl | rfl | h
-      · rw [hdPos_hdN]; exact X.blk_pos_le hai hsi' (hdN_mem hne)
-      · rw [lastPos_lastN hne]; exact X.blk_pos_le hai hsi' (lastN_mem hne)
-      · simp at h
+      have start : B.word.length < hdPos (X.blk ai si) := by simpa [isFresh] using hf
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hps
+      rcases hps with rfl | rfl
+      · exact ⟨start, by rw [hdPos_hdN]; exact X.blk_pos_le hai hsi' (hdN_mem hne)⟩
+      · refine ⟨?_, ?_⟩
+        · rw [X.blk_fresh_lastPos hai hsi' hf]; omega
+        · rw [lastPos_lastN hne]; exact X.blk_pos_le hai hsi' (lastN_mem hne)
     · simp at hps
+
+theorem raw_gt_m : ∀ p ∈ X.rawMarks, B.word.length < p :=
+  fun _ hp => (X.raw_bounds hp).1
+
+theorem raw_le_N : ∀ p ∈ X.rawMarks, p ≤ E.N :=
+  fun _ hp => (X.raw_bounds hp).2
 
 theorem mem_M {p : Nat} : p ∈ X.M ↔ p ∈ X.rawMarks := by
   unfold M
@@ -2768,7 +2751,7 @@ theorem allEmitted_active :
   rfl
 
 /-- A covering piece is a fresh block piece. -/
-theorem coversPi_block {ai pi g : Nat} (hai : ai < c.atoms.length) (hpi : pi < (X.pieces ai).length)
+theorem coversPi_block {ai pi g : Nat} (_hai : ai < c.atoms.length) (hpi : pi < (X.pieces ai).length)
     (hc : X.coversPi ai pi g = true) :
     ∃ si, pi = 2 * si ∧ si < X.segCount ai ∧ isFresh B.word.length (X.blk ai si) = true ∧
       X.idx (hdPos (X.blk ai si)) ≤ g ∧ g < X.idx (lastPos (X.blk ai si)) := by

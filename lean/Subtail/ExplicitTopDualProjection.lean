@@ -1,14 +1,10 @@
 import Std
 
 /-!
-# Critical all-word lifting theorem for explicit top (issue #71)
+# Compatible projections for explicit top
 
-This module is independent of the existing bottom/product semantics.
-Languages are arbitrary predicates on finite binary words: neither regularity
-nor decidable membership is assumed. The accompanying ordinary proof identifies
-paired prefix-closed covering languages with arity-consistent labelled trees,
-and instantiates the final decomposition using finite naming and C081.
-Those two identification/compiler steps are not claimed formalized here.
+Languages are arbitrary predicates on finite words. The lifting argument
+works for any set of names, including the expressions in ExplicitTopDecision.
 -/
 namespace Subtail.ExplicitTopDualProjection
 
@@ -122,34 +118,13 @@ theorem remaining_closed (S : System V) (x : V) : PrefixClosed (Remaining S x) :
 The constructed negative projection is not the independently supplied one. -/
 theorem remaining_model {S : System V} {P Q : Languages V}
     (MP : Model S P) (MQ : Model S.dual Q) : Model S.dual (Remaining S) := by
-  constructor
-  case closed => exact remaining_closed S
-  case leq =>
-    intro x y hxy w hx hy
-    exact hx (ForcedTop.leq hxy hy)
-  case bot =>
-    intro x hx w hw
-    exact hw (ForcedTop.seed hx w)
-  case top =>
-    intro x hx w hw
-    exact MP.bot hx w (forcedTop_in_positive MP hw)
-  case prodRoot =>
-    intro x l r hp hw
-    exact forcedTop_disjoint_negative MQ hw (MQ.prodRoot hp)
-  case prodLeft =>
-    intro x l r hp w
-    constructor
-    · intro hx hl
-      exact hx (ForcedTop.push0 hp hl)
-    · intro hl hx
-      exact hl (ForcedTop.pop0 hp hx)
-  case prodRight =>
-    intro x l r hp w
-    constructor
-    · intro hx hr
-      exact hx (ForcedTop.push1 hp hr)
-    · intro hr hx
-      exact hr (ForcedTop.pop1 hp hx)
+  refine ⟨remaining_closed S, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact fun hxy _ hx hy => hx (ForcedTop.leq hxy hy)
+  · exact fun hx w hw => hw (ForcedTop.seed hx w)
+  · exact fun hx w hw => MP.bot hx w (forcedTop_in_positive MP hw)
+  · exact fun hp hw => forcedTop_disjoint_negative MQ hw (MQ.prodRoot hp)
+  · exact fun hp _ => not_congr ⟨ForcedTop.pop0 hp, ForcedTop.push0 hp⟩
+  · exact fun hp _ => not_congr ⟨ForcedTop.pop1 hp, ForcedTop.push1 hp⟩
 
 theorem positive_covered {S : System V} {P : Languages V} (MP : Model S P) :
     Cover P (Remaining S) := by
@@ -167,42 +142,27 @@ variables at once, provided the opposite projected system is satisfiable. -/
 theorem positive_projection_surjective {S : System V} {P : Languages V}
     (MP : Model S P) (hN : PositiveSatisfiable S.dual) :
     Exists (fun Q => PairedModel S P Q) := by
-  cases hN with
-  | intro Q MQ =>
-    exact Exists.intro (Remaining S)
-      (And.intro MP (And.intro (remaining_model MP MQ) (positive_covered MP)))
+  obtain ⟨Q, MQ⟩ := hN
+  exact ⟨Remaining S, MP, remaining_model MP MQ, positive_covered MP⟩
 
 theorem paired_dual_iff (S : System V) (P Q : Languages V) :
     PairedModel S.dual Q P <-> PairedModel S P Q := by
-  unfold PairedModel
-  rw [System.dual_dual]
-  constructor
-  · intro h
-    exact And.intro h.2.1 (And.intro h.1 (fun x w => (h.2.2 x w).symm))
-  · intro h
-    exact And.intro h.2.1 (And.intro h.1 (fun x w => (h.2.2 x w).symm))
+  simp only [PairedModel, System.dual_dual]
+  constructor <;> rintro ⟨h, g, cover⟩ <;> exact ⟨g, h, fun x w => (cover x w).symm⟩
 
 theorem negative_projection_surjective {S : System V} {Q : Languages V}
     (MQ : Model S.dual Q) (hP : PositiveSatisfiable S) :
     Exists (fun P => PairedModel S P Q) := by
-  have hPP : PositiveSatisfiable S.dual.dual := by
-    simpa only [System.dual_dual] using hP
-  have hl := positive_projection_surjective MQ hPP
-  cases hl with
-  | intro P h => exact Exists.intro P ((paired_dual_iff S P Q).mp h)
+  obtain ⟨P, h⟩ := positive_projection_surjective MQ (by simpa using hP)
+  exact ⟨P, (paired_dual_iff S P Q).mp h⟩
 
 theorem satisfiable_iff_projections (S : System V) :
     Satisfiable S <-> And (PositiveSatisfiable S) (PositiveSatisfiable S.dual) := by
   constructor
-  · intro h
-    cases h with
-    | intro P h =>
-      cases h with
-      | intro Q h => exact And.intro (Exists.intro P h.1) (Exists.intro Q h.2.1)
-  · intro h
-    cases h.1 with
-    | intro P MP =>
-      exact Exists.intro P (positive_projection_surjective MP h.2)
+  · rintro ⟨P, Q, mp, mq, _⟩
+    exact ⟨⟨P, mp⟩, ⟨Q, mq⟩⟩
+  · rintro ⟨⟨P, mp⟩, hn⟩
+    exact ⟨P, positive_projection_surjective mp hn⟩
 
 def PositiveEntails (S : System V) (a b : V) : Prop :=
   forall P, Model S P -> Included (P a) (P b)
@@ -217,15 +177,12 @@ theorem entails_iff_of_satisfiable (S : System V) (a b : V)
   · intro he
     constructor
     · intro P MP
-      have hl := positive_projection_surjective MP hN
-      cases hl with
-      | intro Q hm => exact (he P Q hm).1
+      obtain ⟨Q, hm⟩ := positive_projection_surjective MP hN
+      exact (he P Q hm).1
     · intro Q MQ
-      have hl := negative_projection_surjective MQ hP
-      cases hl with
-      | intro P hm => exact (he P Q hm).2
-  · intro he P Q hm
-    exact And.intro (he.1 P hm.1) (he.2 Q hm.2.1)
+      obtain ⟨P, hm⟩ := negative_projection_surjective MQ hP
+      exact (he P Q hm).2
+  · exact fun he P Q hm => ⟨he.1 P hm.1, he.2 Q hm.2.1⟩
 
 /-- Unconditional decomposition, including vacuous entailment. -/
 theorem entails_iff_projections (S : System V) (a b : V) :
@@ -241,20 +198,17 @@ theorem entails_iff_projections (S : System V) (a b : V) :
       · exact Or.inr (Or.inr ((entails_iff_of_satisfiable S a b hP hN).mp he))
       · exact Or.inr (Or.inl hN)
     · exact Or.inl hP
-  · intro h P Q hm
-    cases h with
-    | inl hp => exact False.elim (hp (Exists.intro P hm.1))
-    | inr h =>
-      cases h with
-      | inl hq => exact False.elim (hq (Exists.intro Q hm.2.1))
-      | inr he => exact And.intro (he.1 P hm.1) (he.2 Q hm.2.1)
+  · rintro (hp | hq | he) P Q hm
+    · exact False.elim (hp ⟨P, hm.1⟩)
+    · exact False.elim (hq ⟨Q, hm.2.1⟩)
+    · exact ⟨he.1 P hm.1, he.2 Q hm.2.1⟩
 
 /-- A failed projected comparison is preserved at the SAME supplied word. -/
 theorem positive_countermodel_lift {S : System V} {P : Languages V}
     (MP : Model S P) (hN : PositiveSatisfiable S.dual) (a b : V) (w : Word)
     (ha : P a w) (hb : Not (P b w)) :
     Exists (fun Q => And (PairedModel S P Q) (And (P a w) (Not (P b w)))) := by
-  cases positive_projection_surjective MP hN with
-  | intro Q h => exact Exists.intro Q (And.intro h (And.intro ha hb))
+  obtain ⟨Q, h⟩ := positive_projection_surjective MP hN
+  exact ⟨Q, h, ha, hb⟩
 
 end Subtail.ExplicitTopDualProjection

@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = {
     "ExpressionNormalization": "Subtail.ExpressionNormalization.",
     "ExpressionNormalizationAudit": "Subtail.ExpressionNormalization.",
+    "TLCA16": "Subtail.TLCA16.",
+    "ExplicitTopDecision": "Subtail.ExplicitTopDecision.",
     "EntailmentDecision": "Subtail.EntailmentDecision.",
 }
 DECL = re.compile(r"^(?:@\[[^\n]*\]\s*)?(theorem|def|abbrev|inductive|structure)\s+([A-Za-z_][A-Za-z_0-9.']*)", re.M)
@@ -33,7 +35,7 @@ def main():
         path = ROOT / "lean/Subtail" / (module + ".lean")
         source = path.read_text()
         hashes[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
-        if re.search(r"\b(sorry|sorryAx|native_decide)\b|^\s*(axiom|opaque|noncomputable|private)\s", source, re.M):
+        if re.search(r"\b(sorry|sorryAx|native_decide|implemented_by)\b|^\s*(axiom|opaque|noncomputable|unsafe|private)\s", source, re.M):
             raise RuntimeError("Unexpected trusted, unfinished, hidden or noncomputable declaration: " + str(path))
         rows = DECL.findall(source)
         if not rows:
@@ -45,6 +47,11 @@ def main():
             expected[full] = kind
     required = {"Subtail.EntailmentDecision." + name for name in
                 ("rawNormalizedEntailsCheck", "normalizedEntailsCheck", "entailsCheck", "entailsCheck_correct")}
+    required.update("Subtail.ExplicitTopDecision." + name for name in
+                    ("Entails", "paired_iff", "compile_iff", "check_correct", "unsat_correct",
+                     "entailsCheck", "entailsCheck_correct"))
+    required.update("Subtail.TLCA16." + name for name in
+                    ("RootRule", "Below", "Entails", "realize", "below_iff", "entailsCheck_correct"))
     if not required <= expected.keys():
         raise RuntimeError("Missing final executable or correctness declarations")
     args.output.parent.mkdir(parents=True, exist_ok=True)
