@@ -64,7 +64,9 @@ theorem leaf_spec (hB : SafeReference I B) :
   refine_spec _ _ _ (regular I T B 0 a) (fun s => fetch_spec I T B a s hB) _ (by simp)
 
 def levels : Nat → Solver k
-  | 0 => Nest.levels I B 0
+  | 0 => fun U =>
+    let G := prefixGraph I B
+    [(settle (U.sys G) (U.sys_mono G) 0 (Nat.zero_le _)).val (endpoint B)]
   | 1 => fun U => EnumF.all.flatMap fun bit => (leaf I U B bit).1
   | m+2 => fun U => EnumF.all.flatMap fun bit => (outer I U bit (levels (m+1))).1
 
@@ -72,7 +74,16 @@ variable (n : Nat)
 
 theorem levels_spec (hB : SafeReference I B) : Solves I B n (levels I B n) := by
   induction n with
-  | zero => exact Nest.levels_spec I B 0 hB
+  | zero =>
+    intro A d e c U
+    simp only [levels, (settle _ _ 0 _).property]
+    constructor
+    · intro y hy
+      exact ⟨B,.refl B,(List.mem_singleton.mp hy).symm⟩
+    · rintro _ ⟨C,hc,rfl⟩
+      have eq := promotes_zero_eq hc
+      subst C
+      exact ⟨_,List.mem_singleton_self _,Dom.refl _⟩
   | succ n ih =>
     intro A d e c U
     cases n with
