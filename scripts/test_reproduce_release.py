@@ -86,20 +86,22 @@ class PaperManifestTests(unittest.TestCase):
             root = Path(directory)
             subprocess.run(["git", "init", "-q", str(root)], check=True)
             sources = {}
-            for name in ("manuscript.md", "header.tex", "build.py", "lean-map.json", "references.bib", "references.csl"):
-                path = root / "paper" / name
-                path.parent.mkdir(exist_ok=True)
+            for name in ("output/pdf/subtail-paper.tex", "paper/build.py", "paper/check.py",
+                         "paper/lean-map.json", "paper/references.bib"):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("original render input")
                 sources[str(path.relative_to(root))] = hashlib.sha256(path.read_bytes()).hexdigest()
-            subprocess.run(["git", "add", "paper"], cwd=root, check=True)
+            subprocess.run(["git", "add", "paper", "output"], cwd=root, check=True)
             subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                             "commit", "-qm", "render inputs"], cwd=root, check=True)
             revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
             pdf = root / "output/pdf/subtail-paper.pdf"
-            pdf.parent.mkdir(parents=True)
+            pdf.parent.mkdir(parents=True, exist_ok=True)
             pdf.write_bytes(b"rendered PDF bytes")
             manifest = pdf.with_name("subtail-paper-manifest.json")
-            data = {"sources": sources, "source_files_match_render_revision": True,
+            data = {"canonical_source": "output/pdf/subtail-paper.tex", "tools": {"tectonic": "tectonic 0.17.0"},
+                    "sources": sources, "source_files_match_render_revision": True,
                     "repository_revision_at_render": revision, "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest()}
             manifest.write_text(json.dumps(data))
             self.assertEqual(len(paper_artifacts(root)), 2)
@@ -107,12 +109,12 @@ class PaperManifestTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "PDF"):
                 paper_artifacts(root)
             pdf.write_bytes(b"rendered PDF bytes")
-            source = root / "paper/manuscript.md"
+            source = root / "output/pdf/subtail-paper.tex"
             source.write_text("later unrendered text")
             with self.assertRaisesRegex(ValueError, "Stale paper source"):
                 paper_artifacts(root)
             # Updating only a manifest hash cannot fake committed render provenance.
-            data["sources"]["paper/manuscript.md"] = hashlib.sha256(source.read_bytes()).hexdigest()
+            data["sources"]["output/pdf/subtail-paper.tex"] = hashlib.sha256(source.read_bytes()).hexdigest()
             manifest.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, "Stale paper source"):
                 paper_artifacts(root)

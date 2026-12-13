@@ -1,6 +1,6 @@
 # Deciding subtype entailment for bottom, top and binary product
 
-[Paper (PDF)](../output/pdf/subtail-paper.pdf) · [LaTeX](../output/pdf/subtail-paper.tex) · [Manuscript](manuscript.md) · [Proof dependencies](dependency-map.md) · [Lean declarations](lean-map.md) · [Module imports](imports.md)
+[Paper (PDF)](../output/pdf/subtail-paper.pdf) · [Editable LaTeX](../output/pdf/subtail-paper.tex) · [Proof dependencies](dependency-map.md) · [Lean declarations](lean-map.md) · [Module imports](imports.md)
 
 Start with the example in Section 1. Section 14 proves the result with top by reducing it to the bottom/product decision of Theorem 1.1. For the core argument, read Sections 2–4 on separation, Sections 5–9 on finite paths and Section 10 on infinite continuations. Section 13 treats finite trees separately.
 
@@ -8,20 +8,25 @@ Start with the example in Section 1. Section 14 proves the result with top by re
 
 ## Reproduce the paper
 
-The editable LaTeX file includes the references and formatting. To compile it directly, run these commands from the repository root with Tectonic 0.17.0.
+Edit the [LaTeX source](../output/pdf/subtail-paper.tex) directly. It includes the
+formatting and bibliography used by the released PDF. Build it directly from a
+clean checkout with Tectonic 0.17.0 and the fixed date used for reproducible PDF
+metadata.
 
 ```sh
 mkdir -p tmp/paper
-tectonic output/pdf/subtail-paper.tex --outdir tmp/paper
+SOURCE_DATE_EPOCH=1797110400 tectonic output/pdf/subtail-paper.tex --outdir tmp/paper --reruns 1
 ```
 
 This writes `tmp/paper/subtail-paper.pdf`. Tectonic may download standard packages on its first run.
 
-For paper updates, edit the [Markdown manuscript](manuscript.md), [bibliography](references.bib) or [LaTeX header](header.tex). Regenerate and publish the editable LaTeX and matching PDF together. The following commands overwrite the generated files, including direct edits to the LaTeX. Use a full Git clone, Python 3.11 or later, Pandoc and Tectonic.
+When changing a reference, also update the [bibliography record](references.bib). To publish a revision, commit the source and build scripts first. Then run these commands with Python 3.11 or later and Tectonic.
 
 ```sh
-python3 paper/check.py
 python3 paper/build.py
+python3 -c 'from scripts.reproduce_release import paper_artifacts; paper_artifacts()'
 ```
 
-The first command checks the result numbers, cited sources, example calculations and the exact Lean files at their linked commits. The second writes the PDF, LaTeX and [render manifest](../output/pdf/subtail-paper-manifest.json). [Lean verification](../lean/README.md) runs separately.
+The builder checks the LaTeX, bibliography, result maps, examples and linked Lean sources. It compiles in a fresh directory. The second command checks the PDF and the [manifest](../output/pdf/subtail-paper-manifest.json) against the committed inputs. Publish both files together.
+
+[Lean verification](../lean/README.md) runs separately. The [previous Markdown source](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/14941434c77240482d65734970e1fdc144bc29be/paper/manuscript.md) is preserved for older reviews.

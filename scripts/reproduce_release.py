@@ -5,7 +5,8 @@ Run in a fresh clone with no lean/.lake directory. The installed toolchain is
 reused; this is not an operating-system or toolchain-installation test.
 Logs and a machine-readable receipt go to an initially absent directory.
 No cache is deleted, no source is changed, and no Git operation writes a ref.
-The full release run requires Linux for the native process-group RSS checks.
+The full release run requires Linux for native process-group RSS checks
+and Tectonic 0.17.0 for the paper rebuild.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ from pathlib import Path
 import platform
 import re
 import signal
+import shutil
 import subprocess
 import sys
 import time
@@ -71,13 +73,22 @@ def native_case_ids(diagnostic=False):
 
 def paper_artifacts(root=ROOT):
     """Require the PDF, manifest and committed render sources to agree."""
-    names = {"paper/" + name for name in
-             ("manuscript.md", "header.tex", "build.py", "lean-map.json", "references.bib", "references.csl")}
+    names = {
+        "output/pdf/subtail-paper.tex",
+        "paper/build.py",
+        "paper/check.py",
+        "paper/lean-map.json",
+        "paper/references.bib",
+    }
     pdf = root / "output/pdf/subtail-paper.pdf"
     manifest = root / "output/pdf/subtail-paper-manifest.json"
     data = json.loads(manifest.read_text())
     if not isinstance(data, dict) or not isinstance(data.get("sources"), dict):
         raise ValueError("Malformed paper render manifest")
+    if data.get("canonical_source") != "output/pdf/subtail-paper.tex":
+        raise ValueError("Manifest does not identify the canonical LaTeX source")
+    if "pandoc" in data.get("tools", {}):
+        raise ValueError("Manifest still depends on Pandoc")
     if data.get("source_files_match_render_revision") is not True or set(data.get("sources", {})) != names:
         raise ValueError("Missing or uncommitted paper render sources")
     revision = data.get("repository_revision_at_render")
@@ -149,14 +160,15 @@ def main():
     def save():
         receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
 
-    def run(name, command, *, lean=False, cap=600, validate=None):
+    def run(name, command, *, lean=False, cap=600, validate=None, env=None):
         log = output / (name + ".log")
         started = time.monotonic()
         row = {"name": name, "command": [str(x).replace(str(ROOT), "<checkout>") for x in command],
                "directory": "lean" if lean else ".", "cap_seconds": cap}
         with log.open("w") as stream:
             proc = subprocess.Popen(command, cwd=ROOT / "lean" if lean else ROOT,
-                                    stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+                                    stdout=stream, stderr=subprocess.STDOUT,
+                                    start_new_session=True, env=env)
             try:
                 code = proc.wait(timeout=cap)
                 row.update(exit_code=code, status="PASS" if code == 0 else "FAIL")
@@ -186,6 +198,30 @@ def main():
     try:
         receipt["paper_artifact_sha256"] = paper_artifacts()
         save()
+        if not shutil.which("tectonic"):
+            raise RuntimeError("Tectonic is required for the clean paper reproduction")
+        paper_manifest = json.loads((ROOT / "output/pdf/subtail-paper-manifest.json").read_text())
+        paper_render_dir = output / "paper-render"
+        paper_render_dir.mkdir()
+        paper_env = os.environ.copy()
+        paper_env["SOURCE_DATE_EPOCH"] = str(paper_manifest.get("source_date_epoch", 1797110400))
+
+        def validate_paper_render(_):
+            rendered = paper_render_dir / "subtail-paper.pdf"
+            log = paper_render_dir / "subtail-paper.log"
+            if not rendered.is_file() or not log.is_file():
+                raise ValueError("Tectonic did not produce a paper PDF and log")
+            text = log.read_text(errors="replace")
+            if any(marker in text for marker in ("Missing character:", "Overfull \\hbox", "Overfull \\vbox")):
+                raise ValueError("Paper render contains missing glyphs or overflowing boxes")
+            digest = hashlib.sha256(rendered.read_bytes()).hexdigest()
+            if digest != paper_manifest.get("pdf_sha256"):
+                raise ValueError("Clean paper render differs from the released PDF")
+            return {"pdf_sha256": digest, "direct_latex_source": True}
+
+        run("paper_rebuild", ["tectonic", "output/pdf/subtail-paper.tex", "--outdir", str(paper_render_dir),
+                               "--keep-logs", "--reruns", "1"], cap=300,
+            validate=validate_paper_render, env=paper_env)
         run("fresh_build", ["lake", "build", "Subtail", "+Subtail.ExpressionNormalizationAudit",
             "+Subtail.EntailmentPrepared", "+Subtail.FiniteTreeDecision",
             "+Subtail.RegularTreeCertificate", "+Subtail.TerminalRealizationAudit",

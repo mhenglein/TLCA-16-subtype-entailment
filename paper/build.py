@@ -1,102 +1,107 @@
 #!/usr/bin/env python3
-"""Render the mathematical manuscript with Pandoc/Tectonic; preserve source provenance."""
+"""Build the canonical editable LaTeX manuscript with Tectonic."""
+from __future__ import annotations
+
 import hashlib
 import json
-import re
+import os
+from pathlib import Path
 import shutil
 import subprocess
-from pathlib import Path
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 OUT = ROOT / "output" / "pdf"
+SOURCE = OUT / "subtail-paper.tex"
+PDF = OUT / "subtail-paper.pdf"
+LOG = OUT / "subtail-paper.log"
+SOURCE_DATE_EPOCH = "1797110400"
+
+# These are the files that affect the documented check or the rendered PDF.
+# The LaTeX source includes the formatted bibliography and local macros.
+SOURCE_PATHS = (
+    SOURCE,
+    PAPER / "build.py",
+    PAPER / "check.py",
+    PAPER / "lean-map.json",
+    PAPER / "references.bib",
+)
 
 
 def run(args, **kwargs):
     return subprocess.run(args, cwd=ROOT, check=True, text=True, **kwargs)
 
 
-def main():
-    for executable in ("pandoc", "tectonic"):
-        if not shutil.which(executable):
-            raise SystemExit(f"Missing {executable}; see paper/README.md")
-    run(["python3", "paper/check.py"])
-    revision = run(["git", "rev-parse", "HEAD"], capture_output=True).stdout.strip()
-    source = (PAPER / "manuscript.md").read_text()
-    title, body = source.split("\n", 1)
-    title = title.removeprefix("# ")
-    # Promote section levels after extracting the title; numbers are authored.
-    body = re.sub(r"^##", "#", body, flags=re.M)
-    # Keep the proof-end symbol with the preceding sentence.
-    body = body.replace(r" $\square$", r"\nobreak\hspace{.5em}$\square$")
-    # Keep a numbered result's opening with its displayed statement.
-    body = re.sub(r"(?=^\*\*(?:Theorem|Lemma|Proposition|Corollary) \d)",
-                  lambda _: "\\Needspace{6\\baselineskip}\n\n", body, flags=re.M)
-    # Leave room for a section's opening paragraph and its first display.
-    body = re.sub(r"(?=^# \d+\.)",
-                  lambda _: "\\Needspace{9\\baselineskip}\n\n", body, flags=re.M)
-    # Paper-relative source links become immutable repository links in the PDF.
-    def absolute_link(match):
-        label, target = match.groups()
-        if "://" in target or target.startswith("#"):
-            return match.group(0)
-        file_part, sep, fragment = target.partition("#")
-        local = (PAPER / file_part).resolve()
-        rel = local.relative_to(ROOT).as_posix()
-        if not local.is_file():
-            raise ValueError(f"Missing manuscript link: {target}")
-        suffix = sep + fragment if sep else ""
-        return f"[{label}](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/{revision}/{rel}{suffix})"
-    body = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", absolute_link, body)
-    # Force a separate contents page after the abstract and before Section 1.
-    body = body.replace("# 1. Introduction", "\\newpage\n\\begingroup\\fontsize{9}{10}\\selectfont\n\\tableofcontents\n\\endgroup\n\\newpage\n\n# 1. Introduction", 1)
-    # Give the bibliography a clean page instead of splitting its final entries.
-    body = body.replace("# References\n", "\\newpage\n\n# References\n", 1)
-    OUT.mkdir(parents=True, exist_ok=True)
-    scratch = ROOT / "tmp" / "pdfs" / "paper-rewrite"
-    scratch.mkdir(parents=True, exist_ok=True)
-    md = scratch / "paper.md"
-    md.write_text(body)
-    tex = OUT / "subtail-paper.tex"
-    run(["pandoc", str(md), "--from=markdown+tex_math_dollars+raw_tex", "--standalone",
-         "--to=latex", "--metadata", f"title={title}",
-         "--metadata", "date=13 December 2026",
-         "--citeproc", "--bibliography", str(PAPER / "references.bib"),
-         "--csl", str(PAPER / "references.csl"), "--metadata", "link-citations=true",
-         "--variable", "documentclass=article", "--variable", "fontsize=11pt", "--variable", "papersize=a4",
-         "--variable", "geometry=margin=25mm", "--variable", "colorlinks=true",
-         "--variable", "urlcolor=blue", "--variable", "linkcolor=black",
-         "--variable", "citecolor=blue", "--variable", "toc-depth=2",
-         "--include-in-header", str(PAPER / "header.tex"), "--output", str(tex)])
-    run(["tectonic", str(tex), "--outdir", str(OUT), "--keep-logs"])
-    log = (OUT / "subtail-paper.log").read_text(errors="replace")
-    if "Missing character:" in log or "Overfull \\hbox" in log or "Overfull \\vbox" in log:
-        raise RuntimeError("PDF has missing glyphs or overflowing boxes; inspect output/pdf/subtail-paper.log")
-    pdf = OUT / "subtail-paper.pdf"
-    source_paths = (PAPER / "manuscript.md", PAPER / "header.tex", PAPER / "build.py", PAPER / "lean-map.json",
-                    PAPER / "references.bib", PAPER / "references.csl")
-    def committed_source_matches(path):
+def source_matches_revision(revision: str) -> bool:
+    for path in SOURCE_PATHS:
         result = subprocess.run(
             ["git", "show", f"{revision}:{path.relative_to(ROOT).as_posix()}"],
-            cwd=ROOT, text=True, capture_output=True)
-        return result.returncode == 0 and result.stdout == path.read_text()
-    source_matches = all(committed_source_matches(p) for p in source_paths)
+            cwd=ROOT,
+            capture_output=True,
+        )
+        if result.returncode != 0 or result.stdout != path.read_bytes():
+            return False
+    return True
+
+
+def main() -> None:
+    if not shutil.which("tectonic"):
+        raise SystemExit("Missing tectonic; see paper/README.md")
+    if not SOURCE.is_file():
+        raise SystemExit(f"Missing canonical LaTeX source: {SOURCE}")
+
+    run(["python3", "paper/check.py"])
+    revision = run(["git", "rev-parse", "HEAD"], capture_output=True).stdout.strip()
+    OUT.mkdir(parents=True, exist_ok=True)
+
+    # Compile in an initially empty, task-local directory.  The fixed epoch
+    # keeps the PDF metadata reproducible across clean checkouts.
+    env = os.environ.copy()
+    env["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
+    with tempfile.TemporaryDirectory(prefix="tlca16-paper-") as temp:
+        scratch = Path(temp)
+        built_pdf = scratch / PDF.name
+        built_log = scratch / LOG.name
+        try:
+            run([
+                "tectonic", SOURCE.relative_to(ROOT).as_posix(),
+                "--outdir", str(scratch), "--keep-logs", "--reruns", "1",
+            ], env=env)
+        finally:
+            if built_log.is_file():
+                shutil.copyfile(built_log, LOG)
+        if not built_pdf.is_file() or not built_log.is_file():
+            raise RuntimeError("Tectonic did not produce the expected PDF and log")
+        log_text = built_log.read_text(errors="replace")
+        bad = ("Missing character:", "Overfull \\hbox", "Overfull \\vbox")
+        if any(marker in log_text for marker in bad):
+            raise RuntimeError("PDF has missing glyphs or overflowing boxes; inspect output/pdf/subtail-paper.log")
+        shutil.copyfile(built_pdf, PDF)
+
     mapping = json.loads((PAPER / "lean-map.json").read_text())
     manifest = {
-        "status": "Mathematical manuscript",
+        "status": "Canonical LaTeX manuscript",
+        "canonical_source": SOURCE.relative_to(ROOT).as_posix(),
         "repository_revision_at_render": revision,
-        "source_files_match_render_revision": source_matches,
+        "source_files_match_render_revision": source_matches_revision(revision),
         "mathematical_source_revisions": sorted({
             row.get("source_revision", mapping["source_revision"])
-            for row in mapping["entries"]}),
-        "tools": {name: run([name, "--version"], capture_output=True).stdout.splitlines()[0] for name in ("pandoc", "tectonic")},
-        "sources": {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in source_paths},
-        "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
-        "validation": "Rendering only; visual and mathematical reviews recorded separately."
+            for row in mapping["entries"]
+        }),
+        "tools": {
+            "tectonic": run(["tectonic", "--version"], capture_output=True).stdout.splitlines()[0],
+        },
+        "source_date_epoch": int(SOURCE_DATE_EPOCH),
+        "sources": {
+            path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in SOURCE_PATHS
+        },
+        "pdf_sha256": hashlib.sha256(PDF.read_bytes()).hexdigest(),
+        "validation": "LaTeX checked by paper/check.py and compiled directly with Tectonic.",
     }
     (OUT / "subtail-paper-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(pdf)
+    print(PDF)
 
 
 if __name__ == "__main__":

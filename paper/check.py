@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check manuscript declaration links and literal worked examples; no Lean replay."""
+"""Check the canonical LaTeX manuscript and literal worked examples; no Lean replay."""
 import argparse
 import hashlib
 import json
@@ -150,6 +150,40 @@ def literal_examples():
         assert not product(spine_prefix, set()) <= spine_prefix
 
 
+def check_latex(data):
+    """Check result statements and citations in the editable LaTeX source."""
+    source_path = ROOT / "output" / "pdf" / "subtail-paper.tex"
+    if not source_path.is_file():
+        raise ValueError(f"Missing canonical LaTeX source: {source_path}")
+    source = source_path.read_text()
+    if source.count(r"\begin{document}") != 1 or source.count(r"\end{document}") != 1:
+        raise ValueError("Canonical LaTeX source must contain one document environment")
+    if source.count(r"\begin{CSLReferences}") != 1 or source.count(r"\end{CSLReferences}") != 1:
+        raise ValueError("Canonical LaTeX source must contain one bibliography")
+    for entry in data["entries"] + data.get("ordinary_results", []):
+        declaration = r"\\textbf\{" + re.escape(entry["id"]) + r"(?:[.(]|\s)"
+        if len(re.findall(declaration, source)) != 1:
+            raise ValueError(f"Expected one stated paper result: {entry['id']}")
+
+    bibliography = (PAPER / "references.bib").read_text()
+    keys = re.findall(r"@[A-Za-z]+\{([^,]+),", bibliography)
+    if len(keys) != len(set(keys)):
+        raise ValueError("Duplicate bibliography key")
+    cited = set(re.findall(r"\\citeproc\{ref-([A-Za-z][A-Za-z0-9]+)\}", source))
+    bibitems = set(re.findall(r"\\bibitem\[[^]]*\]\{ref-([A-Za-z][A-Za-z0-9]+)\}", source))
+    expected = set(keys)
+    if cited != expected or bibitems != expected:
+        raise ValueError(
+            "Bibliography mismatch: "
+            f"cited_missing={cited-expected}, cited_unused={expected-cited}, "
+            f"bibitem_missing={bibitems-expected}, bibitem_unused={expected-bibitems}"
+        )
+    for pattern in (r"\b[ACQ]0\d{2}\b", r"\bP\d+\b", r"/issues/", r"/commit/",
+                    r"(?i)licensing|workflow|checkpoint|internal note|\bClosureFor\b"):
+        if re.search(pattern, source):
+            raise ValueError(f"Internal research administration in paper: {pattern}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="Regenerate declaration/import maps")
@@ -162,24 +196,9 @@ def main():
             dest.write_text(expected)
         elif not dest.exists() or dest.read_text() != expected:
             raise SystemExit(f"Stale map {dest}; run python3 paper/check.py --write and review drift")
-    manuscript = (PAPER / "manuscript.md").read_text()
-    for entry in data["entries"] + data.get("ordinary_results", []):
-        declaration = r"\*\*" + re.escape(entry["id"]) + r"(?:[.(]| \()"
-        if len(re.findall(declaration, manuscript)) != 1:
-            raise ValueError(f"Expected one stated paper result: {entry['id']}")
-    bibliography = (PAPER / "references.bib").read_text()
-    keys = re.findall(r"@[A-Za-z]+\{([^,]+),", bibliography)
-    if len(keys) != len(set(keys)):
-        raise ValueError("Duplicate bibliography key")
-    cited = set(re.findall(r"@([A-Za-z][A-Za-z0-9]+)", manuscript))
-    if cited != set(keys):
-        raise ValueError(f"Bibliography mismatch: missing={cited-set(keys)}, unused={set(keys)-cited}")
-    for pattern in (r"\b[ACQ]0\d{2}\b", r"\bP\d+\b", r"/issues/", r"/commit/",
-                    r"(?i)licensing|workflow|checkpoint|internal note|\bClosureFor\b"):
-        if re.search(pattern, manuscript):
-            raise ValueError(f"Internal research administration in manuscript: {pattern}")
+    check_latex(data)
     literal_examples()
-    print(f"PASS: {len(data['entries'])} mapped results, {len(data.get('ordinary_results', []))} ordinary results, source maps, bibliography and literal examples")
+    print(f"PASS: {len(data['entries'])} mapped results, {len(data.get('ordinary_results', []))} ordinary results, LaTeX source, maps, bibliography and literal examples")
     print("Lean build/kernel replay: NOT RUN by this documentation check")
 
 

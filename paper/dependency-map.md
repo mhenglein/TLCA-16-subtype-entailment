@@ -1,7 +1,7 @@
 # Proof dependency map
 
 Theorem 14.4 reduces the question with top to Theorem 1.1. The graph below
-shows how the bottom/product decision works. See the [paper](manuscript.md)
+shows how the bottom/product decision works. See the [paper](../output/pdf/subtail-paper.pdf)
 and the [declaration map](lean-map.md) for precise statements.
 
 ```mermaid
