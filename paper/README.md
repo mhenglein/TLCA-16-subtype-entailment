@@ -1,6 +1,6 @@
 # Deciding subtype entailment for bottom, top and binary product
 
-[Paper](../output/pdf/subtail-paper.pdf) · [Source](manuscript.md) · [Proof dependencies](dependency-map.md) · [Lean declarations](lean-map.md) · [Module imports](imports.md)
+[Paper (PDF)](../output/pdf/subtail-paper.pdf) · [LaTeX](../output/pdf/subtail-paper.tex) · [Manuscript](manuscript.md) · [Proof dependencies](dependency-map.md) · [Lean declarations](lean-map.md) · [Module imports](imports.md)
 
 Start with the example in Section 1. Section 14 proves the result with top by reducing it to the bottom/product decision of Theorem 1.1. For the core argument, read Sections 2–4 on separation, Sections 5–9 on finite paths and Section 10 on infinite continuations. Section 13 treats finite trees separately.
 
@@ -8,7 +8,16 @@ Start with the example in Section 1. Section 14 proves the result with top by re
 
 ## Reproduce the paper
 
-Use a full Git clone, Python 3.11 or later, Pandoc and Tectonic. Run from the repository root.
+The editable LaTeX file includes the references and formatting. To compile it directly, run these commands from the repository root with Tectonic 0.17.0.
+
+```sh
+mkdir -p tmp/paper
+tectonic output/pdf/subtail-paper.tex --outdir tmp/paper
+```
+
+This writes `tmp/paper/subtail-paper.pdf`. Tectonic may download standard packages on its first run.
+
+For paper updates, edit the [Markdown manuscript](manuscript.md), [bibliography](references.bib) or [LaTeX header](header.tex). Regenerate and publish the editable LaTeX and matching PDF together. The following commands overwrite the generated files, including direct edits to the LaTeX. Use a full Git clone, Python 3.11 or later, Pandoc and Tectonic.
 
 ```sh
 python3 paper/check.py
