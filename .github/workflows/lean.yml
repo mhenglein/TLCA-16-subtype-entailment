@@ -158,6 +158,16 @@ jobs:
           lake env leanchecker Subtail.FPPosetEval
           lake env lean ../experiments/fp_poset_compare.lean
           lake env lean ../experiments/fp_poset_witness.lean
+      - name: Check equality shortcuts and their lower bound
+        working-directory: lean
+        run: |
+          lake build +Subtail.FPEqualEval +Subtail.FPEqualLower
+          lake env leanchecker Subtail.FPEqualEval
+          lake env leanchecker Subtail.FPEqualLower
+          lake env lean ../experiments/fp_equal_compare.lean
+          cp ../experiments/fp_equal_witness.lean .lake/build/EqualWitness.lean
+          lake env lean -R .lake/build -o .lake/build/lib/lean/EqualWitness.olean .lake/build/EqualWitness.lean
+          lake env lean ../experiments/fp_equal_cycle.lean
       - name: Distinguish finishing steps from runs
         working-directory: lean
         run: lake env lean ../experiments/finish_step_counterexample.lean
