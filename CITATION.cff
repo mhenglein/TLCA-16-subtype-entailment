@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the software with its commit identifier. See HISTORY.md for contributions and source provenance."
+message: "Please cite the software with its commit identifier. See paper/credits.md for contributions and source provenance."
 type: software
 title: "TLCA 16: Subtype entailment"
 authors:

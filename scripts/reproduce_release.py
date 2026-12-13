@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import time
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -101,7 +102,16 @@ def paper_artifacts(root=ROOT):
             raise ValueError("Stale paper source: " + name)
     if hashlib.sha256(pdf.read_bytes()).hexdigest() != data.get("pdf_sha256"):
         raise ValueError("PDF does not match its render manifest")
-    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in (pdf, manifest)}
+    package = root / "output/pdf/subtail-paper-source.zip"
+    if hashlib.sha256(package.read_bytes()).hexdigest() != data.get("package_sha256"):
+        raise ValueError("Source package does not match its render manifest")
+    inputs = (root / "output/pdf/subtail-paper.tex", root / "paper/references.bib")
+    with ZipFile(package) as bundle:
+        if sorted(bundle.namelist()) != sorted(p.name for p in inputs) or any(
+                bundle.read(p.name) != p.read_bytes() for p in inputs):
+            raise ValueError("Source package differs from committed inputs")
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in (pdf, manifest, package)}
 
 
 def c030_audit(output):
@@ -220,7 +230,7 @@ def main():
             return {"pdf_sha256": digest, "direct_latex_source": True}
 
         run("paper_rebuild", ["tectonic", "output/pdf/subtail-paper.tex", "--outdir", str(paper_render_dir),
-                               "--keep-logs", "--reruns", "1"], cap=300,
+                               "--keep-logs", "--reruns", "2"], cap=300,
             validate=validate_paper_render, env=paper_env)
         run("fresh_build", ["lake", "build", "Subtail", "+Subtail.ExpressionNormalizationAudit",
             "+Subtail.EntailmentPrepared", "+Subtail.FiniteTreeDecision",

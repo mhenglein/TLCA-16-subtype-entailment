@@ -1,184 +1,64 @@
-% Canonical editable source for the released paper.
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
-\documentclass[
-  11pt,
-  a4paper,
-]{article}
-\usepackage{xcolor}
-\usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Standalone build with Tectonic 0.17.0 (the bibliography is included):
+% SOURCE_DATE_EPOCH=1797110400 tectonic subtail-paper.tex --reruns 2
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage{longtable,booktabs,array}
-\usepackage{caption}
-\captionsetup[table]{skip=6pt}
-\newcounter{none} % for unnumbered tables
-\usepackage{calc} % for calculating minipage widths
-% Correct order of tables after \paragraph or \subparagraph
-\usepackage{etoolbox}
-\makeatletter
-\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
-\makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
-% definitions for citeproc citations
-\NewDocumentCommand\citeproctext{}{}
-\NewDocumentCommand\citeproc{mm}{%
-  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
-\makeatletter
- % allow citations to break across lines
- \let\@cite@ofmt\@firstofone
- % avoid brackets around text for \cite:
- \def\@biblabel#1{}
- \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
-\makeatother
-\newlength{\cslhangindent}
-\setlength{\cslhangindent}{1.5em}
-\newlength{\csllabelwidth}
-\setlength{\csllabelwidth}{3em}
-\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
- {\begin{list}{}{%
-  \setlength{\itemindent}{0pt}
-  \setlength{\leftmargin}{0pt}
-  \setlength{\parsep}{0pt}
-  % turn on hanging indent if param 1 is 1
-  \ifodd #1
-   \setlength{\leftmargin}{\cslhangindent}
-   \setlength{\itemindent}{-1\cslhangindent}
-  \fi
-  % set entry spacing
-  \setlength{\itemsep}{#2\baselineskip}}}
- {\end{list}}
-\usepackage{calc}
-\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
-\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
-\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
-\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\usepackage{amsmath,amssymb,stmaryrd}
-\DeclareFontFamily{U}{stmry}{}
-\DeclareFontShape{U}{stmry}{m}{n}{<-> stmary10}{}
-\usepackage{microtype}
-\usepackage{longtable,booktabs}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{stmaryrd}
+\usepackage{microtype,booktabs}
 \usepackage{xurl}
-\usepackage{fancyhdr}
-\usepackage{etoolbox}
-\usepackage{needspace}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small TLCA 16}
-\fancyhead[R]{\small Subtype entailment}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
-\setlength{\emergencystretch}{3em}
-\AtBeginDocument{\hypersetup{breaklinks=true}}
-\AtBeginEnvironment{longtable}{\footnotesize}
-
-% Latin Modern Math provides U+2216 for set difference, rather than U+29F5.
-\AtBeginDocument{\let\setminus\smallsetminus}
-\usepackage{bookmark}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Deciding subtype entailment for bottom, top and binary product}}
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
-\hypersetup{
-  pdftitle={Deciding subtype entailment for bottom{,} top and binary product},
-  colorlinks=true,
-  linkcolor={black},
-  filecolor={Maroon},
-  citecolor={blue},
-  urlcolor={blue},
-  pdfcreator={Tectonic}}
 
-\title{Deciding subtype entailment for bottom, top and binary product}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem*{example}{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+
+\title{Deciding subtype entailment for\\bottom, top and binary product}
 \author{}
 \date{13 December 2026}
 
 \begin{document}
 \maketitle
 
-\section{Abstract}\label{abstract}
+\begin{abstract}
+We decide whether a finite set of subtype inequalities implies another
+when expressions use variables, bottom, top and one covariant binary
+product. Variables may denote arbitrary trees, including infinite
+nonregular trees. Two complementary projections reduce the problem
+to at most four entailment tests without top.
 
-We decide whether a finite set of subtype constraints implies a given
-inequality. Expressions contain variables, bottom, top and binary
-product. The two arguments of the product are covariant. Variables range
-over arbitrary trees, including infinite nonregular trees. We first
-remove top by two complementary projections (Section 14). For the
-resulting top-free problem, the proof reduces failure of entailment to a
-finite automaton problem with constraints on agreeing suffixes. The
-automata obtained from subtyping have an absorption property that
-separates this problem into a terminal case and an infinite-continuation
-case. The latter admits a finite periodic monitor. For the terminal
-case, we reverse a candidate word and use its border rank. Although
-reference words can grow without a known useful length bound, their
-first rank milestones form a bounded sequence of first returns. A first
-return adds a directed strip with one entrance to a coloured prefix
-graph. We give a finite construction that pulls a whole existential
-regular-path query back through this extension. Products of observers
-over each physical interval preserve the single shared generated word.
-Iterating this construction a bounded number of times and evaluating the
-resulting query on two-vertex graphs decides the terminal case. We prove
-soundness, completeness and termination of both branches and compose
-them with exact expression normalization. The decision procedure and its
-correctness theorem are also formalized in Lean. The construction does
-not assume a numerical witness-length bound. We also decide entailment
-over finite trees. A consuming cycle in a finite reverse-pop automaton
-rules out finite models; without such a cycle, every failed query has a
-finite canonical countermodel. This dichotomy gives a second executable
-decision theorem, also formalized in Lean. A separate logspace reduction
-from all-accepting automaton universality proves PSPACE-hardness over
-arbitrary and regular bottom/product trees. The executable reduction for
-explicit top uses at most four top-free calls. Lean proves its
-correctness for labelled trees under the greatest relation satisfying
-the root rule.
+For the top-free problem, a counterexample has a finite separating
+address. We characterize these addresses by a finite automaton with
+constraints on agreeing suffixes. Absorption separates terminal paths
+from paths with infinite continuations. A periodic monitor handles the
+latter. For a terminal path, reversal gives a bounded sequence of
+first returns, although the return words have no prescribed length.
+We pull an entire conjunction of regular-path tests back through each
+return. Products of observers ensure that all tests see the same word.
+After bounded iteration it suffices to evaluate queries on two vertices.
 
-\Needspace{9\baselineskip}
+For bottom and product we also decide entailment over finite trees.
+A consuming cycle forces infinite growth. In its absence, every failed
+query has a finite canonical countermodel. Lean checks the executable
+decisions and their correctness. A separate logspace reduction proves
+PSPACE-hardness over arbitrary and regular bottom/product trees.
+\end{abstract}
 
-\newpage
-\begingroup\fontsize{9}{10}\selectfont
-\tableofcontents
-\endgroup
-\newpage
-
-\section{1. Introduction and main
-result}\label{introduction-and-main-result}
+\section{Introduction and main result}\label{sec:introduction-and-main-result}
 
 Subtype entailment asks whether every assignment satisfying a finite set
 of type inequalities also satisfies a specified inequality. The
@@ -188,14 +68,14 @@ what holds in all of them. Recursive types add a second difficulty,
 because a counterexample may require an infinite tree even though the
 input expressions are finite.
 
-Rehof's Problem 16 {[}\citeproc{ref-TLCA16}{1}{]} asks for a decision in
-the presence of both bottom and top. Theorem 14.4 answers it for a
+Rehof's Problem 16~\cite{TLCA16} asks for a decision in
+the presence of both bottom and top. \Cref{theorem:explicit-top} answers it for a
 covariant binary constructor. For example, \(\top\le\top\times\top\)
 fails at the root. Replacing top by the infinite all-product tree would
 turn that failure into equality. We distinguish two questions at each
 address: is the label different from bottom, and is it different from
 top? The first observation grows with the tree in the subtype order,
-while the second shrinks. Section 14 proves why counterexamples found
+while the second shrinks. Section~\ref{sec:adding-an-explicit-top-element} proves why counterexamples found
 using one observation can be lifted to actual trees.
 
 We start with bottom and one covariant binary product. Variables range
@@ -213,32 +93,29 @@ such cycle exists, the same canonical construction produces finite
 countermodels. This gives a finite-tree decision without identifying
 finite and arbitrary-tree entailment in cases where they differ.
 
-\subsection{1.1 Relation to previous
-work}\label{relation-to-previous-work}
+\subsection{Relation to previous work}\label{sec:relation-to-previous-work}
 
 Henglein and Rehof established two important complexity landmarks for
 subtype entailment. For structural finite simple types over a nontrivial
 lattice of base types, they proved coNP-completeness; their hardness
 construction already uses a binary covariant constructor
-{[}\citeproc{ref-HR97}{2}, Theorems 4.7--4.8 and Corollary 4.9{]}. They
+\cite[Theorems 4.7--4.8 and Corollary 4.9]{HR97}. They
 subsequently introduced constraint automata for nonstructural entailment
-and proved PSPACE-hardness for infinite trees {[}\citeproc{ref-HR98}{3},
-Theorem 1{]} and finite trees {[}\citeproc{ref-HR98}{3}, Theorem 2{]}
+and proved PSPACE-hardness for infinite trees~\cite[Theorem 1]{HR98} and finite trees~\cite[Theorem 2]{HR98}
 over a signature with bottom, top, product and function constructors.
 The same paper proves PSPACE-completeness for structural infinite-tree
-entailment over a lattice of constants {[}\citeproc{ref-HR98}{3},
-Theorem 5{]}. These results established the need to distinguish
+entailment over a lattice of constants~\cite[Theorem 5]{HR98}. These results established the need to distinguish
 structural from nonstructural subtyping, and finite from infinite
 semantics, in both algorithms and complexity claims.
 
 Our order is nonstructural: bottom lies below products of arbitrary
-shape. In Sections 2--13 the variable domain has no explicit
+shape. In Sections~\ref{sec:expression-normalization}--\ref{sec:entailment-over-finite-trees} the variable domain has no explicit
 top-labelled leaf. The presence of a greatest infinite product tree does
 not identify these two signatures. In particular, a lower-bound
 construction whose constraints mention only products can still use top
 in its valuations. The Henglein--Rehof hardness theorems therefore
 require a separate semantic transfer before they can be claimed as lower
-bounds for the exact domain studied here. Section 12.3 provides that
+bounds for the exact domain studied here. Section~\ref{sec:a-pspace-lower-bound-for-bottomproduct-entailment} provides that
 transfer for arbitrary and regular bottom/product trees. It inherits
 their PSPACE-hard source problem and automata approach, and replaces the
 target construction by a binary product context that works without top.
@@ -247,34 +124,32 @@ hypotheses.
 
 Niehren and Priesnitz developed the constraint-automaton approach into a
 characterization by restricted cap-automaton universality and a shared
-word equation \(\pi\nu=\mu\pi\) {[}\citeproc{ref-NP03}{4}, Theorems 1,
-2, 4 and Lemma 1{]}. Their ambient signature contains one covariant
+word equation \(\pi\nu=\mu\pi\)~\cite[Theorems 1, 2, 4 and Lemma 1]{NP03}. Their ambient signature contains one covariant
 constructor of positive arity, bottom and explicit top, and they
 distinguish finite, regular and arbitrary trees. This characterization
 exposes the repeated-word condition; it does not by itself provide a
 general universality algorithm. They also prove decidability for a unary
 constructor and reductions between the finite, regular and
 arbitrary-tree problems for arity at least two
-{[}\citeproc{ref-NP03}{4}, Corollaries 1 and 3{]}. These are reductions
+\cite[Corollaries 1 and 3]{NP03}. These are reductions
 between decision problems in their bottom/product/top domain, not
 assertions that a fixed input has the same answer in every tree domain.
 Their earlier work introduces P-automata and proves PSPACE-completeness
 for a restricted syntax of product equations and variable inequalities,
 over both arbitrary and finite bottom/product/top trees
-{[}\citeproc{ref-NP99}{5}, Theorem 14{]}. Bottom and top are excluded
-from that input grammar, but remain available in valuations. Section 12
+\cite[Theorem 14]{NP99}. Bottom and top are excluded
+from that input grammar, but remain available in valuations. Section~\ref{sec:comparison-with-restricted-entailment-results}
 gives an explicit reduction of our constant-free fragment to that
 decidable case.
 
 The starting top-free separation characterization was developed in an
-unpublished memo {[}\citeproc{ref-Memo26}{6}, Problem 1.7 and Theorem
-2.6{]}. We use its product-address semantics and canonical propagation
+unpublished memo~\cite[Problem 1.7 and Theorem 2.6]{Memo26}. We use its product-address semantics and canonical propagation
 route. Address languages, constraint automata and periodic continuations
 are inherited ideas. The additional construction here is the
-whole-conjunction first-return preimage of Section 7 and its bounded
-iteration in Section 9. Together with the absorbing summary and the
+whole-conjunction first-return preimage of Section~\ref{sec:a-finite-preimage-construction-for-directed-path-queries} and its bounded
+iteration in Section~\ref{sec:terminal-decision-by-finite-preimage-iteration}. Together with the absorbing summary and the
 periodic case, it yields a complete decision procedure for the stated
-domain. Section 14 then recovers explicit top through two language
+domain. Section~\ref{sec:adding-an-explicit-top-element} then recovers explicit top through two language
 projections. Its key step lifts every model of either projection when
 the other projection is satisfiable. This supplies the compatibility
 needed for a complete reduction; merely replacing top by an infinite
@@ -282,41 +157,34 @@ product would not do so.
 
 The use of two observations has a precedent: Niehren and Priesnitz
 characterize entailment by simultaneous left and right safety, using
-inherited bottom and top observations {[}\citeproc{ref-NP03}{4, sec. 4},
-Proposition 1{]}. Our contribution is not this dual viewpoint. It is the
+inherited bottom and top observations~\cite[Sec. 4, Proposition 1]{NP03}. Our contribution is not this dual viewpoint. It is the
 construction of two finite top-free systems and the proof that, when the
 opposite system is satisfiable, every model of either system lifts to a
-model of the original constraints. The covering condition in Section 14
+model of the original constraints. The covering condition in Section~\ref{sec:adding-an-explicit-top-element}
 makes this compatibility explicit.
 
 The contributions can therefore be separated as follows.
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Sections 7--9 give an effective preimage construction for a whole
+  \item Sections~\ref{sec:a-finite-preimage-construction-for-directed-path-queries}--\ref{sec:terminal-decision-by-finite-preimage-iteration} give an effective preimage construction for a whole
   conjunction of regular-path constraints under a first-return
   extension. Shared interval observers and a bounded rank iteration
   yield the terminal decision. Together with the separation and
-  infinite-continuation arguments, this proves Theorem 1.1 for arbitrary
+  infinite-continuation arguments, this proves \Cref{theorem:decidability} for arbitrary
   bottom/product trees.
-\item
-  Section 13 proves a consuming-cycle dichotomy and derives the
-  finite-tree decision, Theorem 1.2. Both executable decision theorems
+  \item Section~\ref{sec:entailment-over-finite-trees} proves a consuming-cycle dichotomy and derives the
+  finite-tree decision, \Cref{theorem:finite-tree-decidability}. Both executable decision theorems
   are checked in Lean.
-\item
-  Section 12.3 transfers the Henglein--Rehof PSPACE-hard source problem
+  \item Section~\ref{sec:a-pspace-lower-bound-for-bottomproduct-entailment} transfers the Henglein--Rehof PSPACE-hard source problem
   to arbitrary and regular bottom/product valuations by a logspace
   construction. This gives a lower bound, not a matching complexity
   classification.
-\item
-  Section 14 proves a reduction with at most four top-free calls for
+  \item Section~\ref{sec:adding-an-explicit-top-element} proves a reduction with at most four top-free calls for
   arbitrary bottom/product/top trees. Lean checks the expression-level
-  decision on labelled trees via the covering pairs of Lemma 14.1.
+  decision on labelled trees via the covering pairs of \Cref{lemma:observations}.
 \end{enumerate}
 
-\subsection{1.2 Proof strategy}\label{proof-strategy}
+\subsection{Proof strategy}\label{sec:proof-strategy}
 
 Failure of entailment has a finite separating address. A least
 propagation closure determines whether that address is consistent with
@@ -340,15 +208,17 @@ with one entrance to its prefix graph. A whole query can be pulled back
 through this addition by finitely many diagrams. All observations of one
 interval use a common product observer, ensuring that they describe one
 generated word. A bounded number of these eliminations reduces the
-question to finite queries on two-vertex graphs. Sections 5--9 give the
+question to finite queries on two-vertex graphs. Sections~\ref{sec:reversal-border-rank-and-first-return-milestones}--\ref{sec:terminal-decision-by-finite-preimage-iteration} give the
 construction and prove both directions.
 
-\subsection{1.3 Semantics and theorem}\label{semantics-and-theorem}
+\subsection{Semantics and theorem}\label{sec:semantics-and-theorem}
 
+\begin{definition}[Bottom/product entailment]
 Let \(V\) be a finite set of variables and let expressions be generated
 by
-
-\[e ::= x\in V\mid\bot\mid e\times e.\]
+\[
+e ::= x\in V\mid\bot\mid e\times e.
+\]
 
 Write \(\Sigma=\{0,1\}\) and \(\epsilon\) for the empty word.
 Concatenation is juxtaposition. For \(0\le i\le |w|\), write \(w[:i]\)
@@ -356,31 +226,35 @@ for the prefix of length \(i\) and \(w[i:]\) for the remaining suffix. A
 type is a prefix-closed set \(X\subseteq\Sigma^*\) of
 \textbf{product-labelled addresses}. The empty set represents bottom. A
 product is
-
-\[X\times Y=\{\epsilon\}\cup\{0u:u\in X\}\cup\{1u:u\in Y\}.\]
+\[
+X\times Y=\{\epsilon\}\cup\{0u:u\in X\}\cup\{1u:u\in Y\}.
+\]
 
 Subtyping is inclusion. A valuation \(\rho:V\to\mathcal T\) extends to
 expressions by these operations. Given a finite list \(\Gamma\) of
 inequalities,
-
-\[\Gamma\models s\le t
+\[
+\Gamma\models s\le t
 \quad\Longleftrightarrow\quad
 \forall\rho\;[\;(\forall(u\le v)\in\Gamma,
 \llbracket u\rrbracket_\rho\subseteq\llbracket v\rrbracket_\rho)
 \Rightarrow
-\llbracket s\rrbracket_\rho\subseteq\llbracket t\rrbracket_\rho\;].\]
+\llbracket s\rrbracket_\rho\subseteq\llbracket t\rrbracket_\rho\;].
+\]
 
 There is no computability, regularity, finite-depth, or
 decidable-membership restriction on \(\rho\). The query \(s\le t\) is
 not inserted into \(\Gamma\). Inconsistent constraints entail every
 query.
+\end{definition}
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 1.1 (decidability).} There is a total executable Boolean
+\begin{theorem}[decidability]\label{theorem:decidability}
+There is a total executable Boolean
 procedure \(D\) such that, for every finite \(\Gamma,s,t\),
-
-\[D(\Gamma,s,t)=\mathsf{true}\quad\Longleftrightarrow\quad\Gamma\models s\le t.\]
+\[
+D(\Gamma,s,t)=\mathsf{true}\quad\Longleftrightarrow\quad\Gamma\models s\le t.
+\]
+\end{theorem}
 
 Variables can be indexed by a finite initial segment of the natural
 numbers. Thus the input is an effective finite object; repeated premises
@@ -392,16 +266,17 @@ equivalently if there is an \(h\) such that \(|u|<h\) for every
 universal condition restricted to valuations assigning finite trees to
 all variables.
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 1.2 (finite-tree decidability).} There is a total
+\begin{theorem}[finite-tree decidability]\label{theorem:finite-tree-decidability}
+There is a total
 executable Boolean procedure \(D_{\mathrm{fin}}\) such that, for every
 finite \(\Gamma,s,t\),
+\[
+D_{\mathrm{fin}}(\Gamma,s,t)=\mathsf{true}
+\quad\Longleftrightarrow\quad\Gamma\models_{\mathrm{fin}}s\le t.
+\]
+\end{theorem}
 
-\[D_{\mathrm{fin}}(\Gamma,s,t)=\mathsf{true}
-\quad\Longleftrightarrow\quad\Gamma\models_{\mathrm{fin}}s\le t.\]
-
-Section 13 proves this theorem by an effective reduction to Theorem 1.1.
+Section~\ref{sec:entailment-over-finite-trees} proves this theorem by an effective reduction to \Cref{theorem:decidability}.
 Neither result requires a satisfiability promise.
 
 The address-set representation includes the ordinary labelled-tree
@@ -412,17 +287,20 @@ in which exactly product nodes have two children determines a
 prefix-closed product set. These two descriptions agree. The full set
 \(\Sigma^*\) is a greatest type in this domain, but it is an infinite
 tree of products, not an explicit top-labelled leaf. Adding such a leaf
-changes the signature and is not covered by Theorem 1.1.
+changes the signature and is not covered by \Cref{theorem:decidability}.
 
-\subsection{1.4 Examples}\label{examples}
+\subsection{Examples}\label{sec:examples}
 
+\begin{example}[Covariance]
 For \(\Gamma=\{x\le y\}\), we have
 \(\Gamma\models x\times\bot\le y\times\bot\) by covariance. The reverse
 query fails: assign \(x=\bot\) and \(y=\bot\times\bot\). The left
 product in the reverse query has product addresses \(\{\epsilon,0\}\),
 while the right product has only \(\{\epsilon\}\). Address \(0\)
 separates them.
+\end{example}
 
+\begin{example}[An infinite left branch]
 Infinite models are essential to the stated domain. Let
 \(Z=\{0^j:j\ge0\}\). Then \(Z=Z\times\bot\) in address-set notation.
 Thus \(\{x\times\bot\le x\}\) is satisfiable, and does not entail
@@ -430,37 +308,39 @@ Thus \(\{x\times\bot\le x\}\) is satisfiable, and does not entail
 of \(x\), then its left child, then every address \(0^j\). Finite-tree
 entailment would make every query true for this input. This is a
 concrete reason not to replace arbitrary trees by finite trees in
-Theorem 1.1.
+\Cref{theorem:decidability}.
+\end{example}
 
-\Needspace{9\baselineskip}
-
-\section{2. Expression normalization}\label{expression-normalization}
+\section{Expression normalization}\label{sec:expression-normalization}
 
 Give each compound expression a fresh name, include the compound
 expressions in the query as well as those in the premises, and use a
 name \(b\) for bottom when it occurs. For a product name \(z\)
 representing \(u\times v\), impose both
-
-\[z\le u\times v,\qquad u\times v\le z.\]
+\[
+z\le u\times v,\qquad u\times v\le z.
+\]
 
 Impose \(b\le\bot\). Original variables retain their identities; named
 premises become inequalities between names. Distinct occurrences may
 receive distinct names. Their defining constraints give each the
 required interpretation; sharing repeated subexpressions is unnecessary
 for correctness. The four resulting clause forms are
+\[
+x\le y,\qquad x\le y\times z,\qquad y\times z\le x,\qquad x\le\bot.
+\]
 
-\[x\le y,\qquad x\le y\times z,\qquad y\times z\le x,\qquad x\le\bot.\]
-
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 2.1 (exact naming).} Every original model extends to a
+\begin{lemma}[exact naming]\label{lemma:exact-naming}
+Every original model extends to a
 model of the normalized constraints by assigning each new name the value
 of its expression. Conversely, restricting any normalized model to the
 original variables gives an original model, and every expression name
 has its expression's value. The original and normalized entailment
 queries are therefore equivalent.
+\end{lemma}
 
-\emph{Proof.} The extension satisfies each pair of defining inequalities
+\begin{proof}
+The extension satisfies each pair of defining inequalities
 by equality of interpretations. In the other direction,
 \(b\subseteq\varnothing\) forces \(b=\varnothing\). The two product
 inequalities force the product name to equal the product of the two
@@ -468,47 +348,36 @@ component names, by antisymmetry of set inclusion. Induction over finite
 expression syntax gives the interpretation of every name. Apply this
 equality to each premise and to both query expressions. Nothing in this
 induction unfolds a possibly infinite value. It is an induction on input
-syntax only.\nobreak\hspace{.5em}\(\square\)
+syntax only.
+\end{proof}
 
 We henceforth fix a normalized constraint list \(C\) on \(n\) controls
 and a variable query \(\alpha\le\beta\). This passage from constraints
 to an address automaton follows the constraint-automaton perspective of
-Henglein and Rehof {[}\citeproc{ref-HR98}{3, sec. 3}{]} and Niehren and
-Priesnitz {[}\citeproc{ref-NP03}{4}{]}. We give the exact top-free
+Henglein and Rehof~\cite[Sec. 3]{HR98} and Niehren and
+Priesnitz~\cite{NP03}. We give the exact top-free
 propagation and summary construction needed here.
 
-\Needspace{9\baselineskip}
+\section{Canonical propagation and finite stack summaries}\label{sec:canonical-propagation-and-finite-stack-summaries}
 
-\section{3. Canonical propagation and finite stack
-summaries}\label{canonical-propagation-and-finite-stack-summaries}
-
-\subsection{3.1 The least model generated by
-seeds}\label{the-least-model-generated-by-seeds}
+\subsection{The least model generated by seeds}\label{sec:the-least-model-generated-by-seeds}
 
 A fact \((x,u)\) means that \(u\) is a product address of variable
 \(x\). The constraints induce these rules, for every word \(u\):
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Clause
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Propagation
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Clause & Propagation \\
+\midrule
 \(x\le y\) & \((x,u)\to(y,u)\) \\
 \(x\le y\times z\) & \((x,0u)\to(y,u)\) and \((x,1u)\to(z,u)\) \\
-\(y\times z\le x\) & \((y,u)\to(x,0u)\) and \((z,u)\to(x,1u)\); also
-force \((x,\epsilon)\) \\
-\(x\le\bot\) & forbid every fact \((x,u)\) \\
-\end{longtable}
-}
+\(y\times z\le x\) & \((y,u)\to(x,0u)\) and \((z,u)\to(x,1u)\) \\
+                   & Also force \((x,\epsilon)\). \\
+\(x\le\bot\) & Forbid every fact \((x,u)\). \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 Let \(F_0\) be the controls whose root is forced by a lower-product
 clause, and let \(N_0\) be the denied controls. For a seed family \(S\),
@@ -518,15 +387,17 @@ whether an address \(w\) separates \(\alpha\) from \(\beta\), also seed
 \((\alpha,u)\) for \textbf{every prefix} \(u\) of \(w\). Call this
 finite seed set \(S_{\alpha,w}\).
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 3.1 (canonical separation).} The query fails exactly when
+\begin{lemma}[canonical separation]\label{lemma:canonical-separation}
+The query fails exactly when
 some finite word \(w\) satisfies
+\begin{equation}\label{eq:separation}
+\operatorname{cl}(S_{\alpha,w})\cap(N_0\times\Sigma^*)=\varnothing,
+\qquad (\beta,w)\notin\operatorname{cl}(S_{\alpha,w}).
+\end{equation}
+\end{lemma}
 
-\[\operatorname{cl}(S_{\alpha,w})\cap(N_0\times\Sigma^*)=\varnothing,
-\qquad (\beta,w)\notin\operatorname{cl}(S_{\alpha,w}).\tag{3.1}\]
-
-\emph{Proof.} Each propagation rule preserves truth in every model
+\begin{proof}
+Each propagation rule preserves truth in every model
 containing its seeds. Induction on a derivation proves that the closure
 is contained in every such model. The closure is prefix-closed: truncate
 a derivation at an arbitrary address length. For an epsilon step,
@@ -539,14 +410,14 @@ target. Seed truncation is valid because the seed family is
 prefix-closed. Thus the closure defines trees. If no denial is reached,
 these trees satisfy all four clause forms, directly by the rules,
 including the forced root in a lower clause. They contain \(w\) at
-\(\alpha\) and omit it at \(\beta\) exactly as in (3.1). Conversely, any
+\(\alpha\) and omit it at \(\beta\) exactly as in \eqref{eq:separation}. Conversely, any
 failure of set inclusion has a finite separating address \(w\). Prefix
 closure puts all its prefix seeds in the countermodel. Leastness then
-proves both conditions of (3.1). No finite-model assumption
-enters.\nobreak\hspace{.5em}\(\square\)
+proves both conditions of \eqref{eq:separation}. No finite-model assumption
+enters.
+\end{proof}
 
-\subsection{3.2 Effective pushdown
-reachability}\label{effective-pushdown-reachability}
+\subsection{Effective pushdown reachability}\label{sec:effective-pushdown-reachability}
 
 Ignore the forced roots and denials temporarily, keeping the epsilon,
 push, and pop rules as a finite system \(W\) on configurations
@@ -557,9 +428,10 @@ epsilon edges reverse direction.
 Let \(E_W(p,q)\) mean a balanced excursion: the stack ends unchanged and
 is never read below its original contents. It is the least relation
 containing identities and epsilon edges and closed under composition and
-
-\[p\mathrel{\mathrm{push}(a)}r,\quad E_W(r,s),\quad
-s\mathrel{\mathrm{pop}(a)}q\quad\Longrightarrow\quad E_W(p,q).\]
+\[
+p\mathrel{\mathrm{push}(a)}r,\quad E_W(r,s),\quad
+s\mathrel{\mathrm{pop}(a)}q\quad\Longrightarrow\quad E_W(p,q).
+\]
 
 This relation is effectively computable by saturation on \(n^2\) pairs.
 Start with identities and epsilon edges, repeatedly insert every pair
@@ -577,17 +449,19 @@ then use \(\operatorname{Pop}\) on \(v\). It means that the prefix \(u\)
 can be removed, leaving any unchanged stack suffix. It is decidable from
 the finite balanced table.
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 3.2 (minimum-stack factorization).} A configuration
+\begin{lemma}[minimum-stack factorization]\label{lemma:minimum-stack-factorization}
+A configuration
 \((p,u)\) reaches \((q,v)\) if and only if there are words \(a,b,z\) and
 a control \(r\) such that
-
-\[u=az,\quad v=bz,\quad
+\begin{equation}\label{eq:factor}
+u=az,\quad v=bz,\quad
 \operatorname{Pop}_W(p,a,r),\quad
-\operatorname{Pop}_{W^{\mathrm{op}}}(q,b,r).\tag{3.2}\]
+\operatorname{Pop}_{W^{\mathrm{op}}}(q,b,r).
+\end{equation}
+\end{lemma}
 
-\emph{Proof.} In a finite run, choose a configuration at minimum stack
+\begin{proof}
+In a finite run, choose a configuration at minimum stack
 height. Its stack \(z\) is an unchanged suffix of both endpoint stacks.
 Before that configuration, each first descent past one stack letter is a
 pop, preceded by a balanced excursion. This gives the first Pop
@@ -595,7 +469,8 @@ derivation. Reverse the remaining run to obtain the second. Conversely,
 a Pop derivation is valid above any suffix \(z\). Follow the first and
 then the reverse of the second. The empty run, empty popped prefixes and
 intervening balanced excursions are included. This argument also proves
-the finite recursive Pop test correct. \(\square\)
+the finite recursive Pop test correct.
+\end{proof}
 
 Existence of \emph{some} word \(u\) with \(\operatorname{Pop}_W(p,u,q)\)
 is finite control reachability using balanced excursions and arbitrary
@@ -604,21 +479,21 @@ denied control at any stack height. Applying this to the forced roots
 decides satisfiability of \(C\). This test exhausts finite relations,
 not a bounded portion of an infinite stack.
 
-\subsection{3.3 One finite flagged automaton for all separating
-words}\label{one-finite-flagged-automaton-for-all-separating-words}
+\subsection{One finite flagged automaton for all separating words}\label{sec:one-finite-flagged-automaton-for-all-separating-words}
 
 For a prefix \(u\) define
-
-\[B(u)=\{r:\operatorname{Pop}_W(\alpha,u,r)\},\qquad
-A(u)=\{r:\operatorname{Pop}_{W^{\mathrm{op}}}(\beta,u,r)\}.\]
+\[
+B(u)=\{r:\operatorname{Pop}_W(\alpha,u,r)\},\qquad
+A(u)=\{r:\operatorname{Pop}_{W^{\mathrm{op}}}(\beta,u,r)\}.
+\]
 
 Use all pairs \((B,A)\) of control subsets as physical states: there are
 \(4^n\). The initial state is \((B(\epsilon),A(\epsilon))\). On a bit
 \(a\), replace either subset \(S\) by
-
-\[\operatorname{next}_W(S,a)
-=\{q:\exists p\in S,r, p\mathrel{\mathrm{pop}(a)}r\ \land E_W(r,q)\},\tag{3.3}\]
-
+\begin{equation}\label{eq:subset-step}
+\operatorname{next}_W(S,a)
+=\{q:\exists p\in S,r, p\mathrel{\mathrm{pop}(a)}r\ \land E_W(r,q)\},
+\end{equation}
 using \(W^{\mathrm{op}}\) for the second component. The last-letter
 decomposition of Pop proves that the reachable state after \(u\) is
 exactly \((B(u),A(u))\). This interpretation is asserted for reachable
@@ -626,25 +501,23 @@ states; arbitrary enumerated subsets need not already be
 balanced-closed.
 
 Define the fixed danger set
-
-\[D_0=\{r:\exists d\in N_0,v,
-\operatorname{Pop}_{W^{\mathrm{op}}}(d,v,r)\}.\]
+\[
+D_0=\{r:\exists d\in N_0,v,
+\operatorname{Pop}_{W^{\mathrm{op}}}(d,v,r)\}.
+\]
 
 Its membership is decidable by the finite control test above. The
 automaton's annotations are:
 
 \begin{itemize}
-\tightlist
-\item
-  \((B,A)\) is final iff \(A\cap F_0=\varnothing\);
-\item
-  it is Bad iff \(C\) is unsatisfiable or \(B\cap D_0\ne\varnothing\);
-\item
-  the ordered pair \(((B,A),(B',A'))\) is flagged iff
+  \item \((B,A)\) is final iff \(A\cap F_0=\varnothing\);
+  \item it is Bad iff \(C\) is unsatisfiable or \(B\cap D_0\ne\varnothing\);
+  \item the ordered pair \(((B,A),(B',A'))\) is flagged iff
   \(B\cap A'\ne\varnothing\).
 \end{itemize}
 
-More generally, a \textbf{flagged instance} is a tuple
+\begin{definition}
+A \emph{flagged instance} is a tuple
 \(I=(Q,\delta,s,F,\mathrm{Bad},G)\), where \(Q\) is a finite nonempty
 set, \(\delta:Q\times\Sigma\rightharpoonup Q\) is a partial
 deterministic transition function, \(s\in Q\),
@@ -652,58 +525,62 @@ deterministic transition function, \(s\in Q\),
 preceding construction has total transitions; partial transitions will
 arise when unsafe edges are deleted. Call \(w\) a \textbf{witness} when
 its whole run \(c_0,\ldots,c_N\) exists, avoids Bad, ends in \(F\), and
-
-\[\forall\,0\le i\le j\le N:\quad
+\begin{equation}\label{eq:witness}
+\forall\,0\le i\le j\le N:\quad
 w[j:]\text{ is a prefix of }w[i:]
-\ \Longrightarrow\ (c_i,c_j)\notin G.\tag{3.4}\]
+\ \Longrightarrow\ (c_i,c_j)\notin G.
+\end{equation}
 
 The diagonal \(i=j\), the empty suffix \(j=N\), and the initial cut
 \(i=0\) are all part of this definition. In particular, a diagonally
 flagged state is unsafe.
+\end{definition}
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 3.3 (exact summary bridge).} In the constructed instance,
-\(w\) is a witness iff it satisfies (3.1). Consequently,
+\begin{lemma}[exact summary bridge]\label{lemma:exact-summary-bridge}
+In the constructed instance,
+\(w\) is a witness iff it satisfies \eqref{eq:separation}. Consequently,
 \(C\not\models\alpha\le\beta\) iff the constructed instance has a
 witness.
+\end{lemma}
 
-\emph{Proof.} A forced root reaches \((\beta,w)\) exactly when \(A(w)\)
+\begin{proof}
+A forced root reaches \((\beta,w)\) exactly when \(A(w)\)
 meets \(F_0\), by reversing its run. For a prefix seed \((\alpha,u)\),
-apply (3.2) to a run ending at \((\beta,w)\). Write the popped-prefix
+apply \eqref{eq:factor} to a run ending at \((\beta,w)\). Write the popped-prefix
 lengths as \(i,j\). Since \(u\) is a prefix of \(w\) and their remaining
 suffixes agree, \(i\le j\) and \(w[j:]\) is a prefix of \(w[i:]\). The
 common minimum-stack control lies in \(B(w[:i])\cap A(w[:j])\).
 Conversely, from these data choose the seed prefix \(w[:i]w[j:]\) and
-apply (3.2); the agreement makes it a prefix of \(w\). This proves the
+apply \eqref{eq:factor}; the agreement makes it a prefix of \(w\). This proves the
 flagged-pair condition, including its boundaries. A prefix seed reaches
 some denied control iff a popped prefix reaches a member of \(D_0\).
 Thus safety of every prefix is exactly the Bad check, together with the
 forced-root satisfiability check. These are all canonical sources. Apply
-Lemma 3.1.\nobreak\hspace{.5em}\(\square\)
+\Cref{lemma:canonical-separation}.
+\end{proof}
 
-\Needspace{9\baselineskip}
-
-\section{4. Absorption and the terminal/cyclic
-decomposition}\label{absorption-and-the-terminalcyclic-decomposition}
+\section{Absorption and the terminal/cyclic decomposition}\label{sec:absorption-and-the-terminalcyclic-decomposition}
 
 Say that an instance is \textbf{absorbing} when every defined successor
 \(q\) of any final state is final and has an empty incoming flag column:
+\begin{equation}\label{eq:absorbing}
+\delta(f,a)=q,\ f\in F\quad\Longrightarrow\quad
+q\in F\ \land\ \forall p\in Q, (p,q)\notin G.
+\end{equation}
 
-\[\delta(f,a)=q,\ f\in F\quad\Longrightarrow\quad
-q\in F\ \land\ \forall p\in Q, (p,q)\notin G.\tag{4.1}\]
-
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 4.1 (summary absorption).} The instance of Section 3 is
+\begin{lemma}[summary absorption]\label{lemma:summary-absorption}
+The instance of Section~\ref{sec:canonical-propagation-and-finite-stack-summaries} is
 absorbing, on all its physical states.
+\end{lemma}
 
-\emph{Proof.} Every source of a pop in \(W^{\mathrm{op}}\) is a target
+\begin{proof}
+Every source of a pop in \(W^{\mathrm{op}}\) is a target
 of a push in \(W\), and hence belongs to \(F_0\). A final state's \(A\)
-avoids \(F_0\), so (3.3) makes the next \(A\) empty. Such a successor
+avoids \(F_0\), so \eqref{eq:subset-step} makes the next \(A\) empty. Such a successor
 remains final; its incoming flags are empty because every intersection
 with its \(A\) is empty. No reachable-state interpretation of an
-arbitrary subset is needed here.\nobreak\hspace{.5em}\(\square\)
+arbitrary subset is needed here.
+\end{proof}
 
 A state is \emph{safe} if it is neither Bad nor diagonally flagged.
 Delete edges incident with unsafe states. In this safe graph, let
@@ -712,17 +589,18 @@ set and flags, and make final exactly the safe \textbf{original} finals
 that have no remaining outgoing edge. These finals are terminal. A new
 sink that was not originally final stays rejecting.
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 4.2 (terminal/cyclic split).} For an absorbing instance, a
+\begin{lemma}[terminal/cyclic split]\label{lemma:terminal-cyclic-split}
+For an absorbing instance, a
 witness exists iff either \(I_{\mathrm{term}}\) has a witness, or an
 original witness has a safe continuation reaching a nonempty safe cycle.
+\end{lemma}
 
-\emph{Proof.} Appending a safe path to a witness preserves witnesshood.
+\begin{proof}
+Appending a safe path to a witness preserves witnesshood.
 For a flagged comparison whose later cut lies in the old word, an
 agreement after extension would imply its forbidden old agreement by
 truncation. Every newer target has an empty incoming flag column by
-(4.1). Finality and safety also persist. Starting at a witness endpoint,
+\eqref{eq:absorbing}. Finality and safety also persist. Starting at a witness endpoint,
 grow a safe path. If it stops, it stops at a safe original final sink.
 If it reaches length \(|Q|\), repeated cut states supply a safe stem and
 a nonempty cycle. In the first case the extended word is a witness of
@@ -730,32 +608,31 @@ a nonempty cycle. In the first case the extended word is a witness of
 continuation. Conversely, every terminalized witness lifts to the
 original instance, and the cyclic case already contains an original
 witness. The two cases need not be
-disjoint.\nobreak\hspace{.5em}\(\square\)
+disjoint.
+\end{proof}
 
-Sections 5--9 decide terminal instances. Section 10 decides the cyclic
+Sections~\ref{sec:reversal-border-rank-and-first-return-milestones}--\ref{sec:terminal-decision-by-finite-preimage-iteration} decide terminal instances. Section~\ref{sec:decision-of-infinite-continuation} decides the cyclic
 case.
 
-\Needspace{9\baselineskip}
-
-\section{5. Reversal, border rank, and first-return
-milestones}\label{reversal-border-rank-and-first-return-milestones}
+\section{Reversal, border rank, and first-return milestones}\label{sec:reversal-border-rank-and-first-return-milestones}
 
 Fix an instance \(I\) with \(k\) states and terminal finals. Reverse a
 nonempty witness \(w\) to \(R\), and put \(r_j=c_{|w|-j}\). More
 generally a \textbf{safe labelled reference} consists of a nonempty word
 \(B=b_0\cdots b_{m-1}\) and labels \(r_0,\ldots,r_m\) with
-
-\[r_0\in F,\qquad \delta(r_{j+1},b_j)=r_j,\]
-
+\[
+r_0\in F,\qquad \delta(r_{j+1},b_j)=r_j,
+\]
 all labels outside Bad, and the reversed form of all comparisons in
-(3.4). Its last label need not be the original initial state \(s\).
+\eqref{eq:witness}. Its last label need not be the original initial state \(s\).
 
 A border of a word is a prefix equal to a suffix; include the empty and
 full borders. Define the incoming column
 \(\operatorname{col}(q)=\{p:(p,q)\in G\}\) and, at reference position
 \(j\),
-
-\[M_j=\bigcup_{b\text{ a border length of }B[:j]}\operatorname{col}(r_b).\tag{5.1}\]
+\begin{equation}\label{eq:incoming}
+M_j=\bigcup_{b\text{ a border length of }B[:j]}\operatorname{col}(r_b).
+\end{equation}
 
 Safety is exactly \(r_j\notin M_j\) at every position, as well as
 avoidance of Bad. The full border checks the diagonal; the empty border
@@ -768,18 +645,20 @@ reverses to an original witness.
 For \(j>0\), let \(\pi(j)\) be the longest proper border length of
 \(B[:j]\), and put \(\pi(0)=0\). Every proper border is a border of this
 longest proper border:
-
-\[M_j=\operatorname{col}(r_j)\cup M_{\pi(j)}.\tag{5.2}\]
+\begin{equation}\label{eq:border-recursion}
+M_j=\operatorname{col}(r_j)\cup M_{\pi(j)}.
+\end{equation}
 
 Let \(d(j)\) be the number of positive borders of \(B[:j]\), including
 the whole prefix. Thus \(d(0)=0\) and \(d(j)=1+d(\pi(j))\) for \(j>0\).
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 5.1 (terminal rank bound).} Every prefix of a reversed
+\begin{lemma}[terminal rank bound]\label{lemma:terminal-rank-bound}
+Every prefix of a reversed
 terminal accepting run has \(d(j)\le k-1\).
+\end{lemma}
 
-\emph{Proof.} Accepted words from a fixed state form a prefix-free
+\begin{proof}
+Accepted words from a fixed state form a prefix-free
 language: a proper accepted prefix would leave the run at a terminal
 final with more letters to read. Fix an accepted suffix \(x\) of length
 \(\ell\). Map each border length \(b\), including zero and \(\ell\), to
@@ -791,7 +670,8 @@ prefix-freeness. There are therefore at most \(k\) border lengths. The
 zero border maps to the terminal final and contributes one of them.
 Reversal preserves border lengths; a prefix of the reversed run is the
 reversal of such an accepted suffix. Removing the zero border leaves at
-most \(k-1\) positive borders.\nobreak\hspace{.5em}\(\square\)
+most \(k-1\) positive borders.
+\end{proof}
 
 This bounds a nesting rank, not word length, the number of source
 visits, or the number of runs of equal symbols.
@@ -802,14 +682,15 @@ with \(d(m_h)\ge h\), when it exists. The first such position has rank
 exactly \(h\), since its proper-border parent is an earlier position and
 \(d=1+d\circ\pi\). In particular \(m_1=1\).
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 5.2 (milestones are first returns).} If \(m_h,m_{h+1}\)
+\begin{lemma}[milestones are first returns]\label{lemma:milestones-are-first-returns}
+If \(m_h,m_{h+1}\)
 exist and \(h>0\), then \(\pi(m_{h+1})=m_h\), and the occurrence of
 \(R[:m_h]\) ending at \(m_{h+1}\) is its first occurrence ending
 strictly after \(m_h\).
+\end{lemma}
 
-\emph{Proof.} Write \(n=m_{h+1}\) and \(p=\pi(n)\). Then \(d(p)=h\), so
+\begin{proof}
+Write \(n=m_{h+1}\) and \(p=\pi(n)\). Then \(d(p)=h\), so
 \(m_h\le p\). If \(p>m_h\), truncate the final occurrence of the
 length-\(p\) border at length \(m_h\). This makes \(m_h\) a proper
 border at position \(n-p+m_h\), strictly between \(m_h\) and \(n\). Its
@@ -817,44 +698,38 @@ rank is at least \(h+1\), contradicting firstness of \(n\). Hence
 \(p=m_h\). Any earlier return of that prefix would likewise have a
 proper border of rank \(h\) and thus rank at least \(h+1\). Conversely
 the border at \(n\) supplies the return. Overlap is allowed
-throughout.\nobreak\hspace{.5em}\(\square\)
+throughout.
+\end{proof}
 
-Choose the \textbf{maximum rank over all prefixes} of \(R\), and its
-first milestone. Lemma 5.2 gives at most \(k-2\) first-return extensions
+Take the first milestone of the \emph{maximum rank over all prefixes}
+of \(R\). \Cref{lemma:milestones-are-first-returns} gives at most \(k-2\) first-return extensions
 after the first letter. The remaining suffix makes no further complete
 return of the last reference: a return, including one at the ultimate
 endpoint, would have larger rank. The complete word's rank alone is
 insufficient: rank falls from 3 at \texttt{000} to 1 at \texttt{0001}.
 
-\Needspace{9\baselineskip}
+\section{Prefix graphs and the exact first-return extension}\label{sec:prefix-graphs-and-the-exact-first-return-extension}
 
-\section{6. Prefix graphs and the exact first-return
-extension}\label{prefix-graphs-and-the-exact-first-return-extension}
-
-\subsection{6.1 A finite coloured graph for a concrete
-reference}\label{a-finite-coloured-graph-for-a-concrete-reference}
+\subsection{A finite coloured graph for a concrete reference}\label{sec:a-finite-coloured-graph-for-a-concrete-reference}
 
 The prefix graph \(P(B)\) has vertices \(0,\ldots,m\) and four directed
 edge labels:
 
 \begin{itemize}
-\tightlist
-\item
-  \(\mathsf F:j\mapsto\pi(j)\), with \(\mathsf F(0)=0\);
-\item
-  \(\mathsf S:j\mapsto j+1\) for \(j<m\), absent at \(m\);
-\item
-  \(\mathsf K_a:j\mapsto\kappa_B(j,a)\), for \(a\in\{0,1\}\), where
+  \item \(\mathsf F:j\mapsto\pi(j)\), with \(\mathsf F(0)=0\);
+  \item \(\mathsf S:j\mapsto j+1\) for \(j<m\), absent at \(m\);
+  \item \(\mathsf K_a:j\mapsto\kappa_B(j,a)\), for \(a\in\{0,1\}\), where
   \(\kappa\) is the length of the longest prefix of \(B\) that is a
   suffix of \(B[:j]a\).
 \end{itemize}
 
 At \(j=m\) the matching update uses the full-pattern fallback \(\pi(m)\)
 before consuming the next letter. This is the prefix-matching update of
-Knuth, Morris and Pratt {[}\citeproc{ref-KMP77}{7}{]}, here specified by
+Knuth, Morris and Pratt~\cite{KMP77}, here specified by
 literal prefix/suffix equality. Each vertex has colour
-
-\[(r_j,M_j,\mathrm{next}_j,\mathrm{root}_j,\mathrm{end}_j).\]
+\[
+(r_j,M_j,\mathrm{next}_j,\mathrm{root}_j,\mathrm{end}_j).
+\]
 
 The next component is \(b_j\) for \(j<m\) and END for \(j=m\). Define
 \(\mathrm{root}_j=[j=0]\) and \(\mathrm{end}_j=[j=m]\), with Boolean
@@ -863,30 +738,31 @@ in the finite alphabet
 \(Q\times2^Q\times\{0,1,\mathrm{END}\}\times\{0,1\}^2\). A numerical
 position is \textbf{not} part of a colour. No inverse edge is supplied.
 
-\subsection{6.2 First-return generation}\label{first-return-generation}
+\subsection{First-return generation}\label{sec:first-return-generation}
 
 Fix a safe labelled reference \(B\). A \textbf{safe first-return
 extension} preserves its word and all labels through position \(m\),
 appends at least one letter, and has its first new complete occurrence
 of \(B\) ending at the new endpoint. All old and fresh positions satisfy
 the reversed transition, final-root, Bad and border-mask safety
-conditions of Section 5. Old-label agreement is part of this definition;
+conditions of Section~\ref{sec:reversal-border-rank-and-first-return-milestones}. Old-label agreement is part of this definition;
 choosing a new label for an old position is forbidden.
 
 Let \(C=B a_1\cdots a_L\), \(L\ge1\), be a first-return extension, and
 label its fresh positions \(v_i=m+i\). Define old-graph cursors
-
-\[h_0=\pi(m),\qquad h_i=\kappa_B(h_{i-1},a_i),\qquad
-h_i\ne m\ (i<L),\quad h_L=m.\tag{6.1}\]
+\begin{equation}\label{eq:cursor}
+h_0=\pi(m),\qquad h_i=\kappa_B(h_{i-1},a_i),\qquad
+h_i\ne m\ (i<L),\quad h_L=m.
+\end{equation}
 
 Choose reverse-run states \(q_0=r_m,q_1,\ldots,q_L\), where
+\begin{equation}\label{eq:safety}
+\delta(q_i,a_i)=q_{i-1},\quad q_i\notin\mathrm{Bad},\quad
+(q_i,q_i)\notin G,\quad q_i\notin M_{h_i}.
+\end{equation}
 
-\[\delta(q_i,a_i)=q_{i-1},\quad q_i\notin\mathrm{Bad},\quad
-(q_i,q_i)\notin G,\quad q_i\notin M_{h_i}.\tag{6.2}\]
-
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 6.1 (generator and graph surgery).} Equations (6.1)--(6.2)
+\begin{lemma}[generator and graph surgery]\label{lemma:generator-and-graph-surgery}
+Equations \eqref{eq:cursor}--\eqref{eq:safety}
 generate exactly the safe first-return extensions of \(B\). Their prefix
 graphs are obtained by the following finite local rules.
 
@@ -896,34 +772,40 @@ replace its \(\mathsf K_{a_1}\) edge by \(m\to v_1\). Its other
 \(\mathsf K\) edge and \(\mathsf F\) edge stay unchanged.
 
 For \(i<L\) the fresh colour is
-\[(q_i,\operatorname{col}(q_i)\cup M_{h_i},a_{i+1},\mathsf{false},\mathsf{false}),\]
-
+\[
+(q_i,\operatorname{col}(q_i)\cup M_{h_i},a_{i+1},\mathsf{false},\mathsf{false}),
+\]
 and the edges are
-
-\[\mathsf F(v_i)=h_i,\quad
+\begin{equation}\label{eq:fresh}
+\mathsf F(v_i)=h_i,\quad
 \mathsf S(v_i)=\mathsf K_{a_{i+1}}(v_i)=v_{i+1},\quad
-\mathsf K_b(v_i)=\mathsf K_b(h_i)\quad(b\ne a_{i+1}).\tag{6.3}\]
+\mathsf K_b(v_i)=\mathsf K_b(h_i)\quad(b\ne a_{i+1}).
+\end{equation}
 
 At \(v_L\), the colour is
 \((q_L,\operatorname{col}(q_L)\cup M_m,\mathrm{END},\mathsf{false},\mathsf{true})\),
 there is no \(\mathsf S\) edge, and
+\begin{equation}\label{eq:last}
+\mathsf F(v_L)=m,\qquad \mathsf K_{a_1}(v_L)=v_1,\qquad
+\mathsf K_b(v_L)=\mathsf K_b(m)\quad(b\ne a_1).
+\end{equation}
+\end{lemma}
 
-\[\mathsf F(v_L)=m,\qquad \mathsf K_{a_1}(v_L)=v_1,\qquad
-\mathsf K_b(v_L)=\mathsf K_b(m)\quad(b\ne a_1).\tag{6.4}\]
-
-\emph{Proof.} Before the first new occurrence of \(B\), a proper border
+\begin{proof}
+Before the first new occurrence of \(B\), a proper border
 of a fresh prefix has length less than \(m\); at the first return its
 longest proper border has length exactly \(m\). A longer proper border
-would contain an earlier return of \(B\), as in Lemma 5.2. Hence the
-proper-border parent at \(v_i\) is exactly \(h_i\). Equation (5.2) gives
-its mask and (6.2) checks precisely all new safety conditions. This
+would contain an earlier return of \(B\), as in \Cref{lemma:milestones-are-first-returns}. Hence the
+proper-border parent at \(v_i\) is exactly \(h_i\). Equation \eqref{eq:border-recursion} gives
+its mask and \eqref{eq:safety} checks precisely all new safety conditions. This
 proves the generator equivalence, including the final return. For
 matching edges, a matching next letter advances along the fresh strip. A
 mismatching letter falls back to the proper-border parent \(h_i\) and
 uses its old matching edge. At the new endpoint the proper-border parent
 is \(m\); its matching \(a_1\) edge now goes to \(v_1\). This yields
-(6.3)--(6.4). Old proper prefixes cannot refer to new longer prefixes,
-giving the old-core rules. \(\square\)
+\eqref{eq:fresh}--\eqref{eq:last}. Old proper prefixes cannot refer to new longer prefixes,
+giving the old-core rules.
+\end{proof}
 
 Thus every edge from the old core into the fresh strip enters at
 \textbf{one vertex}, \(v_1\). Inside the strip, all edges are forward
@@ -931,8 +813,7 @@ adjacent, except for the endpoint wrap \(v_L\to v_1\). All other fresh
 edges return to the old core. For \(L=1\), the wrap is a self-loop; it
 must not be discarded.
 
-\subsection{6.3 Example: an overlapping
-return}\label{example-an-overlapping-return}
+\subsection{Example: an overlapping return}\label{sec:example-an-overlapping-return}
 
 Take \(B=0\) and \(C=00\). The occurrence ending at position 2 overlaps
 the old one, so \(L=1\), \(h_0=0\), and \(h_1=1\). There is one fresh
@@ -949,22 +830,20 @@ reversed labels are \(f,p,s\); its two milestones are 1 and 2. The
 finishing continuation after the single promotion is empty. This
 realizes the \(k-2=1\) boundary exactly.
 
-\Needspace{9\baselineskip}
-
-\section{7. A finite preimage construction for directed path
-queries}\label{a-finite-preimage-construction-for-directed-path-queries}
+\section{A finite preimage construction for directed path queries}\label{sec:a-finite-preimage-construction-for-directed-path-queries}
 
 This section is the central elimination argument. It must operate on a
 whole conjunction at once: choosing different generated words for
 different atoms would prove a weaker and unusable statement.
 
-\subsection{7.1 The query language}\label{the-query-language}
+\subsection{The query language}\label{sec:the-query-language}
 
 A path observer has a finite control set \(S\), sets of initial and
 final controls, a Boolean predicate \(\mathrm{allow}(s,c)\) on control
 and colour, and a finite transition relation
-
-\[(s,c,\ell,d,t),\qquad \ell\in\{\mathsf F,\mathsf S,\mathsf K_0,\mathsf K_1\}.\]
+\[
+(s,c,\ell,d,t),\qquad \ell\in\{\mathsf F,\mathsf S,\mathsf K_0,\mathsf K_1\}.
+\]
 
 Here \(s,t\in S\) and \(c,d\) are colours. The tuple records an allowed
 observer move from control \(s\) and source colour \(c\) to control
@@ -994,32 +873,32 @@ most the product's number of vertices is needed for reachability
 saturation. A query therefore gives a concrete finite decision problem
 even when its observers are very large.
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 7.1 (semantic promotion preimage).} From a finite
+\begin{theorem}[semantic promotion preimage]\label{theorem:semantic-promotion-preimage}
+From a finite
 instance \(I\) and query \(\varphi\), effectively construct a finite
 query \(\operatorname{Pre}_I\varphi\) in the same language, such that
 for every safe labelled reference \(B\),
-
-\[P(B)\models\operatorname{Pre}_I\varphi
-\quad\Longleftrightarrow\quad
-\exists C\;[\ C\text{ is a safe first-return extension of }B
-\ \land\ P(C)\models\varphi\ ].\tag{7.1}\]
+\begin{equation}\label{eq:preimage}
+P(B)\models\operatorname{Pre}_I\varphi
+\Longleftrightarrow
+\exists C\,[C\text{ is a safe first-return extension of }B
+\land P(C)\models\varphi].
+\end{equation}
 
 The compiler takes \textbf{only} \(I\) and \(\varphi\). It does not take
 \(B\), its length, a stack-height bound, or a witness oracle.
 Terminality is not needed for this local theorem; it supplies the global
 rank bound later.
+\end{theorem}
 
 The proof has two separate directions: extract a diagram from an actual
-satisfying extension (coverage, Section 7.7), and reconstruct one
-extension from a satisfied compiled clause (Section 7.8). Both use the
+satisfying extension (coverage, Section~\ref{sec:proof-of-coverage-a-promoted-model-gives-a-base-model}), and reconstruct one
+extension from a satisfied compiled clause (Section~\ref{sec:proof-of-reconstruction-a-base-model-gives-one-promoted-model}). Both use the
 concrete finite envelope below. The construction below specifies the
 finite data, consistency tests and observers needed for both
 implications; no bound on reference-word length is used.
 
-\subsection{7.2 Finite diagram
-enumeration}\label{finite-diagram-enumeration}
+\subsection{Finite diagram enumeration}\label{sec:finite-diagram-enumeration}
 
 Fix a clause with \(v\) variables and \(a\) path atoms whose observer
 sizes are \(s_1,\ldots,s_a\). Put \(\sigma=\sum_i s_i\). For each
@@ -1035,14 +914,15 @@ accepting paths. Every fresh excursion after the first must pass through
 also start inside the strip. It therefore has at most \(s_i+1\) fresh
 forward blocks and at most \(s_i+2\) old-core blocks. The total block
 count over all atoms is at most
-
-\[b=3a+2\sigma.\tag{7.2}\]
+\begin{equation}\label{eq:pieces}
+b=3a+2\sigma.
+\end{equation}
 
 Mark the first and last fresh vertices, all fresh query-variable
 positions, and both ends of each fresh block. There are at most
-
-\[g=2+v+2a+2\sigma\tag{7.3}\]
-
+\begin{equation}\label{eq:groups}
+g=2+v+2a+2\sigma
+\end{equation}
 distinct marked positions. Order them by their physical position and
 merge coincident positions. Each block crossing a global mark records
 its observer control there. This includes marks introduced by
@@ -1059,15 +939,15 @@ still denote one edge.
 
 The following reference-independent bounds give an effective
 enumeration:
-
-\[
+\begin{equation}\label{eq:bounds}
 \begin{aligned}
 r&=v+2ab,\\
 z&=r+g+2b+a+\sigma+1;\\
 \#\text{groups}&\le g,\quad \#\text{auxiliary core slots}\le r,\\
 \#\text{pieces in each atom}&\le2b,\quad
 \#\text{seam entries}\le bg.
-\end{aligned}\tag{7.4}\]
+\end{aligned}
+\end{equation}
 
 Here \(r\) bounds only auxiliary old-core slots. The compiled clause's
 total variable carrier has size at most \(2+\#\mathrm{groups}+r\): two
@@ -1082,34 +962,27 @@ every old/fresh location assignment. Retain exactly the diagrams
 satisfying these finite tests:
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  A clause variable is assigned one core slot or one fresh group. State
+  \item A clause variable is assigned one core slot or one fresh group. State
   and next-value lists have one entry per group. Only the last group has
   next value END. The guessed old endpoint is nonroot, has its end bit
   set, and has next value END.
-\item
-  Each path atom has a nonempty list of pieces. Its first and last
+  \item Each path atom has a nonempty list of pieces. Its first and last
   locations equal the locations of that atom's variables, and its first
   and last controls belong to the observer's initial and final sets.
   Adjacent pieces have the same location and control at their common
   boundary.
-\item
-  A core piece joins two core slots. A forward piece goes from a group
+  \item A core piece joins two core slots. A forward piece goes from a group
   to an equal or later group; if the groups are equal, its two controls
   are equal. Otherwise, it records a valid observer control at every
   intermediate group. Every used seam control is in that observer's
   state set.
-\item
-  An entrance goes from a core slot to the first group and has label
+  \item An entrance goes from a core slot to the first group and has label
   \(\mathsf S\) or \(\mathsf K_{a_1}\). A wrap goes from the last group
   to the first with label \(\mathsf K_{a_1}\). An exit goes from a fresh
   group to a core slot and is either \(\mathsf F\) or a mismatching
   \(\mathsf K_b\); the mismatch is tested against the group's next bit,
   or against \(a_1\) at the last group.
-\item
-  The first fresh state obeys its reverse transition from the guessed
+  \item The first fresh state obeys its reverse transition from the guessed
   old endpoint and is neither Bad nor diagonally flagged. The query's
   equalities and disequalities respect the old/fresh partition and
   fresh-group identity. Equalities between core slots are retained as
@@ -1123,11 +996,11 @@ suppressed; one control per used atom/piece/group triple suffices. All
 remaining colour and edge requirements are emitted as tests in the
 compiled clause, as follows.
 
-Here is why these bounds suffice. The block argument gives (7.2).
+Here is why these bounds suffice. The block argument gives \eqref{eq:pieces}.
 Splitting at core/fresh boundaries adds at most one connecting portal
 edge per block, so \(2b\) pieces per atom is safe. At most two old
 endpoints per block per atom, in addition to the \(v\) old variable
-slots, fit within \(r\). Equations (7.2)--(7.3) bound crossed seams by
+slots, fit within \(r\). Equations \eqref{eq:pieces}--\eqref{eq:groups} bound crossed seams by
 \(bg\). The scalar bound dominates every endpoint index, piece index,
 atom index, and observer-control index. This gives a diagram for any
 satisfying extension. The enumeration also includes redundant diagrams.
@@ -1136,19 +1009,20 @@ product-simple normal form, or a small bound on the number of active
 observer coordinates. The proof needs finite coverage, rather than
 minimal diagrams.
 
-\subsection{7.3 The old-core preimage}\label{the-old-core-preimage}
+\subsection{The old-core preimage}\label{sec:the-old-core-preimage}
 
 Fix a diagram's first bit \(a_1\) and old endpoint colour. In \(P(C)\)
 the old-core induced graph is \(P(B)\) with the old endpoint recoloured
 and its outgoing \(\mathsf K_{a_1}\) edge suppressed. Define the finite
 colour map
-
-\[\operatorname{core}_{a_1}(c)=
+\[
+\operatorname{core}_{a_1}(c)=
 \begin{cases}
 (c.\mathrm{state},c.\mathrm{mask},a_1,c.\mathrm{root},\mathsf{false})
 &c.\mathrm{end},\\
 c&\text{otherwise}.
-\end{cases}\]
+\end{cases}
+\]
 
 For a core piece, use the same observer controls with fixed
 entering/leaving controls. Apply this map to both colours of each
@@ -1158,16 +1032,17 @@ exactly that piece in the induced old core, however long the piece is.
 Old variable tests are pulled back by the same map. Old/old equalities
 and disequalities remain ordinary base-variable constraints.
 
-\subsection{7.4 Marks and portal edges}\label{marks-and-portal-edges}
+\subsection{Marks and portal edges}\label{sec:marks-and-portal-edges}
 
 For every fresh group \(t\), introduce \textbf{one} old-graph variable
 \(z_t\) denoting its generator origin \(h_i\). Guess one original-state
 label \(q_t\) and one next value \(n_t\) for that group. They are reused
 by every atom touching it. Set
-
-\[\operatorname{fresh}(q,n,c)
+\begin{equation}\label{eq:colour}
+\operatorname{fresh}(q,n,c)
 =(q,\operatorname{col}(q)\cup c.\mathrm{mask},n,
-\mathsf{false},[n=\mathrm{END}]).\tag{7.5}\]
+\mathsf{false},[n=\mathrm{END}]).
+\end{equation}
 
 Require the final origin to equal the old endpoint, and all other marked
 origins to avoid it. Distinct physical groups \textbf{may have equal
@@ -1178,17 +1053,12 @@ separation is ensured by positive-length intervals below, not by
 Portal pieces are local checks:
 
 \begin{itemize}
-\tightlist
-\item
-  An entrance leaves the old endpoint by \(\mathsf S\) or
+  \item An entrance leaves the old endpoint by \(\mathsf S\) or
   \(\mathsf K_{a_1}\) and reaches the first group.
-\item
-  A wrap leaves the last group by \(\mathsf K_{a_1}\) and reaches the
+  \item A wrap leaves the last group by \(\mathsf K_{a_1}\) and reaches the
   first.
-\item
-  A fresh failure exit reaches its origin \(z_t\).
-\item
-  A proper fresh mismatch on \(b\ne n_t\) follows the base edge
+  \item A fresh failure exit reaches its origin \(z_t\).
+  \item A proper fresh mismatch on \(b\ne n_t\) follows the base edge
   \(z_t\mathrel{\mathsf K_b}y\). At the final group, replace
   \(b\ne n_t\) by \(b\ne a_1\) and use \(z_t=m\).
 \end{itemize}
@@ -1204,29 +1074,30 @@ uses of one physical mismatch edge have the same target.
 
 Fresh/fresh equalities and disequalities are decided by group identity.
 Old/fresh equality is impossible and old/fresh disequality automatic.
-Pull back fresh variable colour tests through (7.5).
+Pull back fresh variable colour tests through \eqref{eq:colour}.
 
-\subsection{7.5 One common generator on every physical
-interval}\label{one-common-generator-on-every-physical-interval}
+\subsection{One common generator on every physical interval}\label{sec:one-common-generator-on-every-physical-interval}
 
 Let the distinct fresh groups be \(t=0,\ldots,h-1\), from the first
 fresh vertex to the last. Use two base variables \(e,f\) and the
 one-edge constraints
-
-\[e\mathrel{\mathsf F}f,\qquad
-f\mathrel{\mathsf K_{a_1}}z_0.\]
+\[
+e\mathrel{\mathsf F}f,\qquad
+f\mathrel{\mathsf K_{a_1}}z_0.
+\]
 
 Require \(e\) to have the guessed old-endpoint colour. Write
 \(q_{\mathrm{old}}\) for that colour's state and \(q_{\mathrm{fresh}}\)
 for the state guessed at the first fresh group. The diagram checks
-
-\[\delta(q_{\mathrm{fresh}},a_1)=q_{\mathrm{old}},\qquad
+\[
+\delta(q_{\mathrm{fresh}},a_1)=q_{\mathrm{old}},\qquad
 q_{\mathrm{fresh}}\notin\mathrm{Bad},\qquad
-(q_{\mathrm{fresh}},q_{\mathrm{fresh}})\notin G.\]
+(q_{\mathrm{fresh}},q_{\mathrm{fresh}})\notin G.
+\]
 
 The second edge additionally checks \(q_{\mathrm{fresh}}\) against the
 mask at \(z_0\), namely \(M_{h_1}\). Thus these states are \(q_0\) and
-\(q_1\), respectively, in the generator notation of Section 6.2. Fresh
+\(q_1\), respectively, in the generator notation of Section~\ref{sec:first-return-generation}. Fresh
 groups are numbered from zero. Its target is End exactly when \(h=1\).
 Thus one fresh group handles the single-emission case directly.
 
@@ -1243,9 +1114,9 @@ an interval twice, it contributes \textbf{two coordinates}, not one.
 Let \(\ell\) be the number of active forward pieces on this interval,
 counting repeated traversals separately. Make a product observer whose
 control is
-
-\[(q,n,\eta,t_1,\ldots,t_\ell),\tag{7.6}\]
-
+\begin{equation}\label{eq:observer}
+(q,n,\eta,t_1,\ldots,t_\ell),
+\end{equation}
 where \(q\in Q\) is the current generated reverse state, \(n\) is the
 next bit or END, \(\eta\in\{0,1\}\) records whether a step has occurred,
 and each \(t_j\) is the current control of one active forward piece. Its
@@ -1254,10 +1125,10 @@ pieces, retain the generator coordinates; that unobserved interval still
 has to exist and be safe.
 
 At a base origin of colour \(c\), allow a control only if
-
-\[q\notin\mathrm{Bad},\quad(q,q)\notin G,\quad q\notin c.\mathrm{mask},
-\quad(n=\mathrm{END})\Longleftrightarrow c.\mathrm{end},\]
-
+\[
+q\notin\mathrm{Bad},\quad(q,q)\notin G,\quad q\notin c.\mathrm{mask},
+\quad(n=\mathrm{END})\Longleftrightarrow c.\mathrm{end},
+\]
 and every active observer allows the single produced colour
 \(\operatorname{fresh}(q,n,c)\). A step can read only a base
 \(\mathsf K_a\) edge \(c\to d\), with \(n=a\) and \(c\) not End. Choose
@@ -1282,8 +1153,7 @@ first-return generation, rather than one generation per original atom.
 Core path witnesses remain independent, as the original query semantics
 allow.
 
-\subsection{7.6 Assembly of the finite
-query}\label{assembly-of-the-finite-query}
+\subsection{Assembly of the finite query}\label{sec:assembly-of-the-finite-query}
 
 Conjoin the pulled-back tests, equalities, portal constraints, core-path
 atoms, first-emission constraints, and one product-path atom for each
@@ -1296,37 +1166,38 @@ Every loop in this construction is over a finite syntax bound, colour
 alphabet, state set, or observer product. The compiler never enumerates
 reference words and never needs to bound \(|B|\) or \(|C|\).
 
-\subsection{7.7 Proof of coverage: a promoted model gives a base
-model}\label{proof-of-coverage-a-promoted-model-gives-a-base-model}
+\subsection{Coverage of the construction}\label{sec:proof-of-coverage-a-promoted-model-gives-a-base-model}
 
+\begin{proof}[Proof of \Cref{theorem:semantic-promotion-preimage}, coverage]
 Suppose a safe first-return extension \(C\) satisfies a clause. Fix its
-variable assignment and accepting product-simple paths. Section 7.2
+variable assignment and accepting product-simple paths. Section~\ref{sec:finite-diagram-enumeration}
 provides a diagram inside the enumerated envelope. Interpret its fresh
 groups at their actual positions in the one strip of \(C\), and its
 origin variables at the actual cursors \(h_i\). Use their actual states,
 next bits, endpoint colour and observer controls for all guesses. The
 old/fresh partition preserves equality, including coincident roles.
-Lemma 6.1 gives every portal edge and old-core rewrite exactly.
+\Cref{lemma:generator-and-graph-surgery} gives every portal edge and old-core rewrite exactly.
 
 Split the actual generator at the global marks. In each interval, pair
 this same generator with each active piece's actual observer run. Their
-product satisfies (7.6), since these observations already traverse those
+product satisfies \eqref{eq:observer}, since these observations already traverse those
 same physical vertices in \(C\). Positivity follows from distinct
 ordered marks. Hence the compiled base clause is satisfied. The
-satisfying diagram is enumerated by (7.4); no completeness assumption
+satisfying diagram is enumerated by \eqref{eq:bounds}; no completeness assumption
 about a heuristic subset of diagrams is used.
+\end{proof}
 
-\subsection{7.8 Proof of reconstruction: a base model gives one promoted
-model}\label{proof-of-reconstruction-a-base-model-gives-one-promoted-model}
+\subsection{Reconstruction of a single extension}\label{sec:proof-of-reconstruction-a-base-model-gives-one-promoted-model}
 
-Conversely, suppose one compiled base clause is satisfied. Choose
+\begin{proof}[Proof of \Cref{theorem:semantic-promotion-preimage}, reconstruction]
+Suppose a compiled base clause holds. Choose
 witnessing paths for its interval atoms. Their shared origins, reverse
 states, next values and seam controls match. Together with the
 first-emission edge, concatenate them to form \textbf{one} generator
 walk. Positivity puts consecutive groups at distinct ordered positions;
 the End guards force the last emission to be its first complete return.
-Equations (6.1)--(6.2) therefore give a definite safe reference \(C\),
-and Lemma 6.1 gives its exact graph.
+Equations \eqref{eq:cursor}--\eqref{eq:safety} therefore give a definite safe reference \(C\),
+and \Cref{lemma:generator-and-graph-surgery} gives its exact graph.
 
 Place every fresh query variable at its shared physical group in this
 strip, and each old variable at its base assignment. The colour tests
@@ -1336,17 +1207,18 @@ them across seams for each forward piece. Join these pieces with the
 core paths and portal edges prescribed by the diagram. The stored
 controls agree at every join, so each original observer accepts its
 reconstructed path. Zero-length pieces use their endpoint allow/control
-tests; a single-group wrap uses Lemma 6.1's genuine self-loop. Thus the
+tests; a single-group wrap uses \Cref{lemma:generator-and-graph-surgery}'s genuine self-loop. Thus the
 original clause holds in \(P(C)\), proving
-(7.1).\nobreak\hspace{.5em}\(\square\)
+\eqref{eq:preimage}.
+\end{proof}
 
-\subsection{7.9 Example: two simultaneous
-observations}\label{example-two-simultaneous-observations}
+\subsection{Example: two simultaneous observations}\label{sec:example-two-simultaneous-observations}
 
 Take four original states \(f,p,q,s\), initial state \(s\), final state
 \(f\), no Bad states or flags, and only the transitions
-
-\[\delta(p,0)=f,\qquad \delta(q,1)=p,\qquad \delta(s,0)=q.\]
+\[
+\delta(p,0)=f,\qquad \delta(q,1)=p,\qquad \delta(s,0)=q.
+\]
 
 Use the safe reference \(B=0\) with labels \((f,p)\). Its first-return
 extension \(C=010\) has reversed labels \((f,p,q,s)\). The fresh
@@ -1388,39 +1260,36 @@ by \(\mathsf K_1\) would remove this product transition: the first
 observer and the second cannot choose different emissions for the same
 physical interval.
 
-\subsection{7.10 Shared-word consistency}\label{shared-word-consistency}
+\subsection{Shared-word consistency}\label{sec:shared-word-consistency}
 
 Suppose two forward observations cover the same interval, one requiring
 the first emitted bit to be 0, the other requiring it to be 1. Each may
 have a separately satisfying generated extension. Their conjunction has
 none. An independent preimage per atom would incorrectly accept; the
-single product in (7.6) cannot make both transitions on its common first
+single product in \eqref{eq:observer} cannot make both transitions on its common first
 bit. The same issue arises with incompatible lengths, repeated
 traversals, and marks contributed by another atom. Sharing only
 endpoints would not repair it.
 
-\subsection{7.11 The directedness
-restriction}\label{the-directedness-restriction}
+\subsection{The directedness restriction}\label{sec:the-directedness-restriction}
 
 For \(B=0\) and \(C=0\,1^n\,0\), every internal prefix ending in 1 has
 failure parent 0. If inverse failure edges were available, the old root
 would have edges to arbitrarily many fresh vertices. The one-entrance
 proof would fail. Our compiler introduces no inverse edge. Nor does it
 introduce equality of independent path labels or negative reachability.
-Theorem 7.1 asserts closure only for the specified positive directed
+\Cref{theorem:semantic-promotion-preimage} asserts closure only for the specified positive directed
 query language.
 
-\Needspace{9\baselineskip}
-
-\section{8. Completion without another
-return}\label{completion-without-another-return}
+\section{Completion without another return}\label{sec:completion-without-another-return}
 
 Starting at \(h_0=\pi(m)\) in \(P(B)\) with original control \(r_m\),
 follow only \(\mathsf K_a\) edges. On such an edge from cursor \(h\) to
 \(h'\), choose a predecessor control \(p\) with
-
-\[\delta(p,a)=q,\quad p\notin\mathrm{Bad},\quad(p,p)\notin G,
-\quad p\notin M_{h'},\quad h'\ne m.\]
+\[
+\delta(p,a)=q,\quad p\notin\mathrm{Bad},\quad(p,p)\notin G,
+\quad p\notin M_{h'},\quad h'\ne m.
+\]
 
 The observer also excludes \(m\) at its starting cursor and all later
 vertices; \(\pi(m)<m\) because \(B\) is nonempty. Accept when the
@@ -1436,13 +1305,14 @@ to \(x\) starting with control \(q\). Thus the observer starts at the
 proper-border cursor with the old endpoint's original control; those are
 two different coordinates.
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 8.1 (finishing).} For a safe reference \(B\),
+\begin{lemma}[finishing]\label{lemma:finishing}
+For a safe reference \(B\),
 \(P(B)\models\mathrm{Finish}_I\) iff some safe extension ending at
 original state \(s\) makes no further complete return of \(B\).
+\end{lemma}
 
-\emph{Proof.} Before a complete return, every new proper border is
+\begin{proof}
+Before a complete return, every new proper border is
 shorter than \(B\); otherwise truncating it would give an earlier
 return. Thus the matching cursor lists the longest proper border, and
 its mask contains exactly all remaining proper-border columns. The new
@@ -1451,39 +1321,40 @@ condition above. Induction over the observer path gives a safe labelled
 completion, whose final state is \(s\). Conversely any such completion
 determines its matching-cursor path and the required state choices.
 Empty completion is included. Reversing the completed reference gives an
-original witness by Section 5.\nobreak\hspace{.5em}\(\square\)
+original witness by Section~\ref{sec:reversal-border-rank-and-first-return-milestones}.
+\end{proof}
 
-\Needspace{9\baselineskip}
-
-\section{9. Terminal decision by finite preimage
-iteration}\label{terminal-decision-by-finite-preimage-iteration}
+\section{Terminal decision by finite preimage iteration}\label{sec:terminal-decision-by-finite-preimage-iteration}
 
 Set
+\begin{equation}\label{eq:unwind}
+\Phi_0=\mathrm{Finish}_I,\qquad
+\Phi_{h+1}=\Phi_h\lor\operatorname{Pre}_I\Phi_h.
+\end{equation}
 
-\[\Phi_0=\mathrm{Finish}_I,\qquad
-\Phi_{h+1}=\Phi_h\lor\operatorname{Pre}_I\Phi_h.\tag{9.1}\]
-
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 9.1 (semantic unwind).} For a safe reference \(B\),
+\begin{lemma}[semantic unwind]\label{lemma:semantic-unwind}
+For a safe reference \(B\),
 \(P(B)\models\Phi_h\) iff there is a chain of at most \(h\) safe
 first-return extensions from \(B\) to a reference satisfying
 \(\mathrm{Finish}_I\).
+\end{lemma}
 
-\emph{Proof.} Induct on \(h\). At zero the chain is empty. At a
-successor, the first disjunct permits the shorter chain; Theorem 7.1
+\begin{proof}
+Induct on \(h\). At zero the chain is empty. At a
+successor, the first disjunct permits the shorter chain; \Cref{theorem:semantic-promotion-preimage}
 applied to the second supplies its first return and a remaining chain of
 at most \(h\) returns. In the reverse direction, an empty chain
-satisfies the inherited disjunct; otherwise apply Theorem 7.1 to its
+satisfies the inherited disjunct; otherwise apply \Cref{theorem:semantic-promotion-preimage} to its
 first return and the induction hypothesis to the remaining chain. Safety
 of every intermediate reference is part of the first-return relation.
-\(\square\)
+\end{proof}
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 9.2 (terminal decision).} Witness existence is decidable
+\begin{theorem}[terminal decision]\label{theorem:terminal-decision}
+Witness existence is decidable
 for every finite binary instance with terminal finals.
+\end{theorem}
 
+\begin{proof}
 \emph{Algorithm.} Check the empty word directly. If \(k\ge2\), construct
 \(\Phi_{k-2}\). Enumerate both letters \(a\) and all \(k^2\) pairs of
 labels \((f,p)\). Retain the safe one-letter references with labels
@@ -1491,7 +1362,7 @@ labels \((f,p)\). Retain the safe one-letter references with labels
 \(\Phi_{k-2}\) on each of their two-vertex prefix graphs. Accept iff one
 test succeeds. For \(k=1\), no nonempty terminal accepting word is
 possible: its zero and full borders would require two distinct states by
-Lemma 5.1. An instance with \(k=0\) has no possible initial state.
+\Cref{lemma:terminal-rank-bound}. An instance with \(k=0\) has no possible initial state.
 
 The enumerated reference has word \(a\) and labels \(f,p\) at positions
 0 and 1. Its prefix graph exposes exactly those positions. Any extension
@@ -1499,31 +1370,28 @@ of its label function beyond position 1 is irrelevant; thus this finite
 enumeration covers the first-letter graph of every nonempty safe
 reference.
 
-\emph{Termination.} Equation (9.1) performs exactly \(k-2\) finite
-syntactic operations of Theorem 7.1. The remaining enumeration and
-finite-graph query tests terminate by Section 7.1. This is a complete
+\emph{Termination.} Equation \eqref{eq:unwind} performs exactly \(k-2\) finite
+syntactic operations of \Cref{theorem:semantic-promotion-preimage}. The remaining enumeration and
+finite-graph query tests terminate by Section~\ref{sec:the-query-language}. This is a complete
 finite construction, not an unbounded search waiting to discover a
 witness or a length bound.
 
-\emph{Soundness.} By Lemma 9.1, a successful test reconstructs a finite
-safe chain and then, by Lemma 8.1, a completed reference ending at
+\emph{Soundness.} By \Cref{lemma:semantic-unwind}, a successful test reconstructs a finite
+safe chain and then, by \Cref{lemma:finishing}, a completed reference ending at
 \(s\). Its reversal satisfies the original witness predicate. Soundness
 does not use terminality.
 
 \emph{Completeness.} Reverse any nonempty original witness. Choose its
-maximum rank over \textbf{all} prefixes and its first milestone. Lemma
-5.1 bounds that rank by \(k-1\). Lemma 5.2 expresses the reference up to
+maximum rank over \textbf{all} prefixes and its first milestone. \Cref{lemma:terminal-rank-bound} bounds that rank by \(k-1\). \Cref{lemma:milestones-are-first-returns} expresses the reference up to
 that milestone as a chain of at most \(k-2\) first returns from its
 first letter. Its remaining completion has no further return, including
-at the final cut, so Lemma 8.1 makes the finishing query true there.
-Lemma 9.1 makes \(\Phi_{k-2}\) true on the initial one-letter graph,
+at the final cut, so \Cref{lemma:finishing} makes the finishing query true there.
+\Cref{lemma:semantic-unwind} makes \(\Phi_{k-2}\) true on the initial one-letter graph,
 which the algorithm enumerates. The empty witness was checked
-separately.\nobreak\hspace{.5em}\(\square\)
+separately.
+\end{proof}
 
-\Needspace{9\baselineskip}
-
-\section{10. Decision of infinite
-continuation}\label{decision-of-infinite-continuation}
+\section{Decision of infinite continuation}\label{sec:decision-of-infinite-continuation}
 
 Now let \(I\) be an absorbing instance with \(k\) states, without
 assuming terminal finals. A witness with a safe cyclic future can be
@@ -1532,7 +1400,7 @@ incoming flag column, on a safe nonempty cycle \(c\) of length
 \(d\le k\). To see this, first take a positive safe extension to enter
 the empty-column region; absorption keeps that region closed along the
 chosen continuation. Repeated states in a finite safe graph supply a
-nonempty cycle of length at most \(k\). Lemma 4.2's safe-extension
+nonempty cycle of length at most \(k\). \Cref{lemma:terminal-cyclic-split}'s safe-extension
 argument preserves the witness while moving to its base. The prefix can
 remain arbitrarily long; only the cycle is bounded.
 
@@ -1544,8 +1412,7 @@ infinite stream \(v c^\omega\) has no equal suffixes at an ordered
 flagged pair of prefix cuts. Diagonal flags are already excluded by
 safety; targets strictly after \(v\) have empty columns.
 
-\subsection{10.1 The periodic suffix
-criterion}\label{the-periodic-suffix-criterion}
+\subsection{The periodic suffix criterion}\label{sec:the-periodic-suffix-criterion}
 
 Write \(n=|v|\), and let \(r\) be the \(d\)-periodic stream aligned with
 \(c^\omega\) at cut \(n\). Suppose \(x=v c^\omega\) and \(i<j\). If
@@ -1553,34 +1420,28 @@ Write \(n=|v|\), and let \(r\) be the \(d\)-periodic stream aligned with
 \(t\ge i\), add a sufficiently large multiple of \(d(j-i)\) to move
 beyond \(n\). Periodicity of \(x\) along \(j-i\) and of \(r\) along
 \(d\) gives \(x(t)=r(t)\). Hence
-
-\[x[i:]=x[j:]
+\begin{equation}\label{eq:periodic}
+x[i:]=x[j:]
 \ \Longleftrightarrow\
 [x\text{ agrees with }r\text{ from }i\text{ onwards}]
-\ \land\ [r[i:]=r[j:]].\tag{10.1}\]
+\ \land\ [r[i:]=r[j:]].
+\end{equation}
 
 Equality of the last two rotations is checked on their \(d\) letters.
 Distinct phases may give the same rotation when \(c\) is not primitive;
 comparing phase numbers alone would be incorrect.
 
-\subsection{10.2 A complete finite reverse
-monitor}\label{a-complete-finite-reverse-monitor}
+\subsection{A complete finite reverse monitor}\label{sec:a-complete-finite-reverse-monitor}
 
 Scan a prospective prefix from right to left. A monitor state consists
 of:
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  the current original control;
-\item
-  a phase in \(\{0,\ldots,d-1\}\);
-\item
-  a Boolean saying whether the scanned suffix matches its aligned
+  \item the current original control;
+  \item a phase in \(\{0,\ldots,d-1\}\);
+  \item a Boolean saying whether the scanned suffix matches its aligned
   periodic ray;
-\item
-  for each phase, a set of original controls at the already scanned
+  \item for each phase, a set of original controls at the already scanned
   later cuts.
 \end{enumerate}
 
@@ -1603,21 +1464,22 @@ These are effective transitions on finite data. Undefined or unsafe
 original edges produce no monitor edge. Reachability from the seed to
 the accepting set therefore terminates by finite graph search.
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 10.1 (monitor equivalence).} Fix one of the retained
+\begin{lemma}[monitor equivalence]\label{lemma:monitor-equivalence}
+Fix one of the retained
 cycles: its word \(c\) is nonempty, it is safe, and its base \(q\) is
 final with empty incoming flag column. An accepting reverse path from
 its safe seed represents exactly a safe prefix \(v\) to \(q\) with no
 flagged equal infinite suffixes among its prefix cuts.
+\end{lemma}
 
-\emph{Proof.} While matching, the buckets contain exactly the controls
-of the later cuts, grouped by phase. Equation (10.1) identifies the new
+\begin{proof}
+While matching, the buckets contain exactly the controls
+of the later cuts, grouped by phase. Equation \eqref{eq:periodic} identifies the new
 forbidden pairs as precisely a flag from the new source \(p\) to a
 stored target at an equal rotation. Sets suffice; multiplicities do not
 change this existence test. All old pairs were checked earlier. At the
 first mismatch from the right, every earlier suffix contains that
-mismatch and so cannot equal a later suffix by (10.1). No further
+mismatch and so cannot equal a later suffix by \eqref{eq:periodic}. No further
 buckets are needed, but transition and safety checks remain necessary. A
 previously rejected pair between later cuts cannot be repaired by
 prepending a mismatch: its two suffixes do not change. Induction proves
@@ -1625,19 +1487,20 @@ soundness. For completeness, use the actual cuts and phases of any safe
 good prefix as the buckets. Every stored member then has a genuine later
 cut, so a rejected conflict would contradict the assumed absence of
 flagged equal suffixes. This builds the reverse path. The empty prefix
-is the seed case.\nobreak\hspace{.5em}\(\square\)
+is the seed case.
+\end{proof}
 
-\subsection{10.3 Return from an infinite stream to a finite
-witness}\label{return-from-an-infinite-stream-to-a-finite-witness}
+\subsection{Return from an infinite stream to a finite witness}\label{sec:return-from-an-infinite-stream-to-a-finite-witness}
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 10.2 (finite extraction).} A good prefix accepted by this
+\begin{lemma}[finite extraction]\label{lemma:finite-extraction}
+A good prefix accepted by this
 monitor gives an original finite witness with a safe cyclic
 continuation. Conversely, a witness ending at the chosen cycle base
 gives a good prefix.
+\end{lemma}
 
-\emph{Proof.} For a good prefix of length \(n\), each forbidden pair of
+\begin{proof}
+For a good prefix of length \(n\), each forbidden pair of
 old cuts has a mismatch in their infinite suffixes. In fact a mismatch
 occurs before \(n+d\) offsets: after \(n\) offsets both suffixes lie in
 the periodic tail, and \(d\) further offsets determine all later
@@ -1648,37 +1511,38 @@ absorption. The whole finite word is safe and final and still has an
 infinite safe future. Alternatively choose \(v c^{n+1}\), which ends at
 the same cycle base and has sufficient length. Conversely, an original
 witness already contains a mismatch for each flagged pair; appending an
-infinite continuation cannot erase it.\nobreak\hspace{.5em}\(\square\)
+infinite continuation cannot erase it.
+\end{proof}
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 10.3 (infinite-continuation decision).} On a finite
+\begin{theorem}[infinite-continuation decision]\label{theorem:infinite-continuation-decision}
+On a finite
 absorbing instance, the cycle enumeration followed by the finite monitor
 tests decides whether some original witness has a safe cyclic
 continuation.
+\end{theorem}
 
-\emph{Proof.} The cycle reduction covers every such witness. Lemma
-10.1--Lemma 10.2 prove both directions for each enumerated cycle. There
+\begin{proof}
+The cycle reduction covers every such witness. \Cref{lemma:monitor-equivalence} and \Cref{lemma:finite-extraction} prove both directions for each enumerated cycle. There
 are finitely many cycles to test, and each monitor is
-finite.\nobreak\hspace{.5em}\(\square\)
+finite.
+\end{proof}
 
-\Needspace{9\baselineskip}
+\section{The entailment decision procedure}\label{sec:the-entailment-decision-procedure}
 
-\section{11. The entailment decision
-procedure}\label{the-entailment-decision-procedure}
-
-Normalize the expressions by Lemma 2.1, construct the summary instance
-\(I\) of Lemma 3.3, and compute
-
-\[D(\Gamma,s,t)=\neg\bigl(
+\begin{proof}[Proof of \Cref{theorem:decidability}]
+Normalize the expressions by \Cref{lemma:exact-naming}, construct the summary instance
+\(I\) of \Cref{lemma:exact-summary-bridge}, and compute
+\begin{equation}\label{eq:decision}
+D(\Gamma,s,t)=\neg\bigl(
 \mathrm{InfiniteWitnessCheck}(I)\ \lor\
-\mathrm{TerminalWitnessCheck}(I_{\mathrm{term}})\bigr).\tag{11.1}\]
+\mathrm{TerminalWitnessCheck}(I_{\mathrm{term}})\bigr).
+\end{equation}
 
-Lemma 4.1 supplies absorption without a caller hypothesis. Lemma 4.2
-gives the exact split, Theorem 9.2 and Theorem 10.3 decide its branches,
-Lemma 3.3 identifies their disjunction with normalized non-entailment,
-and Lemma 2.1 transports it to the original expressions. This proves
-Theorem 1.1, including unsatisfiable inputs and arbitrary infinite
+\Cref{lemma:summary-absorption} supplies absorption without a caller hypothesis. \Cref{lemma:terminal-cyclic-split}
+gives the exact split, \Cref{theorem:terminal-decision} and \Cref{theorem:infinite-continuation-decision} decide its branches,
+\Cref{lemma:exact-summary-bridge} identifies their disjunction with normalized non-entailment,
+and \Cref{lemma:exact-naming} transports it to the original expressions. This proves
+\Cref{theorem:decidability}, including unsatisfiable inputs and arbitrary infinite
 valuations.
 
 Every stage terminates on finite input: syntax traversal, finite
@@ -1689,23 +1553,24 @@ semantic proofs are not implicit search cutoffs. Classical reasoning may
 select witnesses inside erased correctness proofs; the executable
 definitions enumerate concrete finite data and do not use classical
 choice as a runtime decision procedure.
+\end{proof}
 
-\subsection{11.1 A uniform computable witness
-bound}\label{a-uniform-computable-witness-bound}
+\subsection{A uniform computable witness bound}\label{sec:a-uniform-computable-witness-bound}
 
-\Needspace{6\baselineskip}
-
-\textbf{Corollary 11.1.} There is a total computable function \(L\) such
+\begin{corollary}\label{corollary:length-bound}
+There is a total computable function \(L\) such
 that every terminal \(k\)-state instance with a witness has one of
 length at most \(L(k)\).
+\end{corollary}
 
-\emph{Proof.} For \(k\ge1\) there are
-
-\[k(k+1)^{2k}2^{2k+k^2}\]
-
+\begin{proof}
+For \(k\ge1\) there are
+\[
+k(k+1)^{2k}2^{2k+k^2}
+\]
 labelled partial binary instances: choose the initial state, two partial
 successors per state, final and Bad bits, and ordered flags. Filter
-terminal finals and decide every remaining instance with Theorem 9.2.
+terminal finals and decide every remaining instance with \Cref{theorem:terminal-decision}.
 For each positive instance, enumerate finite words by length until its
 decidable original witness predicate succeeds. This terminates on every
 positive instance. Take the maximum of the resulting lengths, or zero if
@@ -1714,24 +1579,22 @@ is no instance with zero states; define the bound there as zero.
 
 Every finite classification and every positive-instance search
 terminates, so their maximum is a total computable function of
-\(k\).\nobreak\hspace{.5em}\(\square\)
+\(k\).
+\end{proof}
 
 This corollary gives no useful running-time estimate. An explicit
 resource analysis must also bound the generated query syntax and its
 evaluation.
 
-\Needspace{9\baselineskip}
+\section{Comparison with restricted entailment results}\label{sec:comparison-with-restricted-entailment-results}
 
-\section{12. Comparison with restricted entailment
-results}\label{comparison-with-restricted-entailment-results}
-
-\subsection{12.1 The constant-free
-fragment}\label{the-constant-free-fragment}
+\subsection{The constant-free fragment}\label{sec:the-constant-free-fragment}
 
 The absence of a constant from the input syntax does not restrict the
 values assigned to its variables. For example, consider
-
-\[x=x\times x,\qquad x\le y,\qquad\text{with query }y\le x.\]
+\[
+x=x\times x,\qquad x\le y,\qquad\text{with query }y\le x.
+\]
 
 Over the present bottom/product domain the equation forces
 \(x=\Omega=\Sigma^*\), and hence \(y=x\). In a domain with an explicit
@@ -1741,26 +1604,28 @@ constraints between these two domains is unsound.
 
 There is, nevertheless, a polynomial reduction of our constant-free
 input fragment to the restricted problem of Niehren and Priesnitz
-{[}\citeproc{ref-NP99}{5}, Theorem 14{]}. The target permits product
+\cite[Theorem 14]{NP99}. The target permits product
 equations and inequalities between variables, with valuations in the
 bottom/product/top domain. Its order is the greatest relation satisfying
 the following rule: \(X\le Y\) exactly when \(X=\bot\), or \(Y=\top\),
 or both roots are products and their corresponding children are ordered.
 There are no other comparisons of root labels. Name every product
-subexpression as in Section 2, writing its two defining inequalities as
+subexpression as in Section~\ref{sec:expression-normalization}, writing its two defining inequalities as
 a single product equation. Add a fresh variable \(\omega\) and the
 constraints
+\[
+\omega=\omega\times\omega,
+\qquad z\le\omega\quad\text{for every original or auxiliary name }z.
+\]
 
-\[\omega=\omega\times\omega,
-\qquad z\le\omega\quad\text{for every original or auxiliary name }z.\]
-
-\Needspace{6\baselineskip}
-
-\textbf{Proposition 12.1.} This construction preserves entailment over
+\begin{proposition}\label{proposition:constant-free}
+This construction preserves entailment over
 arbitrary trees. Consequently, our constant-free fragment belongs to
 PSPACE.
+\end{proposition}
 
-\emph{Proof.} Equality with its own product forces the root of
+\begin{proof}
+Equality with its own product forces the root of
 \(\omega\) to be a product. Repeating the equation at each finite
 address forces every node to be a product; hence \(\omega=\Omega\). In
 the target order, \(X\le\Omega\) holds exactly for trees \(X\) with no
@@ -1780,39 +1645,41 @@ new name and one equation per product occurrence, and one guard per
 name. The construction is polynomial in the concrete input length,
 including variable indices; it does not enumerate an unused ambient
 variable carrier. The PSPACE upper bound follows from the cited
-restricted entailment theorem. \(\square\)
+restricted entailment theorem.
+\end{proof}
 
 This proposition concerns inputs without bottom literals. It does not
-remove denial constraints from the full problem of Theorem 1.1. Its
+remove denial constraints from the full problem of \Cref{theorem:decidability}. Its
 equation for \(\omega\) also requires an infinite tree, so the same
 construction gives no finite-tree transfer. The upper bound is inherited
 from the earlier result; no matching PSPACE lower bound for this
-constant-free fragment follows from it. The lower bound in Section 12.3
+constant-free fragment follows from it. The lower bound in Section~\ref{sec:a-pspace-lower-bound-for-bottomproduct-entailment}
 uses bottom literals in its premises.
 
-\subsection{12.2 Effective regular
-countermodels}\label{effective-regular-countermodels}
+\subsection{Effective regular countermodels}\label{sec:effective-regular-countermodels}
 
 A regular tree has only finitely many distinct subtrees, equivalently a
 finite graph representation with bottom nodes of outdegree zero and
 product nodes with a designated child for each bit. The address method
 also gives a constructive regular-countermodel property, compatible with
 the established regular-model results in the entailment literature
-{[}\citeproc{ref-NP03}{4}; \citeproc{ref-Memo26}{6}{]}.
+\cite{NP03},~\cite{Memo26}.
 
-\Needspace{6\baselineskip}
-
-\textbf{Proposition 12.2.} If an input of Theorem 1.1 fails, it has an
+\begin{proposition}\label{proposition:regular}
+If an input of \Cref{theorem:decidability} fails, it has an
 effectively constructible regular countermodel. Thus entailment over
 arbitrary trees is equivalent to entailment over regular trees for the
 same inputs.
+\end{proposition}
 
-\emph{Proof.} First consider a normalized failed query. By Lemma 3.1,
+\begin{proof}
+First consider a normalized failed query. By \Cref{lemma:canonical-separation},
 some finite word \(w\) gives a separating canonical closure with the
 finite seed set \(S_{\alpha,w}\). Let \(Q_W\) be the controls of \(W\).
 For \(q,r\in Q_W\), define
-
-\[L(q,r)=\{b:\operatorname{Pop}_{W^{\mathrm{op}}}(q,b,r)\}.\]
+\[
+L(q,r)=\{b:\operatorname{Pop}_{W^{\mathrm{op}}}(q,b,r)\}.
+\]
 
 This language has a finite epsilon-NFA: its states are the controls of
 \(W\), its initial state is \(q\), its accepting state is \(r\), its
@@ -1821,19 +1688,20 @@ epsilon edges are all balanced pairs of \(W^{\mathrm{op}}\), and its
 steps are allowed before, between and after letters. Induction on the
 consumed word gives exactly the recursive Pop definition, including
 balanced reachability for the empty word. All its edges are computable
-by Section 3.2.
+by Section~\ref{sec:effective-pushdown-reachability}.
 
-For each seed \((p,u)\), Lemma 3.2 gives the exact language equality
-
-\[\{v:(p,u)\text{ reaches }(q,v)\}
+For each seed \((p,u)\), \Cref{lemma:minimum-stack-factorization} gives the exact language equality
+\[
+\{v:(p,u)\text{ reaches }(q,v)\}
 =\bigcup_{\substack{0\le i\le |u|,\ r\in Q_W\\
-\operatorname{Pop}_W(p,u[:i],r)}} L(q,r)\,\{u[i:]\}.\]
+\operatorname{Pop}_W(p,u[:i],r)}} L(q,r)\,\{u[i:]\}.
+\]
 
 The fixed suffix is on the right. The union is finite, and its terms are
 selected by decidable Pop tests. Appending a fixed suffix and taking a
 finite union preserve effective regularity. Union over the finite seeds
 therefore gives a finite NFA for the product-address language \(D_q\) of
-every control. Lemma 3.1 supplies prefix closure, denial safety and the
+every control. \Cref{lemma:canonical-separation} supplies prefix closure, denial safety and the
 model property.
 
 Determinize each NFA. Create one product node for each reachable
@@ -1847,49 +1715,52 @@ resulting regular valuation is the same separating canonical model.
 
 Products and bottom preserve finite graph representations, while
 restriction to original variables selects existing roots. The two naming
-maps of Lemma 2.1 therefore preserve regularity, giving the
+maps of \Cref{lemma:exact-naming} therefore preserve regularity, giving the
 full-expression result. For effectiveness, first decide failure using
-Theorem 1.1, then enumerate finite words until the decidable test (3.1)
+\Cref{theorem:decidability}, then enumerate finite words until the decidable test \eqref{eq:separation}
 finds a separating word; this search terminates on a failed input. Apply
 the finite constructions above. Finally, a regular countermodel is
 itself an arbitrary-tree countermodel, which proves the converse
-implication for entailment.\nobreak\hspace{.5em}\(\square\)
+implication for entailment.
+\end{proof}
 
 This extraction has no efficiency guarantee. It also does not supply a
 finite-tree countermodel: the constructed graph may have cycles.
 
-\subsection{12.3 A PSPACE lower bound for bottom/product
-entailment}\label{a-pspace-lower-bound-for-bottomproduct-entailment}
+\subsection{A PSPACE lower bound for bottom/product entailment}\label{sec:a-pspace-lower-bound-for-bottomproduct-entailment}
 
-Henglein and Rehof {[}\citeproc{ref-HR98}{3, sec. 4}{]} use the
+Henglein and Rehof~\cite[Sec. 4]{HR98} use the
 PSPACE-complete problem CLOSED-UNIV: universality of nondeterministic
 finite automata in which every state is accepting. Their Theorem 1
-concerns a richer nonstructural signature. Section 4 supplies this
-source problem over a fixed binary alphabet. We give a separate
-reduction into the exact domain of Theorem 1.1; the finite-tree transfer
+concerns a richer nonstructural signature. Section~4 of their paper
+supplies this source problem over a fixed binary alphabet. We give a separate
+reduction into the exact domain of \Cref{theorem:decidability}; the finite-tree transfer
 of Henglein and Rehof's Theorem 2 is not used.
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 12.3.} Entailment of finite bottom/product expressions
+\begin{theorem}\label{theorem:hardness}
+Entailment of finite bottom/product expressions
 is PSPACE-hard under deterministic logspace reductions, both over
 arbitrary trees and over regular trees. Hardness holds with satisfiable
 premises, product depth at most two, and a query between variables.
+\end{theorem}
 
-\emph{Proof.} Let \(A\) have \(n\) states, \(m\) transitions, initial
+\begin{proof}
+Let \(A\) have \(n\) states, \(m\) transitions, initial
 state \(q_0\) and alphabet \(\Sigma=\{0,1\}\). Every state accepts, and
 epsilon transitions are allowed. Let \(L_i\) be the words readable from
 state \(i\). Each \(L_i\) is prefix-closed and contains \(\epsilon\).
 
 Define a product context and a coding by
-
-\[H(X,Y)=(X\times Y)\times\bot
+\[
+H(X,Y)=(X\times Y)\times\bot
 =\{\epsilon,0\}\cup00X\cup01Y,
-\qquad c(0)=00,\quad c(1)=01.\]
+\qquad c(0)=00,\quad c(1)=01.
+\]
 
 Extend \(c\) by concatenation, and set
-
-\[K=c(\Sigma^*)\{\epsilon,0\}.\]
+\[
+K=c(\Sigma^*)\{\epsilon,0\}.
+\]
 
 This regular prefix-closed language consists of the words whose
 positions \(0,2,4,\ldots\) are zero whenever those positions exist. It
@@ -1900,28 +1771,31 @@ number of coded blocks proves the inclusion.
 
 Introduce variables \(x_i\) for the states, and fresh variables \(z,b\).
 Emit one premise for each transition:
-
-\[\begin{array}{rcll}
+\[
+\begin{array}{rcll}
 x_i&\le&H(x_j,z)&\text{if }i\xrightarrow{0}j,\\
 x_i&\le&H(z,x_j)&\text{if }i\xrightarrow{1}j,\\
 x_i&\le&x_j&\text{if }i\xrightarrow{\epsilon}j.
-\end{array}\]
+\end{array}
+\]
 
 Add \(H(b,b)\le b\), call the resulting premises \(C_A\), and ask
 whether \(x_{q_0}\le b\). Expanding \(H\) gives \(n+2\) variables,
 \(m+1\) premises and product depth at most two. We will prove,
 separately under arbitrary and regular semantics,
-
-\[L_{q_0}=\Sigma^*\quad\Longleftrightarrow\quad
-C_A\models x_{q_0}\le b.\]
+\[
+L_{q_0}=\Sigma^*\quad\Longleftrightarrow\quad
+C_A\models x_{q_0}\le b.
+\]
 
 For the positive direction, take any satisfying valuation, and write
 \(X_i,Z,B\) for its values. No regularity or special encoding is
 assumed. The reference premise gives \(K\subseteq B\). For every run
 from \(i\) to \(j\) reading \(w\), induction over its transitions gives
-
-\[c(w)v\in X_i\quad\Longrightarrow\quad v\in X_j
-\qquad\text{for every suffix }v.\]
+\[
+c(w)v\in X_i\quad\Longrightarrow\quad v\in X_j
+\qquad\text{for every suffix }v.
+\]
 
 A letter transition removes its two-bit code by the corresponding branch
 of \(H\); an epsilon transition preserves the word. Suppose \(A\) is
@@ -1936,9 +1810,10 @@ every target valuation.
 
 For the converse, suppose \(v\notin L_{q_0}\). Use the simultaneous
 valuation
-
-\[X_i=K\cup\bigcup_{u\notin L_i}c(u)\Sigma^*,
-\qquad B=K,\qquad Z=\Sigma^*.\]
+\[
+X_i=K\cup\bigcup_{u\notin L_i}c(u)\Sigma^*,
+\qquad B=K,\qquad Z=\Sigma^*.
+\]
 
 Each \(X_i\) is prefix-closed: prefixes within a coded word lie in
 \(K\), and prefixes beyond it stay in the same cone. For an edge
@@ -1955,10 +1830,10 @@ so every missing-word cone for \(i\) is also a missing-word cone for
 This countervaluation is regular. For each nonempty epsilon-closed
 subset \(S\) of the automaton states, use a finite graph with root
 \(R_S\) satisfying
-
-\[R_S=H(R_{\operatorname{step}(S,0)},
-        R_{\operatorname{step}(S,1)}),\]
-
+\[
+R_S=H(R_{\operatorname{step}(S,0)},
+        R_{\operatorname{step}(S,1)}),
+\]
 where \(\operatorname{step}\) takes the letter successors and their
 epsilon closure. Let \(R_\varnothing\) be the one-node infinite product
 tree \(\Sigma^*\). Expand each occurrence of \(H\) into its two product
@@ -1974,14 +1849,16 @@ regular semantics. The translation scans the input transitions, emits a
 constant-size premise per edge, and uses logarithmic counters for state
 identifiers. It is therefore a deterministic logspace reduction.
 CLOSED-UNIV is PSPACE-hard over the fixed binary alphabet by the source
-result, proving the theorem.\nobreak\hspace{.5em}\(\square\)
+result, proving the theorem.
+\end{proof}
 
 For example, one accepting state with a \(0\)-loop and no
 \(1\)-transition misses \(1\). Its premises are \(x\le H(x,z)\) and
 \(H(b,b)\le b\). Take
-
-\[X=K\cup\bigcup_{u\notin0^*}c(u)\Sigma^*,
-\qquad Z=\Sigma^*,\qquad B=K.\]
+\[
+X=K\cup\bigcup_{u\notin0^*}c(u)\Sigma^*,
+\qquad Z=\Sigma^*,\qquad B=K.
+\]
 
 A missing word starting with \(0\) has a missing suffix, and one
 starting with \(1\) enters the unrestricted \(01Z\) branch, so
@@ -1994,12 +1871,11 @@ bottom, and \(b\) to \(K\). But every satisfying valuation has
 consequently vacuous on these instances; this reduction gives no
 finite-tree lower bound. It also gives neither PSPACE membership for the
 full problem nor PSPACE hardness of the constant-free fragment in
-Proposition 12.1.
+\Cref{proposition:constant-free}.
 
-\subsection{12.4 Scope of the
-contribution}\label{scope-of-the-contribution}
+\subsection{Scope of the contribution}\label{sec:scope-of-the-contribution}
 
-The effective elimination in Theorem 7.1 supplements the automata
+The effective elimination in \Cref{theorem:semantic-promotion-preimage} supplements the automata
 characterizations reviewed above. The common generated word is not
 replaced by independent choices for individual path atoms. The
 one-entrance property bounds the number of pieces in product-simple
@@ -2010,23 +1886,20 @@ periodicity remain essential components of the argument, rather than
 novelty claims in isolation.
 
 The richer first-order theories studied by Su, Aiken, Niehren, Priesnitz
-and Treinen {[}\citeproc{ref-SANPT06}{8}{]} have different logical
+and Treinen~\cite{SANPT06} have different logical
 quantifiers and cannot be identified with the entailment fragment here.
-Later work of Breuvart, Penelle and Rehof {[}\citeproc{ref-BPR19}{9}{]}
+Later work of Breuvart, Penelle and Rehof~\cite{BPR19}
 describes periodic selections in a cap-language setting. We do not use
 that slide presentation as a proof of the whole-conjunction preimage
 theorem established here. Schubert's proposed PSPACE procedure
-{[}\citeproc{ref-Schubert21}{10}{]} was withdrawn following an
+\cite{Schubert21} was withdrawn following an
 incorrectly formulated lemma, and is not used as a decision theorem.
 These comparisons delimit the results on which the present proof relies.
-Section 14 treats explicit top with the same single covariant binary
+Section~\ref{sec:adding-an-explicit-top-element} treats explicit top with the same single covariant binary
 constructor; additional constructors and contravariant arguments are not
 covered by that extension.
 
-\Needspace{9\baselineskip}
-
-\section{13. Entailment over finite
-trees}\label{entailment-over-finite-trees}
+\section{Entailment over finite trees}\label{sec:entailment-over-finite-trees}
 
 Finite-tree entailment has the same syntax and subtyping order, but a
 smaller valuation domain. We continue to write
@@ -2038,21 +1911,22 @@ system: every push targets a control whose product root is forced by a
 lower-product clause. It would fail for a pushdown system with unforced
 pushes.
 
-\subsection{13.1 The finite growth test}\label{the-finite-growth-test}
+\subsection{The finite growth test}\label{sec:the-finite-growth-test}
 
-Let \(W\) be the propagation system on \(n\) controls from Section 3.
+Let \(W\) be the propagation system on \(n\) controls from Section~\ref{sec:canonical-propagation-and-finite-stack-summaries}.
 The reverse-pop automaton \(\mathcal A_C\) has these controls as states
 and alphabet \(\{0,1\}\). Its epsilon edges are the balanced pairs of
 \(W^{\mathrm{op}}\); its \(a\)-edges are the pop-\(a\) rules of
 \(W^{\mathrm{op}}\). For initial state \(q\) and sole accepting state
 \(m\), it accepts precisely
-
-\[L(q,m)=\{w:\operatorname{Pop}_{W^{\mathrm{op}}}(q,w,m)\}.\]
+\[
+L(q,m)=\{w:\operatorname{Pop}_{W^{\mathrm{op}}}(q,w,m)\}.
+\]
 
 Indeed, an empty accepted word is a balanced excursion; each consumed
 letter is a pop preceded by balanced motion, followed by the same
 condition on the remaining suffix. This is the recursive Pop definition
-of Section 3.2. The balanced relation is computable by finite
+of Section~\ref{sec:effective-pushdown-reachability}. The balanced relation is computable by finite
 saturation.
 
 Let \(T\) be reflexive transitive reachability in this automaton after
@@ -2061,10 +1935,11 @@ edges. A return path may therefore mix balanced epsilon edges and
 consuming letter edges. Thus \(T(r,p)\) means that a forward walk leads
 from \(r\) to \(p\). Define \(\operatorname{Growth}(C)\) by the finite
 test
-
-\[\exists p,r,a\quad
+\begin{equation}\label{eq:growth}
+\exists p,r,a\quad
 p\mathrel{\xrightarrow{a}}r\text{ in }\mathcal A_C
-\quad\text{and}\quad T(r,p).\tag{13.1}\]
+\quad\text{and}\quad T(r,p).
+\end{equation}
 
 Thus growth means a closed walk containing at least one letter edge,
 called a \textbf{consuming cycle}. An epsilon-only cycle does not count.
@@ -2072,16 +1947,17 @@ Compute \(T\) by finite graph closure and inspect the finitely many
 letter edges. In particular, internal push/pop steps of a balanced
 excursion are not consumed input letters.
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 13.1 (acyclic word bound).} If
+\begin{lemma}[acyclic word bound]\label{lemma:acyclic-word-bound}
+If
 \(\operatorname{Growth}(C)\) is false, then
 \(\operatorname{Pop}_{W^{\mathrm{op}}}(q,w,m)\) implies \(|w|<n\), for
 all controls \(q,m\) and words \(w\).
+\end{lemma}
 
-\emph{Proof.} A nonempty accepted loop can be rotated to start at one of
+\begin{proof}
+A nonempty accepted loop can be rotated to start at one of
 its letter edges. The rest of the loop is then a return path, satisfying
-(13.1). This remains valid when the original loop begins with balanced
+\eqref{eq:growth}. This remains valid when the original loop begins with balanced
 epsilon motion. More explicitly, decompose that loop as
 \(E_{W^{\mathrm{op}}}(p,r)\), a pop \(r\xrightarrow{a}s\), and
 \(\operatorname{Pop}(s,v,p)\). Append the initial balanced motion to the
@@ -2094,14 +1970,16 @@ controls agreed, the intervening subrun would consume a nonempty subword
 and form such a loop. They are therefore distinct. There are only \(n\)
 controls, so \(|w|+1\le n\). Trailing epsilon steps do not affect this
 count. If \(n=0\), there are no initial or accepting controls and the
-statement is vacuous.\nobreak\hspace{.5em}\(\square\)
+statement is vacuous.
+\end{proof}
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 13.2 (forced growth).} If \(\operatorname{Growth}(C)\)
+\begin{lemma}[forced growth]\label{lemma:forced-growth}
+If \(\operatorname{Growth}(C)\)
 holds, then \(C\) has no finite-tree model.
+\end{lemma}
 
-\emph{Proof.} Choose a letter edge \(p\xrightarrow{a}r\) with a return
+\begin{proof}
+Choose a letter edge \(p\xrightarrow{a}r\) with a return
 path. That edge reverses a push into \(p\) in \(W\). By the propagation
 table, a lower-product clause forces \((p,\epsilon)\) in every model.
 Reading the return path gives a word \(v\) and
@@ -2110,29 +1988,32 @@ Reading the return path gives a word \(v\) and
 
 Put \(w=av\), so \(w\ne\epsilon\). Reverse this Pop run and lift it over
 any unchanged suffix \(z\), obtaining
-
-\[(p,z)\longrightarrow_W^*(p,wz).\]
+\[
+(p,z)\longrightarrow_W^*(p,wz).
+\]
 
 Starting from the forced root and repeating the run makes \(w^j\) a
 product address at \(p\) for every \(j\ge0\). Propagation is sound in
 every \(C\)-model, and these addresses have unbounded length. The value
-at \(p\) cannot be finite. \(\square\)
+at \(p\) cannot be finite.
+\end{proof}
 
-\subsection{13.2 Finite canonical replacements and the
-decision}\label{finite-canonical-replacements-and-the-decision}
+\subsection{Finite canonical replacements and the decision}\label{sec:finite-canonical-replacements-and-the-decision}
 
 Suppose \(\operatorname{Growth}(C)\) is false. Let \(S\) be a finite
 seed family whose words have length at most \(d\). For any run
-\((p,u)\to_W^*(q,v)\) from a seed, Lemma 3.2 gives
-
-\[u=az,\qquad v=bz,\qquad
+\((p,u)\to_W^*(q,v)\) from a seed, \Cref{lemma:minimum-stack-factorization} gives
+\[
+u=az,\qquad v=bz,\qquad
 \operatorname{Pop}_W(p,a,r),\qquad
-\operatorname{Pop}_{W^{\mathrm{op}}}(q,b,r).\]
+\operatorname{Pop}_{W^{\mathrm{op}}}(q,b,r).
+\]
 
-Lemma 13.1 bounds \(|b|<n\), while \(z\) is a suffix of \(u\), so
+\Cref{lemma:acyclic-word-bound} bounds \(|b|<n\), while \(z\) is a suffix of \(u\), so
 \(|z|\le d\). Hence every reached word satisfies
-
-\[|v|=|b|+|z|<n+d.\tag{13.2}\]
+\begin{equation}\label{eq:depth}
+|v|=|b|+|z|<n+d.
+\end{equation}
 
 There are only finitely many binary words below this length and finitely
 many controls. The closure is therefore finite. An empty seed family has
@@ -2140,61 +2021,70 @@ empty closure. This argument bounds the closure of the supplied seeds;
 it makes no assertion about the length of the shortest separating
 address.
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 13.3 (finite-model transfer).} For every normalized
+\begin{theorem}[finite-model transfer]\label{theorem:finite-model-transfer}
+For every normalized
 \(C\) and query \(\alpha\le\beta\),
-
-\[C\models_{\mathrm{fin}}\alpha\le\beta
+\begin{equation}\label{eq:finite}
+C\models_{\mathrm{fin}}\alpha\le\beta
 \quad\Longleftrightarrow\quad
-\operatorname{Growth}(C)\ \lor\ (C\models\alpha\le\beta).\tag{13.3}\]
+\operatorname{Growth}(C)\ \lor\ (C\models\alpha\le\beta).
+\end{equation}
+\end{theorem}
 
-\emph{Proof.} If growth holds, Lemma 13.2 makes every finite-tree query
+\begin{proof}
+If growth holds, \Cref{lemma:forced-growth} makes every finite-tree query
 true vacuously. If arbitrary entailment holds, its restriction to finite
 valuations also holds.
 
 For the converse, argue by contraposition. Suppose neither disjunct
 holds. A countermodel to arbitrary entailment has a finite separating
-address \(w\). The finite seed set \(S_{\alpha,w}\) of Lemma 3.1 lies
+address \(w\). The finite seed set \(S_{\alpha,w}\) of \Cref{lemma:canonical-separation} lies
 inside that countermodel. Its canonical closure therefore avoids all
 denials and omits \((\beta,w)\), while containing \((\alpha,w)\). It is
-a model of \(C\) by the same lemma. Equation (13.2), with \(d=|w|\),
+a model of \(C\) by the same lemma. Equation \eqref{eq:depth}, with \(d=|w|\),
 makes every component tree finite. Thus it also refutes finite-tree
-entailment. This proves both directions.\nobreak\hspace{.5em}\(\square\)
+entailment. This proves both directions.
+\end{proof}
 
-To obtain Theorem 1.2, first normalize the finite expressions. The
-extension in Lemma 2.1 preserves finiteness: bottom has no product
+\begin{proof}[Proof of \Cref{theorem:finite-tree-decidability}]
+Normalize the finite expressions. The extension in \Cref{lemma:exact-naming}
+preserves finiteness. Bottom has no product
 addresses, and a product of two finite trees adds one root to two finite
 tagged address sets. Structural induction over expressions proves that
 every auxiliary value is finite. Restriction to the original variables
 also preserves finiteness. Thus both model maps and both query
-interpretations restrict exactly to the finite domain. Compute (13.1) on
+interpretations restrict exactly to the finite domain. Compute \eqref{eq:growth} on
 the normalized system; return true if it holds, and otherwise use \(D\)
-from Theorem 1.1. The finite graph computations and \(D\) terminate, and
-(13.3) proves soundness and completeness of the result.
+from \Cref{theorem:decidability}. The finite graph computations and \(D\) terminate, and
+\eqref{eq:finite} proves soundness and completeness of the result.
+\end{proof}
 
-\Needspace{6\baselineskip}
-
-\textbf{Corollary 13.4 (finite satisfiability).} A normalized \(C\) has
+\begin{corollary}[finite satisfiability]\label{corollary:finite-satisfiability}
+A normalized \(C\) has
 a finite model if and only if it has an arbitrary model and
 \(\operatorname{Growth}(C)\) is false.
+\end{corollary}
 
-\emph{Proof.} A finite model is an arbitrary model, and Lemma 13.2 rules
+\begin{proof}
+A finite model is an arbitrary model, and \Cref{lemma:forced-growth} rules
 out growth. For the converse, take the closure of the forced-root seeds
 alone. It is contained in the assumed model, hence denial-safe; the
-canonical-model argument of Lemma 3.1 makes it a model. Equation (13.2),
-now with \(d=0\), makes it finite.\nobreak\hspace{.5em}\(\square\)
+canonical-model argument of \Cref{lemma:canonical-separation} makes it a model. Equation \eqref{eq:depth},
+now with \(d=0\), makes it finite.
+\end{proof}
 
+\begin{remark}
 Absence of growth does not make every model finite. An unconstrained
 variable may still denote an infinite tree. What the proof supplies is a
 finite replacement for a failed query or a satisfiable constraint set.
+\end{remark}
 
-\subsection{13.3 Examples and scope}\label{examples-and-scope}
+\subsection{Examples and scope}\label{sec:examples-and-scope}
 
 The premise \(x\times\bot\le x\) can be written in normalized form as
 \(x\times b\le x\) and \(b\le\bot\). A reverse-pop left-letter loop
-returns to the forced root at \(x\). Lemma 13.2 explains the absence of
-finite models seen in Section 1. The query \(x\le\bot\) is therefore
+returns to the forced root at \(x\). \Cref{lemma:forced-growth} explains the absence of
+finite models seen in Section~\ref{sec:introduction-and-main-result}. The query \(x\le\bot\) is therefore
 true under finite entailment and false under arbitrary entailment,
 witnessed by the infinite left spine.
 
@@ -2209,29 +2099,24 @@ Finally, take the normalized constraints \(x\times x\le b\) and
 negative growth test is therefore not, by itself, a satisfiability
 decision.
 
-The finite result concerns the same bottom/product order as Theorem 1.1.
+The finite result concerns the same bottom/product order as \Cref{theorem:decidability}.
 It does not transfer the structural finite-type coNP theorem of Henglein
 and Rehof, nor their nonstructural finite-tree PSPACE hardness in a
 domain admitting explicit top. Those statements require their own
-semantic hypotheses {[}\citeproc{ref-HR97}{2}, Corollary 4.9;
-\citeproc{ref-HR98}{3}, Theorem 2{]}. Likewise, the finite-tree case of
+semantic hypotheses~\cite[Corollary 4.9]{HR97},~\cite[Theorem 2]{HR98}. Likewise, the finite-tree case of
 Niehren--Priesnitz's restricted entailment theorem uses the
-bottom/product/top valuation domain {[}\citeproc{ref-NP99}{5}, Theorem
-14{]}. The guard \(\omega=\omega\times\omega\) from Proposition 12.1 has
+bottom/product/top valuation domain~\cite[Theorem 14]{NP99}. The guard \(\omega=\omega\times\omega\) from \Cref{proposition:constant-free} has
 no finite solution, so that particular reduction cannot transfer their
 finite upper bound to the present problem. The cap-automaton
 characterization also distinguishes finite from infinite trees
-{[}\citeproc{ref-NP03}{4}{]}; the consuming-cycle argument here is
+\cite{NP03}; the consuming-cycle argument here is
 specific to the forced-target property of our top-free propagation
-system. Theorem 12.3 does not supply the missing finite lower bound:
+system. \Cref{theorem:hardness} does not supply the missing finite lower bound:
 every instance in its image forces an infinite reference tree. No PSPACE
 upper or lower bound for the full finite-tree problem follows from these
 comparisons.
 
-\Needspace{9\baselineskip}
-
-\section{14. Adding an explicit top
-element}\label{adding-an-explicit-top-element}
+\section{Adding an explicit top element}\label{sec:adding-an-explicit-top-element}
 
 We now allow finite expressions over variables, bottom, explicit top,
 and one covariant binary product. A tree has a nonempty prefix-closed
@@ -2243,33 +2128,35 @@ greatest relation satisfying the root rule: bottom is below every tree,
 every tree is below top, and two products compare componentwise. In
 particular, the infinite all-product tree is distinct from a top leaf.
 
-\subsection{14.1 Totalized observations and exact
-representation}\label{totalized-observations-and-exact-representation}
+\subsection{Totalized observations and exact representation}\label{sec:totalized-observations-and-exact-representation}
 
 For each word \(w\in W\), follow its edges while the current label is
 product. After reaching a bottom or top leaf, retain that label for the
 rest of the word. This defines a totalized observation even below an
 actual leaf. Put
-
-\[\begin{aligned}
+\[
+\begin{aligned}
 P(t)&=\{w:\text{the observation of }t\text{ at }w\text{ is product or top}\},\\
 H(t)&=\{w:\text{the observation of }t\text{ at }w\text{ is top}\},\\
 Q(t)&=W\setminus H(t).
-\end{aligned}\]
+\end{aligned}
+\]
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 14.1.} Trees correspond bijectively to pairs \((P,H)\)
+\begin{lemma}\label{lemma:observations}
+Trees correspond bijectively to pairs \((P,H)\)
 where \(P\) is prefix-closed, \(H\) is a right ideal, and
 \(H\subseteq P\). Equivalently, they correspond to prefix-closed pairs
 \((P,Q)\) with \(P\cup Q=W\). Their order is
+\begin{equation}\label{eq:order}
+\begin{aligned}
+s\le t &\Longleftrightarrow P(s)\subseteq P(t)\text{ and }H(s)\subseteq H(t)\\
+       &\Longleftrightarrow P(s)\subseteq P(t)\text{ and }Q(t)\subseteq Q(s).
+\end{aligned}
+\end{equation}
+\end{lemma}
 
-\[s\le t\quad\Longleftrightarrow\quad
-P(s)\subseteq P(t)\text{ and }H(s)\subseteq H(t)
-\quad\Longleftrightarrow\quad
-P(s)\subseteq P(t)\text{ and }Q(t)\subseteq Q(s). \tag{14.1}\]
-
-\emph{Proof.} A non-bottom observation has no bottom prefix, so \(P\) is
+\begin{proof}
+A non-bottom observation has no bottom prefix, so \(P\) is
 prefix-closed. A top observation remains top after any suffix, so \(H\)
 is a right ideal; plainly \(H\subseteq P\). Conversely, label each word
 bottom outside \(P\), top in \(H\), and product in \(P\setminus H\).
@@ -2288,25 +2175,26 @@ finite address. Conversely, the two inclusions imply the root rule and,
 when both roots are products, the corresponding child inclusions. This
 relation is therefore a post-fixed point of the root rule, and lies in
 its greatest fixed point. The complement identity gives the \(Q\)
-form.\nobreak\hspace{.5em}\(\square\)
+form.
+\end{proof}
 
 The constructor equations are
-
-\[\begin{array}{c|cc}
+\[
+\begin{array}{c|cc}
 t&P(t)&Q(t)\\\hline
 \bot&\varnothing&W\\
 \top&W&\varnothing\\
 s\times u&\{\epsilon\}\cup0P(s)\cup1P(u)&
              \{\epsilon\}\cup0Q(s)\cup1Q(u).
-\end{array}\]
+\end{array}
+\]
 
 For the top observations, \(H(s\times u)=0H(s)\cup1H(u)\), with no root
 contribution. Swapping bottom and top at every actual node defines an
 order-reversing involution \(d\) that preserves products and satisfies
 \(P(d(t))=Q(t)\).
 
-\subsection{14.2 Two finite top-free
-projections}\label{two-finite-top-free-projections}
+\subsection{Two finite top-free projections}\label{sec:two-finite-top-free-projections}
 
 Call the input \(S\). In the positive projection \(S^+\), keep each
 variable, bottom and product, and replace top by a fresh variable
@@ -2329,55 +2217,58 @@ and \(x=y\times z\) whenever the expression \(x\) has that form. No
 enumeration of expressions is needed. Induction on the syntax shows that
 every assignment to the variables extends uniquely to these names by
 evaluation. The program traverses only the finite input. Its top-free
-solver performs the finite normalization of Lemma 2.1.
+solver performs the finite normalization of \Cref{lemma:exact-naming}.
 
 Write \(\mathcal M^+(S)\) for the families \(A=(A_x)\) of prefix-closed
 languages satisfying the following conditions, indexed by the clauses of
 \(S\) before applying the projection:
-
-\[\begin{array}{rcll}
+\[
+\begin{array}{rcll}
 A_x&\subseteq&A_y&\text{if }x\le y,\\
 A_x&=&\varnothing&\text{if }x=\bot,\\
 A_x&=&W&\text{if }x=\top,\\
 A_x&=&\{\epsilon\}\cup0A_y\cup1A_z&\text{if }x=y\times z.
-\end{array}\]
+\end{array}
+\]
 
 These are exactly the families obtained by evaluating the translated
 expressions in top-free models of \(S^+\). The negative families
 \(\mathcal M^-(S)=\mathcal M^+(dS)\) satisfy reversed inclusions,
 exchanged constants, and the same product-language equations. Every
-labelled model of \(S\) gives a family in each class by Lemma 14.1. The
+labelled model of \(S\) gives a family in each class by \Cref{lemma:observations}. The
 converse needs care: arbitrary independently chosen families need not
 cover \(W\) pointwise, and so cannot simply be paired as a labelled
 tree.
 
-\subsection{14.3 Forced top and universal
-lifting}\label{forced-top-and-universal-lifting}
+\subsection{Forced top and universal lifting}\label{sec:forced-top-and-universal-lifting}
 
 For every name \(x\), let \(H_x\) contain exactly the words with finite
 derivations from these rule schemes:
-
-\[\begin{array}{ll}
+\[
+\begin{array}{ll}
 x=\top:& w\in H_x\quad\text{for every }w\in W,\\
 x\le y:& w\in H_x\Longrightarrow w\in H_y,\\
 x=y\times z:& w\in H_y\Longleftrightarrow0w\in H_x,\\
              & w\in H_z\Longleftrightarrow1w\in H_x.
-\end{array}\]
+\end{array}
+\]
 
 Each equivalence is two inference rules. There is no bottom seed and no
 unconditional product-root seed. This inductive definition allows
 recurrent systems and arbitrarily long derivations. The rules concern
 the proof only. The algorithm never enumerates their closure.
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 14.2.} Every \(H_x\) is a right ideal. For every positive
+\begin{lemma}\label{lemma:forced-top}
+Every \(H_x\) is a right ideal. For every positive
 family \(A\in\mathcal M^+(S)\) and every negative family
 \(B\in\mathcal M^-(S)\),
+\[
+H_x\subseteq A_x,\qquad H_x\cap B_x=\varnothing.
+\]
+\end{lemma}
 
-\[H_x\subseteq A_x,\qquad H_x\cap B_x=\varnothing.\]
-
-\emph{Proof.} Append a fixed suffix to every fact in a derivation.
+\begin{proof}
+Append a fixed suffix to every fact in a derivation.
 All-word seeds remain seeds, inequalities preserve the word, and each
 product rule remains valid because \((iw)v=i(wv)\). Induction on the
 derivation proves right-ideal closure. For containment in \(A\), the top
@@ -2388,18 +2279,20 @@ satisfies every derivation rule. A source top clause makes
 \(B_x=\varnothing\); a reversed inclusion \(B_y\subseteq B_x\) gives
 \(W\setminus B_x\subseteq W\setminus B_y\); the negative product
 equations give both rules after taking complements. Induction proves the
-two inclusions for all words and names.\nobreak\hspace{.5em}\(\square\)
+two inclusions for all words and names.
+\end{proof}
 
-\Needspace{6\baselineskip}
-
-\textbf{Lemma 14.3 (compatible projections).} If \(\mathcal M^-(S)\) is
+\begin{lemma}[compatible projections]\label{lemma:compatible-projections}
+If \(\mathcal M^-(S)\) is
 nonempty, every \(A\in\mathcal M^+(S)\) has a compatible negative family
 \(Q\) with \(A_x\cup Q_x=W\) for every \(x\). Dually, if
 \(\mathcal M^+(S)\) is nonempty, every negative family has a compatible
 positive family. Consequently a covering pair exists exactly when both
 projection classes are nonempty.
+\end{lemma}
 
-\emph{Proof.} Choose a negative family \(B\) to witness consistency, and
+\begin{proof}
+Choose a negative family \(B\) to witness consistency, and
 put \(Q_x=W\setminus H_x\). Right-ideal closure makes \(Q_x\)
 prefix-closed, and \(H_x\subseteq A_x\) gives coverage. We verify that
 \(Q\in\mathcal M^-(S)\). The implication \(H_x\subseteq H_y\) for
@@ -2408,72 +2301,77 @@ If \(x=\bot\), containment in \(A_x=\varnothing\) gives
 \(H_x=\varnothing\) and \(Q_x=W\). If \(x=\top\), the seeds give
 \(H_x=W\) and \(Q_x=\varnothing\). At a product equation, the rules
 identify every nonempty \(H_x\) observation with its child observation.
-Also \(\epsilon\in B_x\) by the negative product equation, so Lemma 14.2
+Also \(\epsilon\in B_x\) by the negative product equation, so \Cref{lemma:forced-top}
 forbids \(\epsilon\in H_x\). Taking complements therefore gives
-
-\[Q_x=\{\epsilon\}\cup0Q_y\cup1Q_z.\]
+\[
+Q_x=\{\epsilon\}\cup0Q_y\cup1Q_z.
+\]
 
 This proves compatibility for one common family across all clauses. The
 chosen \(B\) need not equal \(Q\), and need not itself be compatible
 with \(A\). Applying the same argument to \(dS\), for which \(d(dS)=S\),
 proves the dual assertion. A covering pair plainly supplies both
 families; conversely choose any positive family and lift it using a
-negative one.\nobreak\hspace{.5em}\(\square\)
+negative one.
+\end{proof}
 
-By Lemma 14.1, each compatible pair gives a labelled valuation with
+By \Cref{lemma:observations}, each compatible pair gives a labelled valuation with
 exactly those \(P,Q\) observations. The equations and inclusions
 defining the two projection classes are exactly the constructor
-equations and the two order inclusions in (14.1). Thus this valuation
+equations and the two order inclusions in \eqref{eq:order}. Thus this valuation
 satisfies every clause of \(S\). In particular, the negative product
 root above prevents an exact product equation from being reconstructed
 as a top leaf. Conversely every labelled model projects to a compatible
 pair. We obtain
-
-\[\operatorname{Sat}(S)\quad\Longleftrightarrow\quad
-\operatorname{Sat}(S^+)\text{ and }\operatorname{Sat}(S^-). \tag{14.2}\]
+\begin{equation}\label{eq:compatibility}
+\operatorname{Sat}(S)\quad\Longleftrightarrow\quad
+\operatorname{Sat}(S^+)\text{ and }\operatorname{Sat}(S^-).
+\end{equation}
 
 More strongly, every positive model lifts if the negative system is
 satisfiable, and every negative model lifts if the positive system is
 satisfiable. These assertions quantify over all prefix-closed languages,
 including nonregular ones.
 
-\subsection{14.4 Decision, counterexamples and boundary of the
-result}\label{decision-counterexamples-and-boundary-of-the-result}
+\subsection{Decision, counterexamples and boundary of the result}\label{sec:decision-counterexamples-and-boundary-of-the-result}
 
-\Needspace{6\baselineskip}
-
-\textbf{Theorem 14.4.} Entailment of finite expressions over bottom,
+\begin{theorem}\label{theorem:explicit-top}
+Entailment of finite expressions over bottom,
 explicit top and one covariant binary product is decidable over
 arbitrary possibly infinite trees. There is an effective reduction using
-at most four entailment calls in the top-free domain of Theorem 1.1,
+at most four entailment calls in the top-free domain of \Cref{theorem:decidability},
 with no satisfiability promise.
+\end{theorem}
 
-\emph{Proof.} For query expressions \(a,b\), the exact equivalence is
-
-\[\begin{aligned}
+\begin{proof}
+For query expressions \(a,b\), the exact equivalence is
+\begin{equation}\label{eq:entailment}
+\begin{aligned}
 S\models a\le b\quad\Longleftrightarrow\quad
 &\neg\operatorname{Sat}(S^+)\ \lor\ \neg\operatorname{Sat}(S^-)\\
 &\lor\bigl((S^+\models a\le b)\land(S^-\models b\le a)\bigr).
-\end{aligned} \tag{14.3}\]
+\end{aligned}
+\end{equation}
 
-If either projection is inconsistent, (14.2) gives source inconsistency
+If either projection is inconsistent, \eqref{eq:compatibility} gives source inconsistency
 and vacuous entailment. Otherwise every labelled model has both
 projections, so the two projected entailments imply the source query by
-(14.1). Conversely, a positive countermodel lifts by Lemma 14.3 while
+\eqref{eq:order}. Conversely, a positive countermodel lifts by \Cref{lemma:compatible-projections} while
 preserving every \(P\) set, and a negative countermodel lifts dually
 while preserving every \(Q\) set. Either falsifies the source query. No
 gluing of two independently chosen countermodels is needed.
 
-Let \(E(C,s,t)\) be the total Boolean of Theorem 1.1. The fixed
+Let \(E(C,s,t)\) be the total Boolean of \Cref{theorem:decidability}. The fixed
 inequality \(\bot\times\bot\le\bot\) is false in every top-free
 valuation. Hence
-
-\[\operatorname{Unsat}(C)=E(C,\bot\times\bot,\bot)\]
-
-tests inconsistency. Evaluate the right side of (14.3) using these two
+\[
+\operatorname{Unsat}(C)=E(C,\bot\times\bot,\bot)
+\]
+tests inconsistency. Evaluate the right side of \eqref{eq:entailment} using these two
 inconsistency tests and the two projected query tests. The projected
-inputs are finite. Each call terminates by Theorem 1.1. The infinite
-family \(H\) occurs only in the correctness proof. \(\square\)
+inputs are finite. Each call terminates by \Cref{theorem:decidability}. The infinite
+family \(H\) occurs only in the correctness proof.
+\end{proof}
 
 For example, \(\top\le\top\times\top\) is false. The positive projection
 alone gives \(W\subseteq W\) and misses the failure, while the negative
@@ -2490,10 +2388,7 @@ arbitrary-tree decision and a language-level lifting theorem. A tight
 runtime bound, finite-tree transfer with explicit top and changes to the
 constructor signature require separate arguments.
 
-\Needspace{9\baselineskip}
-
-\section{15. Formalization and further
-questions}\label{formalization-and-further-questions}
+\section{Formalization and further questions}\label{sec:formalization-and-further-questions}
 
 The top-free decision procedure is implemented in Lean, together with a
 proof that its Boolean result is equivalent to the semantic entailment
@@ -2507,105 +2402,145 @@ saturation implementation computes the same least closed relations.
 Proved equivalences justify the optimized entry point.
 
 The finite-tree Boolean has a separate correctness theorem with the
-restricted valuation predicate of Theorem 1.2. Its executable cycle test
+restricted valuation predicate of \Cref{theorem:finite-tree-decidability}. Its executable cycle test
 supplies either the forced-loop obstruction or the acyclic word bound.
 Neither is an assumption left to the caller. The argument then uses the
 same normalization and arbitrary entailment implementation.
 
-The accompanying proof {[}\citeproc{ref-SubtailArtifact}{11}{]} checks
-Theorem 14.4 for trees labelled at every address, with each leaf label
-persisting at all extensions. Section 14.1 explains how to prune such a
+The accompanying proof~\cite{SubtailArtifact} checks
+\Cref{theorem:explicit-top} for trees labelled at every address, with each leaf label
+persisting at all extensions. Section~\ref{sec:totalized-observations-and-exact-representation} explains how to prune such a
 labelling to its actual domain. Lean proves the root-rule
 characterization, realizes covering pairs as trees and checks
 evaluation, projection, lifting and the four tests. It uses the same
 top-free decision procedure with proved shortcuts. The quantitative
-estimate (13.2) and the complexity reduction of Theorem 12.3 are
+estimate \eqref{eq:depth} and the complexity reduction of \Cref{theorem:hardness} are
 mathematical arguments. The finite-tree program needs only the existence
 of a uniform bound.
 
+\subsection{Checking the formal results}
+The three main declarations are linked in the following table. In each
+case the theorem identifies the result of the executable test with
+universal semantic entailment.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Tree domain & Lean module \\
+\midrule
+\Cref{theorem:decidability} & Arbitrary, without top &
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1/lean/Subtail/EntailmentDecision.lean#L78}{\texttt{EntailmentDecision}} \\
+\Cref{theorem:finite-tree-decidability} & Finite, without top &
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/4159c58bd3ff683d837d23b3eb4c18eef82e8d4d/lean/Subtail/FiniteTreeDecision.lean#L96}{\texttt{FiniteTreeDecision}} \\
+\Cref{theorem:explicit-top} & Arbitrary, with top &
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1/lean/Subtail/TLCA16.lean#L162}{\texttt{TLCA16}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With Lean 4.33.1, run the following commands in the \texttt{lean}
+directory to build the library, replay it in the kernel and check
+ten examples.
+\begin{verbatim}
+    lake build
+    lake env leanchecker Subtail
+    lake env lean Examples16.lean
+\end{verbatim}
+The
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/main/paper/lean-map.md}{declaration map}
+lists the supporting results and separates the arguments proved only
+in this paper. The three correctness proofs use propositional
+extensionality, quotient soundness and classical choice. The three
+Boolean tests do not depend on classical choice.
+
+\subsection{Open questions}
 Several questions remain. The finite query construction is large, and
 the qualitative argument does not give a tight complexity classification
 or a practical worst-case algorithm. Proved finite saturation and sound
 early certificates improve evaluation, but do not eliminate all
 expensive cases. The artifact also implements the extraction in
-Proposition 12.2 and provides a checked finite-graph certificate
+\Cref{proposition:regular} and provides a checked finite-graph certificate
 interface; the producer and its input handling remain separate from the
 Lean decision theorems. For finite-tree answers, graph finiteness is
 checked separately at the variable roots. Other constructor arities,
 competing labels, and contravariant arguments likewise require separate
 semantic transfers.
 
-The PSPACE lower bound leaves membership in PSPACE for the full
-bottom/product problem unresolved.
+It remains open here whether the full bottom/product problem belongs to PSPACE.
 
-\newpage
+\section*{Acknowledgements}
+The starting approach goes back to Pawe{\l} Urzyczyn in 2003.
+Fritz Henglein, Jakob Rehof and Marcus Henglein contributed to this
+research. Kernel provided support. The
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/main/paper/credits.md}{project credits}
+record the contributions of Fable and Astra, including Astra's work
+on the original manuscript.
 
-\section{References}\label{references}
-
-\protect\phantomsection\label{refs}
-\begin{CSLReferences}{1}{1}
-\bibitem[\citeproctext]{ref-TLCA16}
-{[}1{]} J. Rehof. {TLCA} list of open problems, problem 16: Subtype
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{TLCA16}
+J. Rehof. {TLCA} list of open problems, problem 16: Subtype
 entailment. 1996. Updated 4 February 2014.
 \url{https://tlca.di.unito.it/opltlca/problem16.pdf}.
 
-\bibitem[\citeproctext]{ref-HR97}
-{[}2{]} F. Henglein and J. Rehof. The complexity of subtype entailment
+\bibitem{HR97}
+F. Henglein and J. Rehof. The complexity of subtype entailment
 for simple types. \emph{Proceedings of the 12th annual IEEE symposium on
 logic in computer science (LICS)}, pp. 352--361, 1997.
 \url{https://doi.org/10.1109/LICS.1997.614961}.
 
-\bibitem[\citeproctext]{ref-HR98}
-{[}3{]} F. Henglein and J. Rehof. Constraint automata and the complexity
+\bibitem{HR98}
+F. Henglein and J. Rehof. Constraint automata and the complexity
 of recursive subtype entailment. \emph{Automata, languages and
 programming (ICALP)}, 1443, pp. 616--627, 1998.
 \url{https://doi.org/10.1007/BFb0055089}.
 
-\bibitem[\citeproctext]{ref-NP03}
-{[}4{]} J. Niehren and T. Priesnitz. Non-structural subtype entailment
+\bibitem{NP03}
+J. Niehren and T. Priesnitz. Non-structural subtype entailment
 in automata theory. \emph{Information and Computation}, 186(2), pp.
 319--354, 2003. \url{https://doi.org/10.1016/S0890-5401(03)00140-8}.
 
-\bibitem[\citeproctext]{ref-NP99}
-{[}5{]} J. Niehren and T. Priesnitz. Entailment of non-structural
+\bibitem{NP99}
+J. Niehren and T. Priesnitz. Entailment of non-structural
 subtype constraints. \emph{Asian computing science conference (ASIAN)},
 1742, pp. 251--265, 1999.
 \url{https://doi.org/10.1007/3-540-46674-6_22}.
 
-\bibitem[\citeproctext]{ref-Memo26}
-{[}6{]} Subtype entailment over bottom and product: A self-contained
+\bibitem{Memo26}
+Subtype entailment over bottom and product: A self-contained
 characterization, a corrected reachability lemma, and the
 border-avoidance problem in occurrence form. 2026. Unpublished memo for
 Fritz Henglein, 31 August 2026.
 
-\bibitem[\citeproctext]{ref-KMP77}
-{[}7{]} D. E. Knuth, J. H. Morris Jr., and V. R. Pratt. Fast pattern
+\bibitem{KMP77}
+D. E. Knuth, J. H. Morris Jr., and V. R. Pratt. Fast pattern
 matching in strings. \emph{SIAM Journal on Computing}, 6(2), pp.
 323--350, 1977. \url{https://doi.org/10.1137/0206024}.
 
-\bibitem[\citeproctext]{ref-SANPT06}
-{[}8{]} Z. Su, A. Aiken, J. Niehren, T. Priesnitz, and R. Treinen. The
+\bibitem{SANPT06}
+Z. Su, A. Aiken, J. Niehren, T. Priesnitz, and R. Treinen. The
 first-order theory of subtype constraints. \emph{ACM Transactions on
 Programming Languages and Systems}, 2006. Author-hosted journal
 manuscript; publication year follows the authors' publication record.
 \url{https://www.ps.uni-saarland.de/Publications/details/fot:04.html}.
 
-\bibitem[\citeproctext]{ref-BPR19}
-{[}9{]} F. Breuvart, V. Penelle, and J. Rehof. New results on the
+\bibitem{BPR19}
+F. Breuvart, V. Penelle, and J. Rehof. New results on the
 non-structural subtype entailment problem. 2019. Research presentation
 slides.
 \url{https://lipn.univ-paris13.fr/~breuvart/articles/NSSA_journee.pdf}.
 
-\bibitem[\citeproctext]{ref-Schubert21}
-{[}10{]} A. Schubert. On non-structural subtype entailment. 2021.
+\bibitem{Schubert21}
+A. Schubert. On non-structural subtype entailment. 2021.
 Withdrawn 20 December 2021; error in Lemma 5.5.
 \url{https://doi.org/10.48550/arXiv.2109.02458}.
 
-\bibitem[\citeproctext]{ref-SubtailArtifact}
-{[}11{]} Deciding subtype entailment for bottom, top and binary product:
+\bibitem{SubtailArtifact}
+Deciding subtype entailment for bottom, top and binary product:
 Lean proofs and examples. 2026.
 \url{https://github.com/mhenglein/TLCA-16-subtype-entailment}.
-
-\end{CSLReferences}
+\end{thebibliography}
+\endgroup
 
 \end{document}

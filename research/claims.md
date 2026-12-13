@@ -1421,7 +1421,7 @@ The later [executable bridge](../lean/Subtail/FiniteTreeDecision.lean),
 classifier gap. The CLI now uses the Lean naming construction and decision;
 the separate Python growth implementation is diagnostic only.
 
-The [paper's Theorem 1.2 and Section 13](../output/pdf/subtail-paper.pdf#page=27)
+The [paper's Theorem 1.2 and Section 13](../output/pdf/subtail-paper.pdf#page=25)
 now present the full ordinary argument. The [declaration map](../paper/lean-map.md)
 preserves both proof revisions, and the [revision readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-paper-readback.md)
 records the checked correspondence and example. The [finite literature review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/finite-tree-comparison-2026-09-20.md)
@@ -1509,7 +1509,7 @@ edges, empty words and logspace output are included in the proof.
 
 **Evidence.** [Ordinary reduction and preserved failed repairs](../notes/2026-09-20-hr-topfree-transfer-70.md),
 [primary-source and independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
-[paper Theorem 12.3](../output/pdf/subtail-paper.pdf#page=25),
+[paper Theorem 12.3](../output/pdf/subtail-paper.pdf#page=23),
 [E063 corpus](../results/hr-topfree-transfer-70.json),
 [combined integration and fresh checks](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-hardness-top-integration.md).
 Henglein–Rehof 1998 Section 4 supplies the PSPACE-hard CLOSED-UNIV source
@@ -1558,7 +1558,7 @@ its 29 explicit declarations receive build, kernel and dependency audits.
 
 **Evidence.** [Full ordinary construction](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-explicit-top-dual-projection.md),
 [independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
-[paper Section 14](../output/pdf/subtail-paper.pdf#page=29),
+[paper Section 14](../output/pdf/subtail-paper.pdf#page=28),
 [selective Lean core](../lean/Subtail/ExplicitTopDualProjection.lean),
 [continuing audit](../scripts/check_explicit_top.py),
 [E064 finite corpus](../results/explicit-top-dual-projection.json),

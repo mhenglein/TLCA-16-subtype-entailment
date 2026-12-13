@@ -1,6 +1,6 @@
 # Results and open questions
 
-[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) has a positive answer for one covariant binary constructor. The [Lean theorem](../lean/Subtail/TLCA16.lean) and [paper](../output/pdf/subtail-paper.pdf#page=29) cover arbitrary labelled trees, including infinite nonregular trees.
+[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) has a positive answer for one covariant binary constructor. The [Lean theorem](../lean/Subtail/TLCA16.lean) and [paper](../output/pdf/subtail-paper.pdf#page=28) cover arbitrary labelled trees, including infinite nonregular trees.
 
 | Result | Scope |
 |---|---|

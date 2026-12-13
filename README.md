@@ -1,8 +1,8 @@
 # TLCA 16 · Subtype entailment
 
-[Read the paper (PDF)](output/pdf/subtail-paper.pdf) · [LaTeX source](output/pdf/subtail-paper.tex) · [Lean theorem](lean/Subtail/TLCA16.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem16.pdf)
+[Read the paper (PDF)](output/pdf/subtail-paper.pdf) · [LaTeX source](output/pdf/subtail-paper.tex) · [Source ZIP](output/pdf/subtail-paper-source.zip) · [Lean theorem](lean/Subtail/TLCA16.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem16.pdf)
 
-**Can we decide whether a finite set of subtype inequalities implies another inequality? Yes**, for bottom, top and one covariant binary product. Variables may denote arbitrary trees, including infinite trees with infinitely many distinct subtrees.
+**Can we decide whether a finite set of subtype inequalities implies another inequality?** Yes, for bottom, top and one covariant binary product. Variables may denote arbitrary trees, including infinite trees with infinitely many distinct subtrees.
 
 The decision procedure reduces the case with top to at most four tests without top. For the latter, it replaces the search for a separating address of unknown length with two finite tests. Lean checks the result against the tree semantics.
 
@@ -30,7 +30,7 @@ The last command prints `true`, `false`, `false`, `true`. The last two answers a
 
 | Goal | Where to start |
 |---|---|
-| Read the argument | [Paper guide](paper/README.md) · [Proof outline](paper/dependency-map.md) · [Statement review](paper/review.md) |
+| Read the argument | [Read or build the paper](paper/README.md#reproduce-the-paper) · [Proof outline](paper/dependency-map.md) · [Statement review](paper/review.md) |
 | Inspect the formal proof | [Verification guide](lean/README.md) · [Paper-to-Lean map](paper/lean-map.md) |
 | Try a query | [Examples and JSON solver](examples/README.md) · [Ten Lean examples](lean/Examples16.lean) |
 | Explore further work | [Results and open questions](research/status.md) · [Optional fixed-point solver](notes/README.md) |

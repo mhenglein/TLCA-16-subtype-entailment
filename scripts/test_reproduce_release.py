@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 from check_research_submissions import compare
 from reproduce_release import native_case_ids, native_receipt, paper_artifacts, receipt_status
@@ -103,8 +104,25 @@ class PaperManifestTests(unittest.TestCase):
             data = {"canonical_source": "output/pdf/subtail-paper.tex", "tools": {"tectonic": "tectonic 0.17.0"},
                     "sources": sources, "source_files_match_render_revision": True,
                     "repository_revision_at_render": revision, "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest()}
+            package = pdf.with_name("subtail-paper-source.zip")
+            with ZipFile(package, "w") as bundle:
+                for name in ("output/pdf/subtail-paper.tex", "paper/references.bib"):
+                    bundle.write(root / name, Path(name).name)
+            data["package_sha256"] = hashlib.sha256(package.read_bytes()).hexdigest()
             manifest.write_text(json.dumps(data))
-            self.assertEqual(len(paper_artifacts(root)), 2)
+            self.assertEqual(len(paper_artifacts(root)), 3)
+            original = package.read_bytes()
+            with ZipFile(package, "w") as bundle:
+                bundle.writestr("subtail-paper.tex", "unpublished draft")
+            with self.assertRaisesRegex(ValueError, "Source package"):
+                paper_artifacts(root)
+            data["package_sha256"] = hashlib.sha256(package.read_bytes()).hexdigest()
+            manifest.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "Source package differs"):
+                paper_artifacts(root)
+            package.write_bytes(original)
+            data["package_sha256"] = hashlib.sha256(original).hexdigest()
+            manifest.write_text(json.dumps(data))
             pdf.write_bytes(b"wrong PDF")
             with self.assertRaisesRegex(ValueError, "PDF"):
                 paper_artifacts(root)

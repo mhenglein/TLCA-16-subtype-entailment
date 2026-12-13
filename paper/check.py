@@ -158,19 +158,35 @@ def check_latex(data):
     source = source_path.read_text()
     if source.count(r"\begin{document}") != 1 or source.count(r"\end{document}") != 1:
         raise ValueError("Canonical LaTeX source must contain one document environment")
-    if source.count(r"\begin{CSLReferences}") != 1 or source.count(r"\end{CSLReferences}") != 1:
+    if source.count(r"\begin{thebibliography}") != 1 or source.count(r"\end{thebibliography}") != 1:
         raise ValueError("Canonical LaTeX source must contain one bibliography")
-    for entry in data["entries"] + data.get("ordinary_results", []):
-        declaration = r"\\textbf\{" + re.escape(entry["id"]) + r"(?:[.(]|\s)"
-        if len(re.findall(declaration, source)) != 1:
-            raise ValueError(f"Expected one stated paper result: {entry['id']}")
+
+    # The paper shares one result counter within each numbered section.
+    labels = re.findall(r"\\label\{([^}]+)\}", source)
+    if len(labels) != len(set(labels)):
+        raise ValueError("Duplicate LaTeX label")
+    for target in re.findall(r"\\(?:ref|eqref|Cref)\{([^}]+)\}", source):
+        if target not in labels:
+            raise ValueError("Missing LaTeX label: " + target)
+    results = []
+    for section, body in enumerate(re.split(r"\\section\{", source)[1:], 1):
+        items = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", body)
+        for number, kind in enumerate(items, 1):
+            results.append(f"{kind.title()} {section}.{number}")
+    mapped = [entry["id"] for entry in data["entries"] + data.get("ordinary_results", [])]
+    if sorted(results) != sorted(mapped):
+        raise ValueError(f"Results differ from the declaration map: {set(results) ^ set(mapped)}")
 
     bibliography = (PAPER / "references.bib").read_text()
     keys = re.findall(r"@[A-Za-z]+\{([^,]+),", bibliography)
     if len(keys) != len(set(keys)):
         raise ValueError("Duplicate bibliography key")
-    cited = set(re.findall(r"\\citeproc\{ref-([A-Za-z][A-Za-z0-9]+)\}", source))
-    bibitems = set(re.findall(r"\\bibitem\[[^]]*\]\{ref-([A-Za-z][A-Za-z0-9]+)\}", source))
+    cited = {key.strip() for group in re.findall(r"\\cite(?:\[[^]]*\])?\{([^}]+)\}", source)
+             for key in group.split(",")}
+    entries = re.findall(r"\\bibitem\{([^}]+)\}", source)
+    bibitems = set(entries)
+    if len(bibitems) != len(entries):
+        raise ValueError("Duplicate LaTeX bibliography entry")
     expected = set(keys)
     if cited != expected or bibitems != expected:
         raise ValueError(
