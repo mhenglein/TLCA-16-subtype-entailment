@@ -311,6 +311,8 @@ retire a branch other live work depends on without coordinating that dependency.
 If archive/deletion tools or permissions are unavailable, keep the branch and
 record the pending action; never claim a tag or deletion that did not occur.
 
+Branch from current `origin/main` rather than stacking new branches on top of another unmerged worker branch. Keep branches short and flat: integrate small verified increments onto `main` frequently, or keep pushing consecutive steps of a speculative route to the same branch. If more than 5 unmerged worker branches accumulate, integrate and retire ready branches before opening new ones.
+
 Immediately after integrating a worker branch into `main` and verifying its
 HEAD is merged, delete the remote branch (`git push origin --delete <branch>`,
 or let GitHub auto-delete it on PR merge) and retire any superseded
