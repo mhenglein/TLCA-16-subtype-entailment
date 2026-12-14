@@ -1763,6 +1763,15 @@ with a cut injection gives a terminal witness of length at most 2^O(n⁴)
 whenever one exists. The [binary tiling reader](https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/app-hardness.tex#L345-L369)
 transfers through pruning and [C030](#c030).
 
+**Disconnected query variables.** If the normalized premise graph puts
+the two query variables in different components, all reachable flags
+vanish. Arbitrary and regular entailment, terminal witness existence and
+infinitely extendable witness existence are PSPACE-complete in this subclass. [The counter construction](../notes/2026-12-14-space-70.md#when-the-two-query-variables-are-disconnected)
+forces a unique possible separator of length p·2^p with 8p+4 controls
+and 24p+2 premises. The worst shortest length here is exponential in
+the number of controls, even with linearly many premises. The general
+minimum-length exponent remains open.
+
 **Limits.** [Complexity70](../lean/Subtail/Complexity70.lean) checks
 `terminal_denial`, `terminal_borders`, `StopTable.hole_iff_witness` and
 `StopTable.reduction`, including the actual generated bottom/product

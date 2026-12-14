@@ -1,4 +1,36 @@
 {
+  "counters": [
+    {
+      "clauses": 26,
+      "controls": 12,
+      "length": 2,
+      "width": 1
+    },
+    {
+      "clauses": 50,
+      "controls": 20,
+      "length": 8,
+      "width": 2
+    },
+    {
+      "clauses": 74,
+      "controls": 28,
+      "length": 24,
+      "width": 3
+    },
+    {
+      "clauses": 98,
+      "controls": 36,
+      "length": 64,
+      "width": 4
+    },
+    {
+      "clauses": 122,
+      "controls": 44,
+      "length": 160,
+      "width": 5
+    }
+  ],
   "hierarchy": {
     "comparisons_lifted": 350056,
     "inputs": 8987,
@@ -22,6 +54,11 @@
   },
   "scope": "Finite checks only. No inference from bounded absence of witnesses.",
   "seed_per_random_suite": 20261214,
+  "separated": {
+    "automata": 260,
+    "markers": 3900,
+    "missing": 1356
+  },
   "stopping": {
     "canonical_checks": 90,
     "holes": 95,

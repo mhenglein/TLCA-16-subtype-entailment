@@ -442,6 +442,119 @@ def check_packets():
     return stats
 
 
+def separated(start, failure, edges, root, lower):
+    """Compile two disjoint systems. None denotes epsilon or a bottom child."""
+    ids = {}
+    def name(q):
+        return ids.setdefault(q, len(ids))
+
+    z, bot = name("free"), name("bottom")
+    constraints = [BottomDenial(name(failure)), BottomDenial(bot)]
+    for p, bit, r in edges:
+        if bit is None:
+            constraints.append(VariableLeq(name(p), name(r)))
+        elif bit == 0:
+            constraints.append(ProductUpper(name(p), name(r), z))
+        else:
+            assert bit == 1
+            constraints.append(ProductUpper(name(p), z, name(r)))
+    for q, left, right in lower:
+        constraints.append(ProductLower(bot if left is None else name(left),
+                                        bot if right is None else name(right), name(q)))
+    return NormalizedSystem(constraints), name(start), name(root)
+
+
+def counter_query(width):
+    edges, lower = [], []
+    fail, stop = "fail", "stop"
+    for i in range(width):
+        for carry in (0, 1):
+            ref = ("ref", i, carry)
+            if i+1 == width:
+                lower.append((ref, ("ref", 0, 1), None if carry else ("ref", 0, 1)))
+            else:
+                lower.append((ref, ("ref", i+1, 0), ("ref", i+1, carry)))
+            for first in (0, 1):
+                src = ("scan", i, carry, first)
+                for bit in (0, 1):
+                    dst = ("scan", i+1, bit & carry, first)
+                    if i+1 == width:
+                        dst = stop if bit & carry else ("scan", 0, 1, 0)
+                    edges.append((src, bit, dst))
+                    if first and bit:
+                        edges.append((src, bit, fail))
+                    edges.append((src, bit, ("skip", bit ^ carry, width-1)))
+    for bit in (0, 1):
+        edges.append((stop, bit, fail))
+        edges.append((("skip", bit, 0), 1-bit, fail))
+        for j in range(1, width):
+            for letter in (0, 1):
+                edges.append((("skip", bit, j), letter, ("skip", bit, j-1)))
+    return separated(("scan", 0, 1, 1), fail, edges, ("ref", 0, 1), lower)
+
+
+def check_counter():
+    stats = []
+    for p in range(1, 6):
+        word = "".join(f"{i:0{p}b}"[::-1] for i in range(2**p))
+        query = counter_query(p)
+        system = query[0]
+        summary = build_summary_bridge(*query).instance
+        assert not summary.flags
+        # Check the entire safe tree, including wrong bits and both
+        # possible extensions at the last cut. No search cap here.
+        q = summary.start
+        for j in range(len(word)+1):
+            assert q not in summary.bad
+            assert (q in summary.final) == (j == len(word))
+            for bit, r in enumerate(summary.delta[q]):
+                assert (r not in summary.bad) == (word[j:j+1] == str(bit))
+            if j < len(word):
+                q = summary.delta[q][int(word[j])]
+        assert witness(terminal_restriction(summary), word)
+        if p <= 3:
+            assert canonical_countermodel(*query, word).status == "YES"
+            assert canonical_countermodel(*query, word[:-1]).status == "REJECTED_PATH"
+        stats.append({"width": p, "controls": len(system.states),
+                      "clauses": len(system.constraints), "length": len(word)})
+    return stats
+
+
+def check_separated_reduction():
+    stats = Counter()
+    for k in (1, 2):
+        subsets = [frozenset(q for q in range(k) if mask >> q & 1)
+                   for mask in range(2**k)]
+        for edges in itertools.product(subsets, repeat=2*k):
+            # Every state of the source NFA accepts. The extra parser
+            # forbids an extension immediately after the first marker.
+            checks = [("start", None, 0), ("start", None, "even"),
+                      ("even", 0, "odd"), ("even", 1, "stop")]
+            for b in (0, 1):
+                checks.extend([("stop", b, "fail"), ("odd", b, "even")])
+            for q in range(k):
+                checks.extend([(q, 0, ("next", q)), (q, 1, "fail")])
+                for b in (0, 1):
+                    checks.extend((("next", q), b, r) for r in edges[2*q+b])
+            query = separated("start", "fail", checks, "y",
+                              [("y", "d", None), ("d", "y", "y")])
+            inst = build_summary_bridge(*query).instance
+            term = terminal_restriction(inst)
+            assert not inst.flags
+            stats["automata"] += 1
+            for v in words("01", 3):
+                reached = {0}
+                for bit in v:
+                    reached = {r for q in reached for r in edges[2*q+int(bit)]}
+                w = "".join("0"+b for b in v) + "1"
+                assert witness(inst, w) == witness(term, w) == (not reached)
+                assert not witness(inst, w[:-1])
+                assert all(not witness(inst, w+b) for b in "01")
+                stats["markers"] += 1
+                stats["missing"] += int(not reached)
+    return stats
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -456,6 +569,8 @@ def main():
         "stopping": check_stopping(Random(SEED)),
         "periodic_verifier": check_periods(Random(SEED)),
         "unary": check_unary(),
+        "counters": check_counter(),
+        "separated": check_separated_reduction(),
         "scope": "Finite checks only. No inference from bounded absence of witnesses.",
     }
     data = json.dumps(result, indent=2, sort_keys=True) + "\n"

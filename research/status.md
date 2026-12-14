@@ -31,7 +31,7 @@ The [equality proof](../notes/2026-12-13-equality.md) shows why point queries al
 | [66](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/66) | Can the raw six-variable case finish under the same 20-second limit? |
 | [67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67) | Exercise successful depth-two terminal promotion automatically and through full expressions. A synthetic promotion test alone is insufficient. |
 | [68](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) | Construct the remaining certificate data and verify the Python extractor, finite-tree case and JSON boundary. |
-| [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Can the terminal address bound of 2^O(n⁴) be improved in the number n of normalized controls? Can its shortening proof be checked in Lean? |
+| [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Can the $2^{O(n^4)}$ terminal address bound be reduced to $2^{O(n)}$ in normalized controls, matching [the counter family](../notes/2026-12-14-space-70.md#exponentially-long-unique-separator)? |
 | [72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | Handle multiple constructor labels. Separately, is entailment decidable with bottom and one function constructor? C091 rules out one additive encoding. The [external signed theorem](https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/app-general.tex#L11-L42) includes top. |
 | [73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73) | Check budget preservation in Lean for the direct terminal realization (C030). |
 

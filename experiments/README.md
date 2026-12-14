@@ -1645,6 +1645,12 @@ and [C094](../research/claims.md#c094).
   through length 2^k, plus four cycle families through their first
   missing marker. The canonical checker validates address semantics.
   The finite-height proof is separate.
+* `separated` checks 3,900 markers from the 260 all-accepting binary
+  NFAs without epsilon edges on 1–2 states, with start 0 and source
+  words through length 3. `counters` checks the entire safe path and
+  every one-bit deviation for widths 1–5 using the summary bridge,
+  with separate canonical checks of the final word and its predecessor
+  for widths 1–3.
 
 These tests do not run the tiling reduction end to end, replay
 external Lean files or prove the complexity or asymptotic bounds.
