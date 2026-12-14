@@ -1,6 +1,6 @@
 # Claims ledger
 
-Index updated: 2026-12-13. Original C001-C020 review: 2026-09-04.
+Index updated: 2026-12-14. Original C001-C020 review: 2026-09-04.
 Later claims retain the evidence and review scope of their linked records.
 
 This ledger gives stable IDs for claims about Problem 1.7 and its BorderAvoid
@@ -20,6 +20,10 @@ expression compiler and tree semantics. The [optional fixed-point proof](../note
 checks exact local dominance, a common legal extension and agreement on
 terminal promotion at every finite depth. It gives no new bound on the
 complexity of the full decision.
+
+[C092](#c092)–[C094](#c094) give the input complexity by signature,
+domain and summary branch. The class bounds are written proofs with
+independent review and selected Lean-checked steps.
 
 ## Evidence labels
 
@@ -1581,6 +1585,7 @@ observation address, not necessarily an actual node in both source domains.
 The corpus's 217 systems without two bounded witnesses remain UNKNOWN.
 Finite/regular explicit-top theorems, additional constructors, other variance,
 tight complexity and publication priority require separate arguments.
+See [C092](#c092) for the later classification and its external source.
 
 <a id="c089"></a>
 
@@ -1680,6 +1685,91 @@ word search. There is no new Lean proof or general guarded-closure solver.
 The [scoped investigation](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/74)
 establishes this obstruction. [Issue 72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72)
 tracks the general function-only question alongside the separate problem of multiple constructor labels.
+
+<a id="c092"></a>
+
+### C092 — Exact input complexity over infinite trees
+
+**Statement.** Entailment of one inequality from a finite conjunction of
+inequalities of finite expressions over bottom and one covariant binary
+product is coNEXPTIME-complete over arbitrary trees and over regular trees,
+under polynomial-time many-one reductions. This holds already for
+satisfiable normalized premises and a variable query. The two domains
+give identical answers. With explicit top, the same class holds in each
+of the arbitrary, regular and finite domains by the external theorems below.
+Inconsistent premises entail every query.
+
+**Status.** `WRITTEN PROOF + INDEPENDENT REVIEW` with selective `LEAN`
+dependencies. [Proof and input model](../notes/2026-12-14-space-70.md).
+[Henglein et al., Upper bound and Lower bound](https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/complexity.tex#L4-L33)
+supply the explicit-top result. Bounding variables by the forced all-product
+tree embeds the bottom/product problem into that signature in the infinite
+domains. Conversely [C088](#c088) with disjoint variables and a product
+query gives a single many-one reduction. [C084](#c084) transfers failures
+to regular trees. [C094](#c094) gives the direct address proof and hardness
+on the terminal branch.
+
+**Limits.** The classification concerns bit complexity of the problem.
+It gives no speed guarantee for the existing compiler. The fixed-instance
+[probe bound](../notes/2026-12-13-equality.md) is a different cost model.
+General PSPACE membership is equivalent to PSPACE = NEXPTIME and remains
+open. No external proof has been imported or replayed here. No priority
+claim or new function-type decision is made.
+
+<a id="c093"></a>
+
+### C093 — Finite-tree complexity and shortest addresses without top
+
+**Statement.** For finite trees with bottom and one covariant binary
+product, entailment of finite expressions is coNP-complete under polynomial-time
+many-one reductions, already hard for finitely satisfiable normalized
+premises. For normalized inputs on n controls the largest minimum
+separating-address length among failing queries has natural logarithm
+asymptotic to $\sqrt{n\log n}$.
+
+**Status.** [Written proof with independent review](../notes/2026-12-14-finite-70.md).
+[C085](#c085) eliminates consuming cycles and bounds possible target cuts.
+The [optional Lean module](../lean/Subtail/Complexity70.lean) proves
+`finite_expr_counterexample` with a literal length below n + 2^(n²+2n)
+and a periodic description except for a short stem and the last bit in
+the long case. `Unary.satisfiable`, `Unary.missing` and `Unary.reduction`
+check the finite-model construction and the equivalence with universality
+of a unary NFA on k states, using k+4 controls.
+
+**Limits.** The bit-cost verifier, source hardness and sharper asymptotics
+via Landau's function are ordinary proofs. [E068](../experiments/README.md#e068)
+is finite evidence. A finite bottom/product PSPACE lower bound would imply
+PSPACE = coNP. Adding a top leaf changes the domain and gives [C092](#c092).
+
+<a id="c094"></a>
+
+### C094 — Complexity of the two summary branches
+
+**Statement.** Given the original bottom/product input, existence of an
+infinitely extendable summary witness is PSPACE-complete. Existence of a
+witness of the terminalized summary is NEXPTIME-complete. Existence of a
+witness for explicit terminal-final binary flagged instances is also
+NEXPTIME-complete. All use polynomial-time many-one reductions. These
+are existence problems, complementary in polarity to entailment. The
+two branches of [C031](#c031) can both succeed.
+
+**Status.** [Written proof and cost analysis](../notes/2026-12-14-space-70.md#input-and-summary)
+with independent review. On n normalized controls use N = 4^n. A canonical
+safe cycle and the last mismatch with its periodic tail give witness length
+at most 2N²+3N in the first branch. Hardness uses the full cone in [C087](#c087).
+At a terminal witness each suffix has at most n borders, counting empty
+and full. Applying the block hierarchy and shared trie of Henglein et al.
+with a cut injection gives a terminal witness of length at most 2^O(n⁴)
+whenever one exists. The [binary tiling reader](https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/app-hardness.tex#L345-L369)
+transfers through pruning and [C030](#c030).
+
+**Limits.** [Complexity70](../lean/Subtail/Complexity70.lean) checks
+`terminal_denial`, `terminal_borders`, `StopTable.hole_iff_witness` and
+`StopTable.reduction`, including the actual generated bottom/product
+constraints. The external table identification, complexity theorems
+and word shortening remain ordinary arguments. [E068](../experiments/README.md#e068)
+checks preservation on finite examples. No assertion is made for the
+general nonterminal, nonabsorbing flagged problem.
 
 ## Explicitly unestablished
 

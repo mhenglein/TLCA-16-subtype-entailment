@@ -8,7 +8,7 @@ The decision procedure reduces the case with top to at most four tests without t
 
 Jakob Rehof posed the problem in 1996. The starting approach dates to Paweł Urzyczyn in 2003. [Sources and credits](paper/credits.md) describe the contributions of Fritz Henglein, Jakob Rehof, Marcus Henglein and others.
 
-The exact complexity and the case of function types remain [open here](research/status.md#remaining-work). The [PSPACE lower bound](research/claims.md#c087) covers arbitrary and regular bottom/product trees.
+[Entailment is coNEXPTIME-complete](notes/2026-12-14-space-70.md) for arbitrary and regular trees, with or without top. For finite trees it is [coNP-complete without top](notes/2026-12-14-finite-70.md) and coNEXPTIME-complete with top. The complexity results are written proofs with selected Lean checks. [Open questions](research/status.md#remaining-work) include function types without top.
 
 ## Why infinite trees matter
 

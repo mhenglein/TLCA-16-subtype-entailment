@@ -1,0 +1,37 @@
+{
+  "hierarchy": {
+    "comparisons_lifted": 350056,
+    "inputs": 8987,
+    "levels": 24540,
+    "strict_shortenings": 3382
+  },
+  "live_policy": {
+    "bounded_positive_words": 2695,
+    "certificates": 4938,
+    "instances": 220
+  },
+  "packet_comparisons": {
+    "packet_pairs": 3481,
+    "valid": 26
+  },
+  "periodic_verifier": {
+    "accepted": 322,
+    "earlier_danger_only": 342,
+    "large_checks": 3,
+    "literal_checks": 1600
+  },
+  "scope": "Finite checks only. No inference from bounded absence of witnesses.",
+  "seed_per_random_suite": 20261214,
+  "stopping": {
+    "canonical_checks": 90,
+    "holes": 95,
+    "tables": 72,
+    "words": 4536
+  },
+  "unary": {
+    "automata": 68,
+    "cycle_marker_checks": 278,
+    "marker_checks": 332,
+    "missing": 187
+  }
+}

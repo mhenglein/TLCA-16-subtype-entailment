@@ -8,10 +8,12 @@
 | [C081](claims.md#c081) and [C085](claims.md#c085) | Bottom and product, with separate arbitrary-tree and finite-tree decisions. |
 | [C084](claims.md#c084) | Lean checks supplied certificates. A separate [producer](../lean/README.md#produce-a-countermodel) constructs a graph and separating word for failed bottom/product queries. |
 | [C086](claims.md#c086) | Terminal witness bound. The earlier concrete compiler estimate remains refuted. |
-| [C087](claims.md#c087) | PSPACE hardness for arbitrary and regular bottom/product trees. The paper gives the reduction. |
+| [C087](claims.md#c087) | The paper's PSPACE lower bound covers arbitrary and regular bottom/product trees. |
+| [C092](claims.md#c092) and [C094](claims.md#c094) | [Entailment is coNEXPTIME-complete](../notes/2026-12-14-space-70.md) over arbitrary and regular trees with or without top. Existence of an infinitely extendable witness is PSPACE-complete. The terminal branch is NEXPTIME-complete. |
+| [C093](claims.md#c093) | [Finite bottom/product entailment is coNP-complete](../notes/2026-12-14-finite-70.md). With explicit top the finite case is coNEXPTIME-complete. |
 | [C089](claims.md#c089), [C090](claims.md#c090) and [C091](claims.md#c091) | Fixed arity, graph preimages and an obstruction for function types. These have separate hypotheses. |
 
-A resource limit leaves a computation unresolved.
+The complexity classes use polynomial-time many-one reductions on the full input. These are written proofs with independent review. [Henglein et al.](https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/complexity.tex#L4-L33) give the explicit-top theorems. The [optional Lean module](../lean/Subtail/Complexity70.lean) checks the terminal border bound, stopping-table reduction, finite short description and unary reduction. A resource limit leaves a computation unresolved.
 
 ## Fixed-point solver
 
@@ -29,8 +31,8 @@ The [equality proof](../notes/2026-12-13-equality.md) shows why point queries al
 | [66](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/66) | Can the raw six-variable case finish under the same 20-second limit? |
 | [67](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/67) | Exercise successful depth-two terminal promotion automatically and through full expressions. A synthetic promotion test alone is insufficient. |
 | [68](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68) | Construct the remaining certificate data and verify the Python extractor, finite-tree case and JSON boundary. |
-| [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Determine the full input complexity and sharpen the separate lower bound for finite trees. |
-| [72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | Handle multiple constructor labels. Separately, is entailment decidable with bottom and one function constructor? C091 rules out one additive encoding. |
+| [70](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70) | Can the terminal address bound of 2^O(n⁴) be improved in the number n of normalized controls? Can its shortening proof be checked in Lean? |
+| [72](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72) | Handle multiple constructor labels. Separately, is entailment decidable with bottom and one function constructor? C091 rules out one additive encoding. The [external signed theorem](https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/app-general.tex#L11-L42) includes top. |
 | [73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73) | Check budget preservation in Lean for the direct terminal realization (C030). |
 
 [Publication and branch review](../notes/2026-12-13-publication.md) · [Experiment records](../experiments/README.md) · [Earlier work](archive.md)

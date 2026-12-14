@@ -1612,6 +1612,44 @@ receipt fields, including embedded source hashes, against preserved author
 receipts. Only recorded platform/Python/timing metadata is ignored. Fresh
 outputs go to `tmp/`; the historical receipts are not overwritten.
 
+<a id="e068"></a>
+
+### E068 — Witness shortening and complexity reductions
+
+Run `python3 -B experiments/check_space_70.py --check` from the root
+with Python 3.9+ to compare the [receipt](../results/space-70.json)
+byte for byte. Omit `--check` to print the JSON. Each random suite
+starts with seed 20261214. The [driver](check_space_70.py) tests
+[C092](../research/claims.md#c092), [C093](../research/claims.md#c093)
+and [C094](../research/claims.md#c094).
+
+* `hierarchy` tests all one- and two-state total binary transition
+  tables at start 0 on words through length 8, plus 300 samples with
+  1–4 states and length 9–44. It checks incoming transitions and
+  every comparison in the shorter word against the old cuts.
+* `live_policy` checks emitted samples, possibly with repetitions,
+  on 220 absorbing instances of 2–5 states. Every literal witness
+  through length 5 with a safe continuation of the state count in
+  edges must give a positive instance of the policy search.
+* `packet_comparisons` checks 3,481 pairs of packets with binary
+  payloads through length 2 and three multi-probe examples. Only
+  copy and suffix comparisons are tested here. `stopping` compares
+  the strict predicate, pruning, the C030 realization and its
+  terminalized summary on 72 tables with 3–6 states and words
+  through length 5, including 90 separate canonical-model checks.
+* `periodic_verifier` compares 1,600 powered actions and mismatch
+  tests with literal checks on 2–9 controls, plus three examples
+  using 2^1024 repetitions. `earlier_danger_only` counts danger
+  visited before the end and absent at the end, irrespective of flags.
+* `unary` checks all 68 unary automata with 1–2 states and start 0
+  through length 2^k, plus four cycle families through their first
+  missing marker. The canonical checker validates address semantics.
+  The finite-height proof is separate.
+
+These tests do not run the tiling reduction end to end, replay
+external Lean files or prove the complexity or asymptotic bounds.
+A bounded search with no witness leaves general existence UNKNOWN.
+
 ## Reconciled supporting evidence (September 20)
 
 The original [concrete compiler-weight counterexample](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/experiments/check_rank_query_weight_counterexample.py)

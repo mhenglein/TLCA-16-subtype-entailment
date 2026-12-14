@@ -518,9 +518,9 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-12-13",
-      "summary": "C081 qualitative decision, C082 larger bound and C086 original terminal F are checked. A filtered compiler now satisfies the original U contract; the old concrete compiler U remains refuted. No practical speedup or tight input complexity class follows. C087 now integrates the reviewed ordinary PSPACE lower bound for arbitrary/regular bottom-product trees; no finite transfer or tight class follows.",
-      "next_step": "Bound the cost of the full decision procedure and investigate finite-tree hardness separately.",
+      "updated": "2026-12-14",
+      "summary": "C081 and C086 remain checked. The old compiler estimate remains refuted. C092–C094 give coNEXPTIME-completeness on arbitrary and regular trees and coNP-completeness on finite trees without top. With explicit top all three are coNEXPTIME-complete. Written proofs with independent review and selected Lean checks.",
+      "next_step": "Sharpen the terminal address bound in normalized controls and check the cut injections in Lean.",
       "record": "research/approaches/A017.md",
       "evidence": [
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-04-minimal-witness-structure.md",
@@ -665,7 +665,12 @@
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/publication-candidate-20260921.json",
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/results/publication-reproduction-20260921.json",
         "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/publication-comparison-2026-09-21.md",
-        "scripts/check_research_submissions.py"
+        "scripts/check_research_submissions.py",
+        "notes/2026-12-14-space-70.md",
+        "notes/2026-12-14-finite-70.md",
+        "lean/Subtail/Complexity70.lean",
+        "experiments/check_space_70.py",
+        "results/space-70.json"
       ],
       "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/70"
     },
