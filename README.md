@@ -4,6 +4,8 @@
 
 **Can we decide whether a finite set of subtype inequalities implies another inequality?** Yes, for bottom, top and one covariant binary product. Variables may denote arbitrary trees, including infinite trees with infinitely many distinct subtrees.
 
+**Interim results · 14 December 2026.** For a single start state and terminal accepting states, [the budget proof](supplements/proof.md) preserves both tests at every word and budget. It says nothing about simultaneous initial states.
+
 The decision procedure reduces the case with top to at most four tests without top. For the latter, it replaces the search for a separating address of unknown length with two finite tests. Lean checks the result against the tree semantics.
 
 Jakob Rehof posed the problem in 1996. The starting approach dates to Paweł Urzyczyn in 2003. [Sources and credits](paper/credits.md) describe the contributions of Fritz Henglein, Jakob Rehof, Marcus Henglein and others.
