@@ -311,6 +311,11 @@ retire a branch other live work depends on without coordinating that dependency.
 If archive/deletion tools or permissions are unavailable, keep the branch and
 record the pending action; never claim a tag or deletion that did not occur.
 
+Immediately after integrating a worker branch into `main` and verifying its
+HEAD is merged, delete the remote branch (`git push origin --delete <branch>`,
+or let GitHub auto-delete it on PR merge) and retire any superseded
+intermediate branches in stacked chains.
+
 ## Recover context and choose work
 
 - Check `git status --short` and compare the checkout with current GitHub `main`

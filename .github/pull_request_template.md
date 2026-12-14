@@ -60,3 +60,4 @@ separately; consensus among agents is not independent proof.
 - [ ] Relevant experiment commands rerun if code/results changed.
 - [ ] Lean checks run for Lean changes.
 - [ ] Important new theorem, completeness claim, witness, or counterexample independently reviewed, or explicitly marked awaiting review.
+- [ ] Merged worker branch and superseded stacked branches are retired.
