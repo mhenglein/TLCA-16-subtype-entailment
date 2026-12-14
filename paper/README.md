@@ -8,6 +8,8 @@ Start with the example in Section 1. Section 14 proves the result with top by re
 
 [Theorem 14.4 in Lean](../lean/Subtail/TLCA16.lean) uses total address labellings. Once a path reaches a leaf, all longer paths have that label. Section 14.1 shows how to recover the usual domain by pruning below leaves. The proof map separates the checked statements from five ordinary results, including the PSPACE lower bound.
 
+The closing complexity table uses [the infinite-tree transfer](../notes/2026-12-14-space-70.md) and [the finite-tree proof](../notes/2026-12-14-finite-70.md). These are written arguments. [Lean](../lean/Subtail/Complexity70.lean) checks selected reductions and the short counterexample description.
+
 ## Reproduce the paper
 
 Edit the [LaTeX source](../output/pdf/subtail-paper.tex) directly. It includes the
