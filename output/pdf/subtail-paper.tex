@@ -29,7 +29,7 @@
 
 \title{Deciding subtype entailment for\\bottom, top and binary product}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -56,6 +56,9 @@ A consuming cycle forces infinite growth. In its absence, every failed
 query has a finite canonical countermodel. Lean checks the executable
 decisions and their correctness. A separate logspace reduction proves
 PSPACE-hardness over arbitrary and regular bottom/product trees.
+In both domains entailment is complete for coNEXPTIME. On finite
+trees the class is coNP without top and coNEXPTIME with top.
+The classification uses written proofs with selected formal checks.
 \end{abstract}
 
 \section{Introduction and main result}\label{sec:introduction-and-main-result}
@@ -2453,10 +2456,60 @@ in this paper. The three correctness proofs use propositional
 extensionality, quotient soundness and classical choice. The three
 Boolean tests do not depend on classical choice.
 
+\subsection{Complexity depends on the domain}
+Measure the whole input in bits and use polynomial-time many-one
+reductions. Each entry below gives the completeness class for
+entailment. A regular tree has finitely many distinct subtrees
+but can have infinite branches.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Signature & Finite trees & Regular or arbitrary trees\\
+\midrule
+Bottom and product & coNP & coNEXPTIME\\
+Bottom, top and product & coNEXPTIME & coNEXPTIME\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second row we use the
+\href{https://github.com/noti0na1/deci-nsse/blob/fa68a6be8b8e5133f65f0a4d191099907ef26459/paper/sections/complexity.tex\#L4-L33}{upper and lower bound theorems}
+of F.~Henglein, M.~Henglein, J.~Rehof, R.~Sato, A.~Schubert,
+P.~Urzyczyn and Y.~Zhao. Their signature includes both leaves and
+one covariant binary constructor. Naming subexpressions by fresh
+variables with defining equalities preserves entailment in all
+three domains.
+
+For the upper bound without top in the infinite domains, constrain
+each original variable by $x\leq u$, with $u=u\times u$.
+The unique such $u$ is the all-product tree. The constraint
+excludes exactly the trees containing top. For hardness, use
+the two projections of \Cref{theorem:explicit-top} on disjoint
+variable sets. For a query $a\leq b$, combine the two tests as
+\[
+   a^+\times b^- \;\leq\; b^+\times a^- .
+\]
+The negative projection reverses order. With consistent premises,
+models of the union are independent pairs, so both comparisons
+must hold. Inconsistency on either side makes the combined query
+vacuous, as required by the projection criterion.
+\Cref{proposition:regular} gives a regular countermodel for every
+failure without top. The
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/4e61e172bbd5c49f2de8655fd431afafde626bb9/notes/2026-12-14-space-70.md}{full transfer argument}
+also separates the terminal and infinite-continuation costs.
+
+No finite tree satisfies $u=u\times u$. Instead, a
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/4e61e172bbd5c49f2de8655fd431afafde626bb9/notes/2026-12-14-finite-70.md}{finite-tree certificate}
+compresses a separating address by recording a repeated block
+and its multiplicity in binary. Boolean matrix powering verifies
+the repetition without expanding the word. Unary automaton
+universality gives the matching lower bound.
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/4e61e172bbd5c49f2de8655fd431afafde626bb9/lean/Subtail/Complexity70.lean}{Lean checks}
+the address shape and semantic reductions. The time bounds and
+the use of the external theorems are written arguments.
+
 \subsection{Open questions}
-Several questions remain. The finite query construction is large, and
-the qualitative argument does not give a tight complexity classification
-or a practical worst-case algorithm. Proved finite saturation and sound
+The classification gives no practical running-time guarantee for
+the finite query construction. Proved finite saturation and sound
 early certificates improve evaluation, but do not eliminate all
 expensive cases. The artifact also implements the extraction in
 \Cref{proposition:regular} and provides a checked finite-graph certificate
@@ -2466,7 +2519,9 @@ checked separately at the variable roots. Other constructor arities,
 competing labels, and contravariant arguments likewise require separate
 semantic transfers.
 
-It remains open here whether the full bottom/product problem belongs to PSPACE.
+In the arbitrary and regular domains, a PSPACE algorithm for the
+full bottom/product problem exists precisely if PSPACE equals
+NEXPTIME, since PSPACE is closed under complement.
 
 \section*{Acknowledgements}
 The starting approach goes back to Pawe{\l} Urzyczyn in 2003.
