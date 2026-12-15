@@ -1,18 +1,15 @@
 import Subtail.RankQueryCompiler
 
 /-!
-# Towards the reverse Closure direction: generator traces of the interval product
+# Reverse Closure by generator traces
 
-Issue #29 (stage 4c).  A base model of a compiled clause contains, for every
-physical interval, an accepted run of the shared-interval product observer.
-This module extracts from such a run a GENERATOR TRACE: the emitted letters,
-the actual reverse states, the cursor walk along the base `K` edges, the safety
-facts checked by the product, and the fact that no intermediate vertex is the
-old endpoint.  Concatenated traces then give one labelled extension word whose
-literal first return is proved through `FirstReturnGraph.generator_first_hit_iff`.
+For each physical interval, the product observer supplies a run. Extract its
+letters, reverse states, safe cursors and proof of no early return (#29).
+Concatenate the traces, then apply `FirstReturnGraph.generator_first_hit_iff`.
+The reconstructed extension models the original query (`closure_reverse`).
 
-Nothing here yet assembles the original query on the extension; that is the
-remaining part of the reverse direction.  No `sorry`, no custom axiom.
+`RankQueryCoverage` uses the same endpoint and control tests in reverse
+to construct the run from an actual extension (#81).
 -/
 namespace Subtail
 namespace RankQuerySound
@@ -200,8 +197,8 @@ theorem gen_safeWalk {I : Instance k} {B : Reference k} {items : List (Active k)
   induction h with
   | nil _ => trivial
   | cons _ hb hs _ ih =>
-    have f := intervalStep_facts hs hb
-    exact ⟨f.2.2.2.1, f.2.2.2.2.1, by simpa [colB] using f.2.2.2.2.2.1, ih⟩
+    obtain ⟨_, _, _, hbad, hdiag, hmask, _⟩ := intervalStep_facts hs hb
+    exact ⟨hbad, hdiag, by simpa [colB] using hmask, ih⟩
 
 /-- A control with a pending bit is never at the old endpoint. -/
 theorem gen_start_ne {I : Instance k} {B : Reference k} {items : List (Active k)}
@@ -742,31 +739,49 @@ theorem revRun_append {I : Instance k} : ∀ {q : Fin k} {l₁ l₂ : List (Bool
 
 /-! ## Initial and final controls of the interval product -/
 
+theorem interval_initial_iff {I : Instance k} {items : List (Active k)} {ql qr : Fin k}
+    {nl nr : Option Bool} {q : Fin (intervalObs I items ql nl qr nr).size} :
+    q ∈ (intervalObs I items ql nl qr nr).initial ↔
+    ∃ x : IControl k, decodeI items q.val = some x ∧ x.state = ql ∧ x.next = nl ∧ x.seen = 0 ∧
+      x.controls = items.map fun a => a.2.1 := by
+  change Fin (intervalSize k items) at q
+  simp only [intervalObs]
+  refine List.mem_filter.trans ?_
+  simp only [List.mem_finRange, true_and]
+  cases hd : decodeI items q.val with
+  | none => exact ⟨fun h => False.elim (Bool.false_ne_true h), by rintro ⟨_, h, _⟩; cases h⟩
+  | some x =>
+    simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, and_assoc]
+    exact ⟨fun h => ⟨x, rfl, h⟩, by rintro ⟨_, hx, h⟩; cases hx; exact h⟩
+
 theorem interval_initial_spec {I : Instance k} {items : List (Active k)} {ql qr : Fin k}
     {nl nr : Option Bool} {q : Fin (intervalObs I items ql nl qr nr).size}
     (hq : q ∈ (intervalObs I items ql nl qr nr).initial) :
     ∃ x : IControl k, decodeI items q.val = some x ∧ x.state = ql ∧ x.next = nl ∧ x.seen = 0 ∧
-      x.controls = items.map fun a => a.2.1 := by
-  simp only [intervalObs] at hq
-  have hq' := (List.mem_filter.mp hq).2
+      x.controls = items.map fun a => a.2.1 :=
+  interval_initial_iff.mp hq
+
+theorem interval_final_iff {I : Instance k} {items : List (Active k)} {ql qr : Fin k}
+    {nl nr : Option Bool} {q : Fin (intervalObs I items ql nl qr nr).size} :
+    q ∈ (intervalObs I items ql nl qr nr).final ↔
+    ∃ x : IControl k, decodeI items q.val = some x ∧ x.state = qr ∧ x.next = nr ∧ x.seen = 1 ∧
+      x.controls = items.map fun a => a.2.2 := by
+  change Fin (intervalSize k items) at q
+  simp only [intervalObs]
+  refine List.mem_filter.trans ?_
+  simp only [List.mem_finRange, true_and]
   cases hd : decodeI items q.val with
-  | none => simp [hd] at hq'
+  | none => exact ⟨fun h => False.elim (Bool.false_ne_true h), by rintro ⟨_, h, _⟩; cases h⟩
   | some x =>
-    simp only [hd, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hq'
-    exact ⟨x, rfl, hq'.1.1.1, hq'.1.1.2, hq'.1.2, hq'.2⟩
+    simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, and_assoc]
+    exact ⟨fun h => ⟨x, rfl, h⟩, by rintro ⟨_, hx, h⟩; cases hx; exact h⟩
 
 theorem interval_final_spec {I : Instance k} {items : List (Active k)} {ql qr : Fin k}
     {nl nr : Option Bool} {q : Fin (intervalObs I items ql nl qr nr).size}
     (hq : q ∈ (intervalObs I items ql nl qr nr).final) :
     ∃ x : IControl k, decodeI items q.val = some x ∧ x.state = qr ∧ x.next = nr ∧ x.seen = 1 ∧
-      x.controls = items.map fun a => a.2.2 := by
-  simp only [intervalObs] at hq
-  have hq' := (List.mem_filter.mp hq).2
-  cases hd : decodeI items q.val with
-  | none => simp [hd] at hq'
-  | some x =>
-    simp only [hd, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hq'
-    exact ⟨x, rfl, hq'.1.1.1, hq'.1.1.2, hq'.1.2, hq'.2⟩
+      x.controls = items.map fun a => a.2.2 :=
+  interval_final_iff.mp hq
 
 /-- An accepted interval atom yields a trace between its two origins with the
 prescribed boundary controls. -/
@@ -1323,56 +1338,61 @@ end Transport
 
 /-! ## Forward runs along a generator trace -/
 
+/-- Exact alignment matters: zip alone truncates the longer list.
+Coverage builds the aligned pairs. Reconstruction reads a pair at any index. -/
+theorem zipAll_iff {α β : Type} {f : α → β → Bool} {xs : List α} {ys : List β} :
+    zipAll f xs ys = true ↔ xs.length = ys.length ∧
+      ∀ i (hx : i < xs.length) (hy : i < ys.length), f xs[i] ys[i] = true := by
+  induction xs generalizing ys with
+  | nil =>
+    cases ys with
+    | nil => exact ⟨fun _ => ⟨rfl, fun i hi => ((Nat.not_lt_zero i) hi).elim⟩, fun _ => rfl⟩
+    | cons => exact ⟨fun h => (nomatch h), fun h => nomatch h.1⟩
+  | cons x xs ih =>
+    cases ys with
+    | nil => exact ⟨fun h => (nomatch h), fun h => nomatch h.1⟩
+    | cons y ys =>
+      rw [zipAll, Bool.and_eq_true, ih]
+      simp only [List.length_cons, Nat.succ.injEq]
+      constructor
+      · rintro ⟨hxy, heq, htail⟩
+        refine ⟨heq, ?_⟩
+        rintro (_ | i) h₁ h₂
+        · exact hxy
+        · exact htail i (Nat.lt_of_succ_lt_succ h₁) (Nat.lt_of_succ_lt_succ h₂)
+      · rintro ⟨heq, h⟩
+        exact ⟨h 0 (Nat.zero_lt_succ _) (Nat.zero_lt_succ _), heq,
+          fun i h₁ h₂ => h (i+1) (Nat.succ_lt_succ h₁) (Nat.succ_lt_succ h₂)⟩
+
 theorem zipAll_get? {α β : Type} {f : α → β → Bool} : ∀ {l₁ : List α} {l₂ : List β},
     zipAll f l₁ l₂ = true → ∀ (i : Nat) (a : α) (b : β), l₁[i]? = some a → l₂[i]? = some b → f a b = true := by
-  intro l₁
-  induction l₁ with
-  | nil => intro l₂ h i a b ha; simp at ha
-  | cons x xs ih =>
-    intro l₂ h i a b ha hb
-    cases l₂ with
-    | nil => simp [zipAll] at h
-    | cons y ys =>
-      simp only [zipAll, Bool.and_eq_true] at h
-      cases i with
-      | zero =>
-        simp only [List.getElem?_cons_zero, Option.some.injEq] at ha hb
-        rw [← ha, ← hb]; exact h.1
-      | succ i =>
-        simp only [List.getElem?_cons_succ] at ha hb
-        exact ih h.2 i a b ha hb
+  intro _ _ h i a b ha hb
+  obtain ⟨h₁, rfl⟩ := List.getElem?_eq_some_iff.mp ha
+  obtain ⟨h₂, rfl⟩ := List.getElem?_eq_some_iff.mp hb
+  exact (zipAll_iff.mp h).2 i h₁ h₂
 
 theorem zipAll_length {α β : Type} {f : α → β → Bool} : ∀ {l₁ : List α} {l₂ : List β},
-    zipAll f l₁ l₂ = true → l₁.length = l₂.length := by
-  intro l₁
-  induction l₁ with
-  | nil => intro l₂ h; cases l₂ with | nil => rfl | cons _ _ => simp [zipAll] at h
-  | cons x xs ih =>
-    intro l₂ h
-    cases l₂ with
-    | nil => simp [zipAll] at h
-    | cons y ys =>
-      simp only [zipAll, Bool.and_eq_true] at h
-      simp [ih h.2]
+    zipAll f l₁ l₂ = true → l₁.length = l₂.length :=
+  fun h => (zipAll_iff.mp h).1
+
+theorem allowsNat_iff {o : Observer k} {s : Fin o.size} {c : Colour k} :
+    allowsNat o s.val c = true ↔ o.allows s c = true := by
+  simp [allowsNat, ← Fin.ext_iff]
+
+theorem moveNat_iff {o : Observer k} {s : Fin o.size} {b : Bool} {c d : Colour k} {t : Nat} :
+    moveNat o s.val b c d t = true ↔
+      ∃ r : Fin o.size, r.val = t ∧ (r ∈ o.move s c .S d ∨ r ∈ o.move s c (.K b) d) := by
+  simp [moveNat, ← Fin.ext_iff, and_comm]
+  simp only [and_or_left, exists_or]
 
 theorem allowsNat_fin {o : Observer k} {t : Nat} {c : Colour k} (h : allowsNat o t c = true)
-    (s : Fin o.size) (hs : s.val = t) : o.allows s c = true := by
-  unfold allowsNat at h
-  obtain ⟨s', -, hs'⟩ := List.any_eq_true.mp h
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hs'
-  have : s' = s := Fin.ext (by rw [hs'.1, hs])
-  rw [← this]; exact hs'.2
+    (s : Fin o.size) (hs : s.val = t) : o.allows s c = true :=
+  allowsNat_iff.mp (hs.symm ▸ h)
 
 theorem moveNat_fin {o : Observer k} {t t' : Nat} {b : Bool} {c d : Colour k}
     (h : moveNat o t b c d t' = true) (s : Fin o.size) (hs : s.val = t) :
-    ∃ r : Fin o.size, r.val = t' ∧ (r ∈ o.move s c .S d ∨ r ∈ o.move s c (.K b) d) := by
-  unfold moveNat at h
-  obtain ⟨s', -, hs'⟩ := List.any_eq_true.mp h
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hs'
-  have : s' = s := Fin.ext (by rw [hs'.1, hs])
-  subst this
-  obtain ⟨r, hr, hrt⟩ := List.any_eq_true.mp hs'.2
-  exact ⟨r, of_decide_eq_true hrt, List.mem_append.mp hr⟩
+    ∃ r : Fin o.size, r.val = t' ∧ (r ∈ o.move s c .S d ∨ r ∈ o.move s c (.K b) d) :=
+  moveNat_iff.mp (hs.symm ▸ h)
 
 /-- The interval product's colour test gives each active observer its own test. -/
 theorem intervalAllows_active {I : Instance k} {items : List (Active k)} {x : IControl k}
@@ -2477,10 +2497,9 @@ theorem preimage_sound (I : Instance k) (c : Clause k) (B : Reference k) (Ds : L
 def preimageQuery (I : Instance k) (diagrams : Clause k → List (Diagram k)) (φ : Query k) : Query k :=
   φ.flatMap fun c => preimageOver I c (diagrams c)
 
-/-- **Reverse half of `ClosureFor`**, for every diagram enumeration: a base model of
-the compiled preimage yields a safe first-return extension modelling the query.  The
-forward half (coverage of every extension by some enumerated diagram) and the weight
-bound are the open stages 4b and 5. -/
+/-- Any diagram enumeration suffices for this direction. For the converse,
+`RankQueryCoverage.coverage` uses the explicit finite diagram budget.
+Neither direction assumes a bound on model size. -/
 theorem closure_reverse (I : Instance k) (diagrams : Clause k → List (Diagram k)) (φ : Query k)
     (B : Reference k) (hB : SafeReference I B)
     (hsat : Sat (prefixGraph I B) (preimageQuery I diagrams φ)) :

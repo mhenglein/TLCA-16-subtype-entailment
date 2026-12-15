@@ -2857,29 +2857,20 @@ end Cov
 /-! ## The shared-interval product run -/
 
 theorem allowsNat_of_allows {o : Observer k} {s : Fin o.size} {c : Colour k} (h : o.allows s c = true) :
-    allowsNat o s.val c = true := by
-  unfold allowsNat
-  apply List.any_eq_true.mpr
-  exact ⟨s, List.mem_finRange s, by simp [h]⟩
+    allowsNat o s.val c = true :=
+  allowsNat_iff.mpr h
 
 theorem moveNat_of_mem {o : Observer k} {s r : Fin o.size} {b : Bool} {c d : Colour k}
-    (h : r ∈ o.move s c .S d ∨ r ∈ o.move s c (.K b) d) : moveNat o s.val b c d r.val = true := by
-  unfold moveNat
-  apply List.any_eq_true.mpr
-  refine ⟨s, List.mem_finRange s, ?_⟩
-  simp only [decide_true, Bool.true_and]
-  apply List.any_eq_true.mpr
-  exact ⟨r, List.mem_append.mpr h, by simp⟩
+    (h : r ∈ o.move s c .S d ∨ r ∈ o.move s c (.K b) d) : moveNat o s.val b c d r.val = true :=
+  moveNat_iff.mpr ⟨r, rfl, h⟩
 
 theorem zipAll_map_map {α β γ : Type} {f : β → γ → Bool} {u : α → β} {v : α → γ} : ∀ {l : List α},
     (∀ x ∈ l, f (u x) (v x) = true) → zipAll f (l.map u) (l.map v) = true := by
-  intro l
-  induction l with
-  | nil => intro _; rfl
-  | cons x l ih =>
-    intro h
-    simp only [List.map_cons, zipAll, Bool.and_eq_true]
-    exact ⟨h x (List.mem_cons_self ..), ih fun y hy => h y (List.mem_cons_of_mem _ hy)⟩
+  intro l h
+  refine zipAll_iff.mpr ⟨by simp, ?_⟩
+  intro i h₁ h₂
+  rw [List.getElem_map, List.getElem_map]
+  exact h _ (List.getElem_mem _)
 
 theorem intervalAllows_true {I : Instance k} {items : List (Active k)} {x : IControl k} {c : Colour k}
     (hbad : I.bad.get x.state = false) (hdiag : (I.flags.get x.state).get x.state = false)
@@ -3070,7 +3061,9 @@ theorem xI_step {g : Nat} (hg : g < X.n - 1) {j : Nat} (hj1 : X.pos g ≤ j) (hj
       (colB I B (E.cur (j + 1))) = true := by
   have hmj : B.word.length < j := Nat.lt_of_lt_of_le (X.pos_g_gt_m hg) hj1
   have hjN : j < E.N := Nat.lt_of_lt_of_le hj2 (X.pos_g1_le_N g)
-  have hj1N : j + 1 ≤ E.N := hjN
+  -- Reuse the colour test at the next position.
+  obtain ⟨hbad, hdiag, hmask, hend⟩ :=
+    intervalAllows_facts (X.xI_allows hg (Nat.le.step hj1) hj2)
   apply intervalStep_true
   · exact hb
   · rw [Ext.colB_isEnd]
@@ -3078,14 +3071,10 @@ theorem xI_step {g : Nat} (hg : g < X.n - 1) {j : Nat} (hj1 : X.pos g ≤ j) (hj
   · show (if j + 1 = X.pos g then 0 else 1) = 1
     rw [if_neg (by omega)]
   · exact E.step_label hb
-  · exact E.bad_false hj1N
-  · exact E.diag_false (by omega) hj1N
-  · exact E.maskB_cur_false (by omega) hj1N
-  · rw [xI_next, Ext.colB_isEnd]
-    apply Bool.eq_iff_iff.mpr
-    rw [Option.isNone_iff_eq_none, decide_eq_true_eq, E.cur_eq_m_iff (by omega) hj1N,
-      List.getElem?_eq_none_iff]
-    exact ⟨fun h => Nat.le_antisymm hj1N h, fun h => by rw [h]; exact Nat.le_refl _⟩
+  · exact hbad
+  · exact hdiag
+  · exact hmask
+  · exact beq_iff_eq.mp hend
   · rw [xI_controls, xI_controls, List.length_map, List.length_map]
   · rw [xI_controls, xI_controls, X.itemsAt_eq, List.zip_map']
     apply zipAll_map_map
@@ -3097,7 +3086,7 @@ theorem xI_step {g : Nat} (hg : g < X.n - 1) {j : Nat} (hj1 : X.pos g ≤ j) (hj
     rw [hsi'] at h1 h2 h1' h2' ⊢
     unfold itemOf
     simp only [Bool.and_eq_true]
-    rw [xI_state, xI_state, xI_next, ← E.colC_fresh (by omega) hj1N]
+    rw [xI_state, xI_state, xI_next, ← E.colC_fresh (by omega) hjN]
     have hcol : freshMap I (E.C.label j) (some b) (colB I B (E.cur j)) = colB I E.C j := by
       rw [E.colC_fresh hmj (Nat.le_of_lt hjN), hb]
     rw [hcol]
@@ -3167,31 +3156,19 @@ theorem inode_run {g : Nat} (hg : g < X.n - 1) : ∀ t (ht : t ≤ X.pos (g + 1)
 
 theorem inode_initial {g : Nat} (hg : g < X.n - 1) :
     (X.inodeAt (X.inode_cur_lt (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg))) (X.inode_enc_lt hg (Nat.le_refl _) (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg)))).2 ∈ (X.IObs g).initial := by
-  simp only [IObs, intervalObs, inodeAt]
-  apply List.mem_filter.mpr
-  refine ⟨List.mem_finRange _, ?_⟩
-  simp only
-  rw [decodeI_encodeI _ _ (X.xI_ok hg (Nat.le_refl _) (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg)))]
-  simp only [Bool.and_eq_true]
-  refine ⟨⟨⟨decide_eq_true (X.markState_eq (g := g) (by omega)).symm,
-    beq_iff_eq.mpr (X.nextOf_eq (g := g) (by omega)).symm⟩, decide_eq_true ?_⟩, decide_eq_true ?_⟩
-  · show (if X.pos g = X.pos g then 0 else 1) = 0
-    rw [if_pos rfl]
+  apply interval_initial_iff.mpr
+  refine ⟨X.xI g (X.pos g), decodeI_encodeI _ _ (X.xI_ok hg (Nat.le_refl _) (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg))),
+    (X.markState_eq (g := g) (by omega)).symm, (X.nextOf_eq (g := g) (by omega)).symm, ?_, ?_⟩
+  · exact if_pos rfl
   · rw [xI_controls, X.itemsAt_eq, List.map_map]
     rfl
 
 theorem inode_final {g : Nat} (hg : g < X.n - 1) :
     (X.inodeAt (X.inode_cur_lt (Nat.le_refl _)) (X.inode_enc_lt hg (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg)) (Nat.le_refl _))).2 ∈ (X.IObs g).final := by
-  simp only [IObs, intervalObs, inodeAt]
-  apply List.mem_filter.mpr
-  refine ⟨List.mem_finRange _, ?_⟩
-  simp only
-  rw [decodeI_encodeI _ _ (X.xI_ok hg (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg)) (Nat.le_refl _))]
-  simp only [Bool.and_eq_true]
-  refine ⟨⟨⟨decide_eq_true (X.markState_eq (g := g + 1) (by omega)).symm,
-    beq_iff_eq.mpr (X.nextOf_eq (g := g + 1) (by omega)).symm⟩, decide_eq_true ?_⟩, decide_eq_true ?_⟩
-  · show (if X.pos (g + 1) = X.pos g then 0 else 1) = 1
-    rw [if_neg (Nat.ne_of_gt (X.pos_g_lt_pos_g1 hg))]
+  apply interval_final_iff.mpr
+  refine ⟨X.xI g (X.pos (g + 1)), decodeI_encodeI _ _ (X.xI_ok hg (Nat.le_of_lt (X.pos_g_lt_pos_g1 hg)) (Nat.le_refl _)),
+    (X.markState_eq (g := g + 1) (by omega)).symm, (X.nextOf_eq (g := g + 1) (by omega)).symm, ?_, ?_⟩
+  · exact if_neg (Nat.ne_of_gt (X.pos_g_lt_pos_g1 hg))
   · rw [xI_controls, X.itemsAt_eq, List.map_map]
     rfl
 
@@ -3208,18 +3185,7 @@ theorem interval_accepts {g : Nat} (hg : g < X.n - 1) :
   refine ⟨_, X.inode_initial hg, _, X.inode_final hg, ?_⟩
   have hrun := X.inode_run hg (X.pos (g + 1) - X.pos g) (Nat.le_refl _)
   have e3 : X.pos g + (X.pos (g + 1) - X.pos g) = X.pos (g + 1) := by omega
-  have e4 : X.inodeAt (X.inode_cur_lt (add_le_of_le_sub (Nat.le_refl _) (Nat.le_of_lt hlt))) (X.inode_enc_lt hg (Nat.le_add_right _ (X.pos (g + 1) - X.pos g)) (add_le_of_le_sub (Nat.le_refl _) (Nat.le_of_lt hlt))) =
-      X.inodeAt (X.inode_cur_lt (Nat.le_refl _)) (X.inode_enc_lt hg (Nat.le_of_lt hlt) (Nat.le_refl _)) := by
-    apply Prod.ext
-    · apply Fin.ext
-      show E.cur (X.pos g + (X.pos (g + 1) - X.pos g)) = E.cur (X.pos (g + 1))
-      rw [e3]
-    · apply Fin.ext
-      show encodeI (itemsAt I c X.D g) (X.xI g (X.pos g + (X.pos (g + 1) - X.pos g))) =
-        encodeI (itemsAt I c X.D g) (X.xI g (X.pos (g + 1)))
-      rw [e3]
-  rw [e4] at hrun
-  exact hrun
+  simpa only [e3] using hrun
 
 end Interval
 
