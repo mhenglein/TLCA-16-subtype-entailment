@@ -1,0 +1,5 @@
+schema = 1
+main = "statements.tex"
+mode = "external"
+lean_project = "../lean"
+imports = ["Subtail"]

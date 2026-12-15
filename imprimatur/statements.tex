@@ -1,0 +1,60 @@
+% Theorem 1.1
+\leancheck[stmt=08499fa5ac84, sig=015ad221a236]{Subtail.EntailmentDecision.entailsCheck_correct, Subtail.ExpressionNormalization.ExprEntails, Subtail.TreeSemantics.Tree}
+% Theorem 1.2
+\leancheck[stmt=b5e2b4b803df, sig=36ad3fc59936]{Subtail.PaperModels.finite_iff_listed, Subtail.FiniteTreeDecision.entailsCheck_correct, Subtail.FiniteTreeReduction.FiniteExprEntails, Subtail.FiniteTreeReduction.FiniteTree}
+% Lemma 2.1
+\leancheck[stmt=dffc99477b6c, sig=2b1308548946]{Subtail.ExpressionNormalization.representative_correct, Subtail.ExpressionNormalization.extend_models, Subtail.ExpressionNormalization.restrict_models, Subtail.ExpressionNormalization.normalize_entails_iff}
+% Lemma 3.1
+\leancheck[stmt=952f61698cb4, sig=1ddeca96aafa]{Subtail.CanonicalModel.closure_models, Subtail.CanonicalModel.canonical_least, Subtail.CanonicalModel.not_entails_iff_canonical}
+% Lemma 3.2
+\leancheck[stmt=545b7c63623b, sig=228b69ebc86d]{Subtail.StackReachability.Normal, Subtail.StackSummary.balancedCheck_correct, Subtail.StackReachability.reaches_iff_normal, Subtail.StackReachability.reachesCheck_correct, Subtail.StackReachability.controlReachCheck_correct}
+% Lemma 3.3
+\leancheck[stmt=00988a120cf3, sig=b3d848160099]{Subtail.CanonicalReachability.separationCheck_correct, Subtail.SummaryBridge.prefix_reaches_iff_cut, Subtail.SummaryBridge.prefix_denial_iff, Subtail.SummaryAutomaton.witness_iff_separation, Subtail.SummaryAutomaton.not_entails_iff_witness}
+% Lemma 4.1
+\leancheck[stmt=bcee6ff971b6, sig=ea9a86679b11]{Subtail.SummaryAutomaton.summary_absorbs, Subtail.SubtypeTerminalBridge.summary_absorbing}
+% Lemma 4.2
+\leancheck[stmt=b624766d2b27, sig=32de5bd28e85]{Subtail.AbsorbingTerminal.witness_append_safeRun, Subtail.AbsorbingTerminal.terminalize, Subtail.AbsorbingTerminal.c031}
+% Lemma 5.1
+\leancheck[stmt=09f10d78f77e, sig=2eb1f27fd36a]{Subtail.TerminalRank.accepted_prefix_eq, Subtail.TerminalRank.border_count_le, Subtail.RankMilestones.reversed_prefix_rank_le}
+% Lemma 5.2
+\leancheck[stmt=0653097a47f4, sig=2f37b9b7ce7d]{Subtail.RankMilestones.first_milestones_parent, Subtail.RankMilestones.milestones_are_first_returns}
+% Lemma 6.1
+\leancheck[stmt=7369766fd4f3, sig=2fcc4b79e06e]{Subtail.PaperPaths.Generated, Subtail.PaperPaths.generator_iff, Subtail.RankQuerySound.extRef_safe, Subtail.RankQueryCoverage.extRef_traceOf_word, Subtail.RankQueryCoverage.extRef_traceOf_label, Subtail.FirstReturnGraph.generator_first_hit_iff, Subtail.RankQueryCoverage.Ext, Subtail.RankQueryCoverage.exists_ext, Subtail.FirstReturnGraph.first_return_graph_exact, Subtail.RankQueryFirstReturn.old_to_fresh, Subtail.RankQueryFirstReturn.fresh_edge_shape}
+% Theorem 7.1
+\leancheck[stmt=a704332ad40f, sig=47397249ee91]{Subtail.RankQueryCompiler.intervalObs, Subtail.RankQueryCompiler.compileDiagram, Subtail.RankQueryEnumeration.diagrams, Subtail.RankQueryEnumeration.mem_diagrams, Subtail.RankQuerySound.compile_sound, Subtail.RankQueryCoverage.budget, Subtail.RankQueryCoverage.coverage, Subtail.RankQueryCoverage.closure_iff}
+% Lemma 8.1
+\leancheck[stmt=42081d174a7c, sig=5704378647f6]{Subtail.RankQuery.finishQuery, Subtail.RankQueryFinishTrace.finish_iff_no_return_completion, Subtail.RankQueryFinishTrace.finish_implies_witness}
+% Lemma 9.1
+\leancheck[stmt=d9b6af4b93e5, sig=25d4b23cf20a]{Subtail.RankQuerySemanticUnwind.sat_promote_preimage_iff}
+% Theorem 9.2
+\leancheck[stmt=6567ac4633cc, sig=f01fc917ff1d]{Subtail.RankQueryDecision.milestone_chain, Subtail.RankQueryDecision.terminalWitnessCheck, Subtail.RankQueryDecision.terminalWitnessCheck_correct}
+% Lemma 10.1
+\leancheck[stmt=f7bf6ce72ddc, sig=ad1900ffe98d]{Subtail.PaperPaths.accepted_path_iff_goodPrefix, Subtail.PeriodicTail.eventually_sameSuffix_iff, Subtail.PeriodicMonitorComplete.accepted_path_iff}
+% Lemma 10.2
+\leancheck[stmt=25e5c7d0203f, sig=61c6c9ff0854]{Subtail.PaperPaths.GoodPrefix, Subtail.PaperPaths.goodPrefix_of_witness, Subtail.PeriodicRun.PrefixGood, Subtail.PeriodicRun.witness_safeRun, Subtail.PeriodicRun.infWitness_of_prefix_good, Subtail.PeriodicRun.prefixGood_of_witness}
+% Theorem 10.3
+\leancheck[stmt=5fcc43169fb4, sig=e7c681a4b681]{Subtail.InfiniteCycle.infWitness_iff_bounded_cycle, Subtail.InfiniteDecision.infiniteWitnessCheck, Subtail.InfiniteDecision.infiniteWitnessCheck_correct}
+% Corollary 11.1
+\leancheck[stmt=ae0fee616b39, sig=f8ceb7020e46]{Subtail.RankQueryLengthBound.witnessBound, Subtail.RankQueryLengthBound.terminal_witness_bounded}
+% Proposition 12.1
+\leancheck[stmt=cafb88dcf958, sig=07ae9cb42ad7]{Subtail.PaperGuards.omega_equation, Subtail.PaperGuards.guard_iff, Subtail.PaperGuards.Target, Subtail.PaperGuards.constant_free, Subtail.Section12.Run, Subtail.Section12.PSpace, Subtail.Section12.precompose, Subtail.Section12.binary_exact, Subtail.Section12.tabulate, Subtail.Section12.fixed_overhead, Subtail.Section12.constantFree, Subtail.Section12.Syntax.valid_iff, Subtail.Section12.Syntax.process, Subtail.Section12.Syntax.lift, Subtail.Section12.Upper.translate, Subtail.Section12.Upper.correct, Subtail.Section12.Upper.flat_injective, Subtail.Section12.Upper.resources, Subtail.Section12.Upper.reduction, Subtail.Section12.common_iff, Subtail.Section12.np99, Subtail.Section12.np99_exact, Subtail.Section12.proposition_12_1}
+% Proposition 12.2
+\leancheck[stmt=f1d6994e5d61, sig=c71ada47eb4e]{Subtail.PaperModels.RegularTree, Subtail.PaperModels.RegularExprEntails, Subtail.PaperModels.regular_countermodel, Subtail.PaperModels.entails_iff_regular_entails, Subtail.RegularCountermodelProducer.produce, Subtail.RegularCountermodelProducer.produce_complete, Subtail.RegularCountermodelProducer.produce_sound}
+% Theorem 12.3
+\leancheck[stmt=6b61de58f5b6, sig=2cc9db216009]{Subtail.PaperAutomata.Reads, Subtail.PaperAutomata.premises, Subtail.PaperAutomata.size, Subtail.PaperAutomata.depth_two, Subtail.PaperAutomata.models, Subtail.PaperAutomata.regular_model, Subtail.PaperAutomata.reduction, Subtail.PaperAutomata.regular_reduction, Subtail.Section12.Writes, Subtail.Section12.Hard, Subtail.Section12.Filter.post_run, Subtail.Section12.Filter.transfer, Subtail.Section12.Lower.input, Subtail.Section12.Lower.target, Subtail.Section12.Lower.filter, Subtail.Section12.Lower.feed_input, Subtail.Section12.Lower.length_bound, Subtail.Section12.Lower.hardness, Subtail.Section12.meaning_formula, Subtail.Section12.Lower.source_meaning, Subtail.Section12.Lower.hard_on_image, Subtail.Section12.Lower.language_hard, Subtail.Section12.Lower.general_hard, Subtail.Section12.hr98, Subtail.Section12.include_source, Subtail.Section12.theorem_12_3, Subtail.Section12.theorem_12_3_full}
+% Lemma 13.1
+\leancheck[stmt=4efe627cae9c, sig=15ab74229b6a]{Subtail.PaperModels.acyclic_word_bound, Subtail.PaperModels.depth_bound, Subtail.FiniteTreeDecision.growthCheck_correct, Subtail.FiniteTreeDecision.growthCheck_false_no_loop, Subtail.PopAcyclic.pop_length_lt_of_no_nonempty_loop}
+% Lemma 13.2
+\leancheck[stmt=f9b49ec3323e, sig=5f101cfe0aff]{Subtail.FiniteTreeDecision.push_target_forced, Subtail.FiniteTreeReduction.forced_reverse_pop_loop_noFiniteModel, Subtail.FiniteTreeDecision.growthCheck_true_noFiniteModel}
+% Theorem 13.3
+\leancheck[stmt=628dd0b2e257, sig=318fcbd77943]{Subtail.PaperModels.finite_entails_iff_growth_or_entails, Subtail.FiniteTreeReduction.finiteEntails_iff_entails_of_uniform_reverse_pop, Subtail.FiniteTreeDecision.growthCheck_false_bound, Subtail.FiniteTreeDecision.growthCheck_true_noFiniteModel, Subtail.FiniteTreeReduction.normalize_finite_entails_iff, Subtail.FiniteTreeDecision.entailsCheck_correct}
+% Corollary 13.4
+\leancheck[stmt=fc1af4a77b33, sig=f24d3bce4f54]{Subtail.PaperModels.finite_satisfiable_iff_satisfiable_and_no_growth, Subtail.PaperModels.finiteSatCheck, Subtail.PaperModels.finiteSatCheck_correct, Subtail.CanonicalReachability.satCheck_correct}
+% Lemma 14.1
+\leancheck[stmt=96f3dffc4d4f, sig=cb5a8c3cabfd]{Subtail.PaperTrees.Tree, Subtail.PaperTrees.closed, Subtail.PaperTrees.totalize, Subtail.PaperTrees.prune, Subtail.PaperTrees.prune_totalize, Subtail.PaperTrees.totalize_prune, Subtail.PaperTrees.RootRule, Subtail.PaperTrees.Below, Subtail.PaperTrees.below_iff, Subtail.PaperTrees.prune_below_iff, Subtail.PaperTrees.observations, Subtail.PaperTrees.below_ph, Subtail.PaperTrees.below_pq, Subtail.PaperTrees.realize_ph, Subtail.PaperTrees.realize_pq, Subtail.TLCA16.Tree, Subtail.TLCA16.RootRule, Subtail.TLCA16.Below, Subtail.TLCA16.below_iff, Subtail.TLCA16.cover, Subtail.TLCA16.realize, Subtail.TLCA16.eval_below}
+% Lemma 14.2
+\leancheck[stmt=06de69609496, sig=4bb8eb00d66a]{Subtail.ExplicitTopDualProjection.ForcedTop, Subtail.ExplicitTopDualProjection.forcedTop_suffix, Subtail.ExplicitTopDualProjection.forcedTop_in_positive, Subtail.ExplicitTopDualProjection.forcedTop_disjoint_negative}
+% Lemma 14.3
+\leancheck[stmt=2933122c3a14, sig=3523adfe876b]{Subtail.ExplicitTopDualProjection.Model, Subtail.ExplicitTopDualProjection.PairedModel, Subtail.ExplicitTopDualProjection.remaining_model, Subtail.ExplicitTopDualProjection.positive_projection_surjective, Subtail.ExplicitTopDualProjection.negative_projection_surjective, Subtail.ExplicitTopDualProjection.satisfiable_iff_projections, Subtail.ExplicitTopDualProjection.entails_iff_projections, Subtail.ExplicitTopDualProjection.positive_countermodel_lift}
+% Theorem 14.4
+\leancheck[stmt=b5b63057c81b, sig=4a8fbf89b47a]{Subtail.PaperTrees.entailsCheck_correct, Subtail.PaperTrees.Entails, Subtail.PaperTrees.eval, Subtail.PaperTrees.totalize_eval, Subtail.PaperTrees.prune_eval, Subtail.PaperTrees.Models, Subtail.PaperTrees.models_iff, Subtail.PaperTrees.entails_iff, Subtail.PaperTrees.questions, Subtail.PaperTrees.ask, Subtail.PaperTrees.combine, Subtail.PaperTrees.four_calls, Subtail.EntailmentFast.entailsCheck_eq, Subtail.ExplicitTopDecision.Expr, Subtail.ExplicitTopDecision.paired_iff, Subtail.ExplicitTopDecision.compile, Subtail.ExplicitTopDecision.compile_iff, Subtail.ExplicitTopDecision.check_correct, Subtail.ExplicitTopDecision.unsat_correct, Subtail.ExplicitTopDecision.entailsCheck, Subtail.ExplicitTopDecision.entailsCheck_correct, Subtail.TLCA16.Entails, Subtail.TLCA16.entails_iff, Subtail.TLCA16.entailsCheck_correct}

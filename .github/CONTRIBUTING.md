@@ -90,6 +90,10 @@ For organization-only changes, the checks above are enough. If the border checke
 proofs, replays compiled declarations, audits axioms, and checks agreement
 with Python. It rejects unexpected axioms in the named dependency closures.
 
+When a mapped result changes, follow the [Imprimatur checks](../imprimatur/README.md).
+Review the statement and definitions against the paper before updating any
+hashes in the [separate reference file](../imprimatur/statements.tex).
+
 Separate implementation checks, ordinary mathematical review, and formal verification. For a new theorem, ask a reviewer to check the argument independently, with exact construction definitions, quantifiers, imported theorem hypotheses, and both directions of any claimed reduction. For a
 new witness or counterexample, provide a small input and an independent
 checker where possible. State whether a result has a written proof, a Lean
