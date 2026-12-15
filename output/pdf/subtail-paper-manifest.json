@@ -1,25 +1,26 @@
 {
   "status": "Canonical LaTeX manuscript",
   "canonical_source": "output/pdf/subtail-paper.tex",
-  "repository_revision_at_render": "396fec354e58a3993fc95f2cbdd09aa0c5a0f4ba",
+  "repository_revision_at_render": "2c0105e28eca63c29618bd85ceef47b4a724f24d",
   "source_files_match_render_revision": true,
   "mathematical_source_revisions": [
     "4159c58bd3ff683d837d23b3eb4c18eef82e8d4d",
     "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
-    "c946d86b9e65da2877e0df42c710abbdcb5a4037"
+    "c946d86b9e65da2877e0df42c710abbdcb5a4037",
+    "f5e7ab0479ecc42b804604e70adbf53aeae3e1a3"
   ],
   "tools": {
     "tectonic": "Tectonic 0.17.0"
   },
   "source_date_epoch": 1797110400,
   "sources": {
-    "output/pdf/subtail-paper.tex": "792d0143fffeace0cba4a9f218432e589b54c6deeec3bd4674cece04c773ae31",
+    "output/pdf/subtail-paper.tex": "f7cc05882c9c93aaf0ccd3f1f4a329b6bc70d90a7f2898b3182f8fb1a80e2e4a",
     "paper/build.py": "b68d413675ff34d219490619c07138e32cf7897291946f900a12334d7a2b990a",
     "paper/check.py": "41f274c549a12893585afc650f18d9fa4290599f6a0c77f094c3e5d4b2b708b8",
-    "paper/lean-map.json": "54d908e9c9b73ab911bdc00cc25b42f193ae594a84782b7352cb02a631ab1cc8",
+    "paper/lean-map.json": "e04fcef92259ddc21c40982120478c6ad93a922959ccd07409dc11a38fb01a55",
     "paper/references.bib": "1c55b4fd8d95dfbe5cdffabac3c47124fd8a094f7b77753deb0612d8af00f047"
   },
-  "package_sha256": "f32673597c04c48ce63c95fa4799da656ec9cbbc61be3a4b699cc62806e6d820",
-  "pdf_sha256": "37fc256609aee78ac86365190b6fab6119dae46bf9e1dbd724f2df231fcdd51e",
+  "package_sha256": "ad445a59964e7ae56b2169e049feec865d501d468a5f097ba712f6d616de0748",
+  "pdf_sha256": "cc6b3eaa3a04e89b32f22d407bb3e251f1e97026b9cc8d33e106bcebdfb3a1e4",
   "validation": "LaTeX checked by paper/check.py and compiled directly with Tectonic."
 }
