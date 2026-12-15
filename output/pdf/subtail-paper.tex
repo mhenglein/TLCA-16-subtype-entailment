@@ -29,7 +29,7 @@
 
 \title{Deciding subtype entailment for\\bottom, top and binary product}
 \author{}
-\date{13 December 2026, revised 14 December 2026}
+\date{13 December 2026, revised 15 December 2026}
 
 \begin{document}
 \maketitle
@@ -183,8 +183,8 @@ The contributions can therefore be separated as follows.
   construction. This gives a lower bound, not a matching complexity
   classification.
   \item Section~\ref{sec:adding-an-explicit-top-element} proves a reduction with at most four top-free calls for
-  arbitrary bottom/product/top trees. Lean checks the expression-level
-  decision on labelled trees via the covering pairs of \Cref{lemma:observations}.
+  arbitrary bottom/product/top trees. Lean checks the decision on the
+  partial trees themselves, via the covering pairs of \Cref{lemma:observations}.
 \end{enumerate}
 
 \subsection{Proof strategy}\label{sec:proof-strategy}
@@ -1804,9 +1804,10 @@ A letter transition removes its two-bit code by the corresponding branch
 of \(H\); an epsilon transition preserves the word. Suppose \(A\) is
 universal but \(X_{q_0}\nsubseteq K\). The first violation of the
 even-position zero condition, together with prefix closure, gives
-\(c(w)1\in X_{q_0}\) for some \(w\). Choose a run reading \(w0\). Just
-before its last letter transition, the run implication gives
-\(1\in X_j\) for the current state \(j\). This contradicts the premise
+\(c(w)1\in X_{q_0}\) for some \(w\). Universality supplies a run
+reading \(w0\). Split it immediately before the transition that reads
+the last \(0\). The prefix of the run reads \(w\), so the implication
+above gives \(1\in X_j\) at its endpoint \(j\). This contradicts the premise
 \(X_j\subseteq H(X_\ell,Z)\), because no value of \(H\) contains the
 address \(1\). Thus \(X_{q_0}\subseteq K\subseteq B\), as required for
 every target valuation.
@@ -2124,8 +2125,8 @@ comparisons.
 We now allow finite expressions over variables, bottom, explicit top,
 and one covariant binary product. A tree has a nonempty prefix-closed
 domain \(D\subseteq W=\{0,1\}^*\) and labels in
-\(\{\bot,\times,\top\}\). For \(w\in D\), both \(w0,w1\) belong to \(D\)
-exactly when \(w\) is labelled product. There is no finiteness,
+\(\{\bot,\times,\top\}\). For each \(w\in D\) and each bit \(a\),
+\(wa\in D\) if and only if \(w\) is labelled product. There is no finiteness,
 regularity or decidable-membership restriction. Subtyping is the
 greatest relation satisfying the root rule: bottom is below every tree,
 every tree is below top, and two products compare componentwise. In
@@ -2167,9 +2168,11 @@ Keep precisely the words whose proper prefixes have product labels. The
 empty word is kept, and a kept product node has both children. Prefix
 closure of \(P\) makes every descendant of a bottom observation bottom;
 the right-ideal property makes every descendant of a top observation
-top. Totalization therefore recovers the prescribed pair. Pruning an
-original tree at its leaves recovers its original domain and labels,
-proving both inverse identities.
+top. Thus totalizing the pruned tree recovers every prescribed
+observation, including those below leaves. Conversely, in the
+totalization of a given tree the words with only product labels at
+proper prefixes are exactly its actual nodes, by the child condition.
+Pruning therefore recovers the original domain and labels.
 
 On the label chain \(\bot<\times<\top\), an observation is below another
 exactly when both its non-bottom bit and its top bit are at most the
@@ -2410,16 +2413,35 @@ supplies either the forced-loop obstruction or the acyclic word bound.
 Neither is an assumption left to the caller. The argument then uses the
 same normalization and arbitrary entailment implementation.
 
-The accompanying proof~\cite{SubtailArtifact} checks
-\Cref{theorem:explicit-top} for trees labelled at every address, with each leaf label
-persisting at all extensions. Section~\ref{sec:totalized-observations-and-exact-representation} explains how to prune such a
-labelling to its actual domain. Lean proves the root-rule
-characterization, realizes covering pairs as trees and checks
-evaluation, projection, lifting and the four tests. It uses the same
-top-free decision procedure with proved shortcuts. The quantitative
-estimate \eqref{eq:depth} and the complexity reduction of \Cref{theorem:hardness} are
-mathematical arguments. The finite-tree program needs only the existence
-of a uniform bound.
+The accompanying proof~\cite{SubtailArtifact} establishes
+\Cref{theorem:explicit-top} on partial trees. The two representations
+in \Cref{lemma:observations} have the same order. Indeed, totalization
+and pruning are inverse and commute with the two leaves and product.
+Transporting a relation satisfying the root rule along either map
+therefore gives a relation satisfying the same rule. This proves both
+preservation and reflection of subtyping, even for infinite trees.
+Induction on expressions now transports evaluation. Applying the
+bijection to every variable at once transports models and entailment.
+The reduction constructs four top-free questions. Combining their
+answers gives exactly the executable decision, which may stop early.
+
+Lean also checks both directions of the labelled generator in
+\Cref{lemma:generator-and-graph-surgery} and both conditions on a good
+prefix in \Cref{lemma:finite-extraction}. An explicit computable bound
+establishes \Cref{corollary:length-bound} independently of the enumeration
+argument. A finite graph producer supplies the regular countermodels
+of \Cref{proposition:regular}. The finite-tree results include the strict
+estimate \eqref{eq:depth}, the equivalence of \Cref{theorem:finite-model-transfer}
+and a decision for the normalized systems in
+\Cref{corollary:finite-satisfiability}.
+
+For \Cref{proposition:constant-free}, the formal result is the equivalence
+of entailment before and after guarding the named variables.
+For \Cref{theorem:hardness}, it is the equivalence of automaton
+universality and entailment on arbitrary and on regular trees, with
+satisfiable premises of depth at most two. The encoding costs and the
+complexity results for the problems used in these reductions are
+separate mathematical arguments.
 
 \subsection{Checking the formal results}
 The three main declarations are linked in the following table. In each
@@ -2436,23 +2458,23 @@ Result & Tree domain & Lean module \\
 \Cref{theorem:finite-tree-decidability} & Finite, without top &
 \href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/4159c58bd3ff683d837d23b3eb4c18eef82e8d4d/lean/Subtail/FiniteTreeDecision.lean#L96}{\texttt{FiniteTreeDecision}} \\
 \Cref{theorem:explicit-top} & Arbitrary, with top &
-\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1/lean/Subtail/TLCA16.lean#L162}{\texttt{TLCA16}} \\
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/44cb48b70bb9668da80fba28cb64963de99d6a6c/lean/Subtail/PaperTrees.lean#L382}{\texttt{PaperTrees}} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 With Lean 4.33.1, run the following commands in the \texttt{lean}
-directory to build the library, replay it in the kernel and check
-ten examples.
+directory to build the library, replay it in the kernel, audit axiom
+dependencies and check ten examples.
 \begin{verbatim}
     lake build
     lake env leanchecker Subtail
+    lake env lean PaperAudit.lean
     lake env lean Examples16.lean
 \end{verbatim}
 The
-\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/601667490bf8aeb6d22b99072b8db3cc82ed3a1d/paper/lean-map.md}{declaration map}
-lists the supporting results and separates the arguments proved only
-in this paper. The three correctness proofs use propositional
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/0626a79166aa4f8bd068c415bbe383c253a1ff0e/paper/lean-map.md}{declaration map}
+lists the supporting results and specifies the scope of each proof. The three correctness proofs use propositional
 extensionality, quotient soundness and classical choice. The three
 Boolean tests do not depend on classical choice.
 
