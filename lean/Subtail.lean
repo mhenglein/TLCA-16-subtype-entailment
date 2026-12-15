@@ -52,3 +52,4 @@ import Subtail.PaperGuards
 import Subtail.PaperModels
 import Subtail.PaperAutomata
 import Subtail.PaperPaths
+import Subtail.Section12
