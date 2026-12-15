@@ -180,7 +180,7 @@
       "outcome": "supported",
       "owner": null,
       "updated": "2026-12-15",
-      "summary": "Lean checks the arbitrary and finite decisions, normalized finite satisfiability and the four-query explicit-top decision on partial trees. C087 has a checked semantic reduction and a written PSPACE hardness argument.",
+      "summary": "Lean checks the arbitrary and finite decisions, normalized finite satisfiability and the four-query explicit-top decision on partial trees. Section 12 has checked costs and class transfers from the two cited results on restricted entailment and CLOSED-UNIV.",
       "next_step": "Check multiple constructor labels and function-only entailment separately. See C089–C091 for the existing results and limits.",
       "record": "research/approaches/A010.md",
       "evidence": [
@@ -311,7 +311,11 @@
         "paper/review.md",
         "notes/2026-12-15-paper-correspondence.md",
         "lean/Subtail/PaperTrees.lean",
-        "lean/PaperAudit.lean"
+        "lean/PaperAudit.lean",
+        "notes/2026-12-15-section12.md",
+        "lean/Subtail/Section12.lean",
+        "lean/Subtail/Section12Upper.lean",
+        "lean/Subtail/Section12Hardness.lean"
       ],
       "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72"
     },

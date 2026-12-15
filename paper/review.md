@@ -24,11 +24,17 @@ The binary constructor is covariant in both arguments, as in the product interpr
 
 ## Correspondence with the manuscript
 
-The [comparison of all 30 numbered statements](../notes/2026-12-15-paper-correspondence.md#correspondence-review) follows Andy Gordon’s review. The [default library](../lean/Subtail.lean) now includes the terminal bound and the regular model producer. The [declaration map](lean-map.md) distinguishes the semantic proofs from the complexity arguments in Section 12.
+The [comparison of all 30 numbered statements](../notes/2026-12-15-paper-correspondence.md#correspondence-review) follows Andy Gordon’s review. The [default library](../lean/Subtail.lean) now includes the terminal bound and the regular model producer. The [declaration map](lean-map.md) identifies the two external inputs to the checked class transfers in Section 12.
 
 The new theorem uses `PaperTrees.Entails`. The checked inverses `prune_totalize` and `totalize_prune` give a bijection with the earlier total labellings. `below_iff` transports the independent root order. Evaluation and satisfaction commute with the conversion. `four_calls` proves equality with the executable test for the two inconsistency questions and both comparisons. The noncomputable conversion appears only in proofs. The test runs on finite syntax.
 
-### Checks on the 15 December revision
+### Space bounds in Section 12
+
+The [proof revision](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/8f844ce302f7317fb572bf7e7bf063383e4327d4) checks the [two reductions and their costs](../notes/2026-12-15-section12.md). `proposition_12_1` assumes `PSpace np99` and decides the language of constant-free inputs over arbitrary bottom/product trees. The target order compares labels only on common addresses. `theorem_12_3` and `theorem_12_3_full` assume `Hard hr98` and establish hardness for the shallow satisfiable systems and the full languages, respectively. Both cover arbitrary and regular valuations. No finite-tree transfer follows.
+
+The local Lean 4.33.1 build passed. The bundled kernel checker replayed each of the 84 default modules. [PaperAudit](../lean/PaperAudit.lean) checked 1,605 declarations across 20 modules and excluded choice from 23 executable definitions. The three complexity declarations use only `propext`, `Quot.sound` and `Classical.choice`. The evidence of regular satisfiability in `Lower.translate` uses choice. `Lower.feed_input` identifies its word with the output of the executable filter, which does not use choice.
+
+### Partial-tree checks on 15 December
 
 Separate automated readings compared the tree definitions and both directions of the reductions with the manuscript. One reader questioned the final letter in the proof of Theorem 12.3. A run reading just the prefix can stop at a state with no outgoing edge. Universality supplies a run on the prefix **followed by zero**. The prefix of that run gives the required state with an outgoing edge, exactly as in [`excludes`](../lean/Subtail/PaperAutomata.lean#L104). The revised proof makes the split explicit.
 

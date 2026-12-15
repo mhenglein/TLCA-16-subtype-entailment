@@ -51,10 +51,10 @@ def render_map(data):
             refs.append(f"[{module}.{name}]({url})")
         lines.append(f"| {row['id']} | {row['statement']} | {'; '.join(refs)} |")
     lines += ["", "## Scope and earlier proofs", "",
-              "The semantic results below have Lean proofs. Complexity arguments remain separate.", ""]
+              "Lean checks the encodings, resource bounds and class implications in [Section 12](../notes/2026-12-15-section12.md). Each implication takes one cited theorem as a hypothesis.", ""]
     for row in data["entries"]:
-        if "ordinary_scope" in row:
-            lines.append(f"- **{row['id']}**. {row['ordinary_scope']}")
+        if "external_premise" in row:
+            lines.append(f"- **{row['id']}**. {row['external_premise']}")
     lines += ["", "Earlier arguments for results previously listed only as ordinary proofs", ""]
     for row in data["entries"]:
         if "evidence" in row:
@@ -219,8 +219,8 @@ def main():
             raise SystemExit(f"Stale map {dest}; run python3 paper/check.py --write and review drift")
     check_latex(data)
     literal_examples()
-    partial = sum("ordinary_scope" in entry for entry in data["entries"])
-    print(f"PASS: {len(data['entries'])} mapped results, {partial} with ordinary complexity arguments, LaTeX source, maps, bibliography and literal examples")
+    conditional = sum("external_premise" in entry for entry in data["entries"])
+    print(f"PASS: {len(data['entries'])} mapped results, {conditional} with external complexity premises, LaTeX source, maps, bibliography and literal examples")
     print("Lean build/kernel replay: NOT RUN by this documentation check")
 
 

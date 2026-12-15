@@ -38,7 +38,9 @@ python3 scripts/check_explicit_top.py
 python3 scripts/check_finite_tree_decision.py
 ```
 
-[PaperAudit](PaperAudit.lean) also checks the default imports, leaf and infinite-tree examples, seven modules and ten executable definitions. [PaperModels](Subtail/PaperModels.lean) proves the regular and finite transfers. [PaperPaths](Subtail/PaperPaths.lean) checks labelled first returns and safe prefixes. [PaperGuards](Subtail/PaperGuards.lean) and [PaperAutomata](Subtail/PaperAutomata.lean) check the semantic reductions in Section 12. Encoding costs and complexity classifications use written arguments.
+[PaperAudit](PaperAudit.lean) also checks the default imports, leaf and infinite-tree examples, 20 modules and 23 executable definitions. [PaperModels](Subtail/PaperModels.lean) proves the regular and finite transfers. [PaperPaths](Subtail/PaperPaths.lean) checks labelled first returns and safe prefixes. [PaperGuards](Subtail/PaperGuards.lean) and [PaperAutomata](Subtail/PaperAutomata.lean) check the semantic reductions in Section 12.
+
+[Section 12](Subtail/Section12.lean) proves the polynomial-space upper bound from `PSpace np99` and both logspace hardness transfers from `Hard hr98`. [The machine model](Subtail/Section12Machine.lean) charges stored symbols and delimiters. The [guard compiler](Subtail/Section12Upper.lean) and [three-state filter](Subtail/Section12Hardness.lean) have checked space and output bounds. The two [literature results](../notes/2026-12-15-section12.md) are explicit hypotheses. The identification with textbook machine conventions is an ordinary argument.
 
 These decision audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. The audited decision functions exclude choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../paper/review.md)
 

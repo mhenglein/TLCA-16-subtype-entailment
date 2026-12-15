@@ -94,7 +94,11 @@ positive direction covers all valuations; its negative direction constructs
 one regular countermodel. It gives no finite-tree hardness because every
 reference model is infinite, and no full-input PSPACE upper bound.
 [PaperAutomata](../lean/Subtail/PaperAutomata.lean) checks the reduction on
-edge lists. The logspace cost and source hardness are separate arguments.
+edge lists. [Section 12](../lean/Subtail/Section12.lean) proves the
+logspace cost and hardness transfer from binary CLOSED-UNIV. For the constant-free
+fragment, a [polynomial guarded translation](../lean/Subtail/Section12Upper.lean)
+gives Proposition 12.1 from the restricted target bound. Both
+[literature premises](../notes/2026-12-15-section12.md) are explicit.
 
 ## Reading paths
 

@@ -441,9 +441,9 @@
     },
     {
       "id": "Proposition 12.1",
-      "statement": "Guarded reduction for bottom-free inputs after expression naming",
+      "statement": "Constant-free entailment on arbitrary trees in PSPACE from the restricted upper bound",
       "evidence": "../notes/2026-09-19-post-c081-extensions.md",
-      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "source_revision": "8f844ce302f7317fb572bf7e7bf063383e4327d4",
       "declarations": [
         [
           "PaperGuards",
@@ -460,9 +460,85 @@
         [
           "PaperGuards",
           "constant_free"
+        ],
+        [
+          "Section12Machine",
+          "Run"
+        ],
+        [
+          "Section12Machine",
+          "PSpace"
+        ],
+        [
+          "Section12Machine",
+          "precompose"
+        ],
+        [
+          "Section12Table",
+          "binary_exact"
+        ],
+        [
+          "Section12Table",
+          "tabulate"
+        ],
+        [
+          "Section12Storage",
+          "fixed_overhead"
+        ],
+        [
+          "Section12Syntax",
+          "constantFree"
+        ],
+        [
+          "Section12Grammar",
+          "valid_iff"
+        ],
+        [
+          "Section12Language",
+          "process"
+        ],
+        [
+          "Section12Language",
+          "lift"
+        ],
+        [
+          "Section12Guard",
+          "translate"
+        ],
+        [
+          "Section12Guard",
+          "correct"
+        ],
+        [
+          "Section12Flat",
+          "flat_injective"
+        ],
+        [
+          "Section12Upper",
+          "resources"
+        ],
+        [
+          "Section12Upper",
+          "reduction"
+        ],
+        [
+          "Section12",
+          "common_iff"
+        ],
+        [
+          "Section12",
+          "np99"
+        ],
+        [
+          "Section12",
+          "np99_exact"
+        ],
+        [
+          "Section12",
+          "proposition_12_1"
         ]
       ],
-      "ordinary_scope": "Polynomial encoding cost and the cited PSPACE upper bound are ordinary arguments."
+      "external_premise": "`PSpace np99` supplies the restricted upper bound for arbitrary trees from [Niehren and Priesnitz, Theorem 14](https://www.ps.uni-saarland.de/Publications/documents/SubTypeEntailment_99.pdf). Lean checks the common-node order, validation, guarded translation, polynomial bounds and composition."
     },
     {
       "id": "Proposition 12.2",
@@ -502,9 +578,9 @@
     },
     {
       "id": "Theorem 12.3",
-      "statement": "Binary all-final automata with epsilon edges to satisfiable depth-two bottom/product premises, arbitrary and regular entailment",
+      "statement": "PSPACE-hardness under logspace reductions on arbitrary and regular trees, even for satisfiable depth-two premises and a variable query",
       "evidence": "../notes/2026-09-20-hr-topfree-transfer-70.md",
-      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "source_revision": "8f844ce302f7317fb572bf7e7bf063383e4327d4",
       "declarations": [
         [
           "PaperAutomata",
@@ -537,9 +613,85 @@
         [
           "PaperAutomata",
           "regular_reduction"
+        ],
+        [
+          "Section12Machine",
+          "Writes"
+        ],
+        [
+          "Section12Machine",
+          "Hard"
+        ],
+        [
+          "Section12Stream",
+          "post_run"
+        ],
+        [
+          "Section12Stream",
+          "transfer"
+        ],
+        [
+          "Section12Hardness",
+          "input"
+        ],
+        [
+          "Section12Hardness",
+          "target"
+        ],
+        [
+          "Section12Hardness",
+          "filter"
+        ],
+        [
+          "Section12Hardness",
+          "feed_input"
+        ],
+        [
+          "Section12Hardness",
+          "length_bound"
+        ],
+        [
+          "Section12Hardness",
+          "hardness"
+        ],
+        [
+          "Section12Words",
+          "meaning_formula"
+        ],
+        [
+          "Section12Words",
+          "source_meaning"
+        ],
+        [
+          "Section12Words",
+          "hard_on_image"
+        ],
+        [
+          "Section12Words",
+          "language_hard"
+        ],
+        [
+          "Section12Words",
+          "general_hard"
+        ],
+        [
+          "Section12",
+          "hr98"
+        ],
+        [
+          "Section12",
+          "include_source"
+        ],
+        [
+          "Section12",
+          "theorem_12_3"
+        ],
+        [
+          "Section12",
+          "theorem_12_3_full"
         ]
       ],
-      "ordinary_scope": "The logspace construction on encoded inputs and hardness of the source problem are ordinary arguments. No finite-tree transfer."
+      "external_premise": "`Hard hr98` supplies logspace hardness of binary CLOSED-UNIV without silent edges from [Henglein and Rehof, Section 4](https://doi.org/10.1007/BFb0055089). Lean checks the three-state filter, composition and both restricted and full languages. The filter also handles silent edges. No finite-tree transfer follows."
     },
     {
       "id": "Lemma 13.1",

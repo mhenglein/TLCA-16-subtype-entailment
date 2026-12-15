@@ -1453,7 +1453,7 @@ The later [executable bridge](../lean/Subtail/FiniteTreeDecision.lean),
 classifier gap. The CLI now uses the Lean naming construction and decision;
 the separate Python growth implementation is diagnostic only.
 
-The paper’s [Theorem 1.2](../output/pdf/subtail-paper.pdf#page=4) and [Section 13](../output/pdf/subtail-paper.pdf#page=26)
+The paper’s [Theorem 1.2](../output/pdf/subtail-paper.pdf#page=4) and [Section 13](../output/pdf/subtail-paper.pdf#page=27)
 now present the full ordinary argument. The [declaration map](../paper/lean-map.md)
 preserves both proof revisions, and the [revision readback](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-finite-paper-readback.md)
 records the checked correspondence and example. The [finite literature review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/prior-work/finite-tree-comparison-2026-09-20.md)
@@ -1538,8 +1538,12 @@ are PSPACE-hard, with no regularity promise in the arbitrary-tree direction.
 **Status.** The complexity result has a written proof, independent review
 and reproduction evidence. [PaperAutomata](../lean/Subtail/PaperAutomata.lean)
 proves the semantic equivalences, satisfiability in both domains and the edge
-count to premise count and depth bounds. Logspace cost and the source hardness
-theorem remain outside Lean.
+count to premise count and depth bounds. [Section 12](../lean/Subtail/Section12.lean)
+checks the logspace reduction and both hardness implications from
+`Hard hr98`. The [three-state filter](../lean/Subtail/Section12Hardness.lean)
+adds no work cells and writes at most ten symbols per input symbol.
+The [source theorem and machine conventions](../notes/2026-12-15-section12.md)
+remain external.
 Use H(X,Y)=(X*Y)*bottom, code 0 as 00 and 1 as 01, and reference
 K=c({0,1}*){epsilon,0}. The premise H(b,b)<=b forces K into every b value.
 Universality bounds every satisfying x_initial value by K, including values
@@ -1580,6 +1584,10 @@ The [correspondence proof](../notes/2026-12-15-paper-correspondence.md)
 checks both inverses, subtyping, evaluation, satisfaction, universal validity
 and equality with the four-query reduction. [PaperGuards](../lean/Subtail/PaperGuards.lean)
 uses this order to verify the constant-free semantic reduction of Proposition 12.1.
+[Section 12](../lean/Subtail/Section12.lean) checks the common-node order,
+the [compiler bounds](../lean/Subtail/Section12Upper.lean) and the transfer
+to arbitrary inputs from `PSpace np99`. This [cited upper bound](../notes/2026-12-15-section12.md)
+applies to the restricted target. The source fragment excludes both constants.
 See the [statement comparison and review](../paper/review.md).
 
 Totalized observations give P=non-bottom and H=top, with Q=complement(H).
@@ -1603,7 +1611,7 @@ its 29 explicit declarations receive build, kernel and dependency audits.
 
 **Evidence.** [Full ordinary construction](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-explicit-top-dual-projection.md),
 [independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
-[paper Section 14](../output/pdf/subtail-paper.pdf#page=28),
+[paper Section 14](../output/pdf/subtail-paper.pdf#page=29),
 [selective Lean core](../lean/Subtail/ExplicitTopDualProjection.lean),
 [continuing audit](../scripts/check_explicit_top.py),
 [E064 finite corpus](../results/explicit-top-dual-projection.json),

@@ -2,6 +2,9 @@
 
 15 December 2026 · A010 / C088 · issue #82 · base `38a8102`
 
+This records the comparison at issue 82. The [later Section 12 proofs](2026-12-15-section12.md)
+supersede the encoding and complexity coverage below.
+
 ## Ordinary proof for §§14.1 and 14.4
 
 Take a finite list of inequalities and one query on finite expressions with
