@@ -712,26 +712,39 @@ No stronger witness bound or complexity result follows.
 
 ### C030 — Terminal-final abstract instances are realizable
 
-**Statement.** Every `k`-state binary terminal-final BorderAvoid instance has
-an always-satisfiable normalized subtype realization on `2k+1` variables,
-preserving exactly its witness words and budgets.
+**Statement.** Let a partial deterministic binary BorderAvoid instance have
+`k` states, one arbitrary initial state, arbitrary bad states and directed
+flags. Every accepting state must have no outgoing transitions. The direct
+normalized bottom/product realization on `2k+1` variables is satisfiable
+over arbitrary trees. A word is a witness exactly when it separates the
+two copies of the initial state in some model.
 
-**Status / scope.** `LEAN` for arbitrary-tree satisfiability and exact same-word
-realization; `WRITTEN PROOF + REPRO` for the separate budget-preservation clause.
-Arbitrary ordered flags, `Bad`, initial and final sets are allowed; every
-accepting state must be terminal. This is not an arbitrary-final realization
-or a complexity equivalence.
+**Status / scope.** `LEAN`. The [direct proof](../lean/Subtail/TerminalRealizationModel.lean)
+uses `realization_satisfiable`, `witness_iff_separating` and
+`not_entails_iff_witness` independently of the forward summary bridge.
+The [budget proof](../lean/Subtail/TerminalBudgetPilot.lean) compares the
+actual summary with the source at every unchanged word and split `L,D`.
+Both `Necessary` and `Sufficient` agree. The successful totals `L+D` for
+`Sufficient` coincide. A least total exists exactly when a witness exists
+(`commonMinimum`). This gives no uniform numerical bound.
 
-`TerminalRealization.realization_satisfiable`, `witness_iff_separating` and
-`not_entails_iff_witness` use the direct finite constructor on `2k+1` variables.
-The proof does not use the forward summary bridge, C029 or a numerical bound.
-The optional modules have their own build/kernel/dependency/regression CI.
+**Several starts.** The [separate Lean extension](../lean/Subtail/TerminalBudgetStarts.lean)
+distinguishes choosing one start from requiring simultaneous separation.
+For a nonempty set of starts, one word in one model separates all the
+corresponding copies exactly when the joint witness test passes. Compare
+all ordered pairs of runs, including distinct starts at the same cut.
+Both joint budget tests transfer with one common word and split, and so
+does the least successful total. [Two terminal states](../lean/Subtail/TerminalBudgetAudit.lean)
+show why testing only each start against itself fails. These results do
+not extend to unrestricted final states or certify the Python implementation.
 
 **Record.** [Full ordinary proof](../notes/2026-09-05-terminal-realization.md),
 [original independent review](../notes/2026-09-19-c030-independent-review.md),
 [Lean certification](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c030-certification.md), and
 [independent source readback and combined validation](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-repository-reconciliation.md).
-Formal budget preservation remains [#73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73).
+[Budget proof and verification](../notes/2026-12-15-c030-budgets.md) ·
+[Reproduction](../lean/README.md#verify-terminal-budget-preservation) ·
+[Issue 73](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73).
 
 <a id="c031"></a>
 

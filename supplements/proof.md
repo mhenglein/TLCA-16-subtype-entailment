@@ -6,7 +6,7 @@ From the repository root run `python3 -I supplements/replay.py` with Python 3.11
 
 ## Original research note
 
-The historical note below describes the single-start proof and its original checks. The optional Lake modules now include the same source and a separate result for a set of starts. For that result, read the [shared-model argument](../notes/2026-12-15-c030-budgets.md#a-set-of-starts).
+The note below records the original single-start proof, checks and handoff. The [current C030 record](../research/claims.md#c030) supersedes its closing list of review tasks. The [shared-model argument](../notes/2026-12-15-c030-budgets.md#a-set-of-starts) covers simultaneous starts.
 
 Codex Cloud, base 7906cf948cedf44908c5fa73d134cadc6b55ad31.
 

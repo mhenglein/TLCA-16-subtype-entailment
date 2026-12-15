@@ -39,6 +39,26 @@ python3 scripts/check_finite_tree_decision.py
 
 These decision audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. The audited decision functions exclude choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../paper/review.md)
 
+## Verify terminal budget preservation
+
+For binary automata whose accepting states have no outgoing transitions,
+the [direct realization](Subtail/TerminalRealizationModel.lean) preserves
+witness words. The optional [budget proof](Subtail/TerminalBudgetPilot.lean)
+preserves both tests at each word and budget, and the least successful total
+when one exists. For [several starts](Subtail/TerminalBudgetStarts.lean),
+requiring one common address in one model needs all ordered pairs of starts.
+
+From the repository root, run the clean kernel replay and the separate
+bounded Python comparison with Python 3.11 or newer.
+
+```sh
+python3 -I supplements/replay.py
+python3 -IB supplements/check_budgets.py
+```
+
+See the [argument, counterexample and audit](../notes/2026-12-15-c030-budgets.md).
+These optional modules leave the default decision proof unchanged.
+
 ## Produce a countermodel
 
 For bottom and product, the optional [producer](Subtail/RegularCountermodelProducer.lean)

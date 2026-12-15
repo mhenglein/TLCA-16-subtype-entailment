@@ -318,9 +318,9 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-12-13",
-      "summary": "C030 has an independently reviewed Lean-checked direct realization on 2k+1 variables: arbitrary-tree satisfiability and exact same-word separation under terminal-finality. Budget preservation remains written proof plus reproduction; no arbitrary-final or complexity equivalence is claimed.",
-      "next_step": "Formalize the remaining budget clause of C030 under terminal-finality.",
+      "updated": "2026-12-15",
+      "summary": "Lean checks the terminal-final realization on 2k+1 variables, exact witness words, both budget tests and the least successful total when it exists. Simultaneous separation uses all ordered start pairs.",
+      "next_step": "Keep the terminal-final proof, axiom audit and budget comparisons in CI.",
       "record": "research/approaches/A011.md",
       "evidence": [
         "notes/2026-09-05-terminal-realization.md",
@@ -344,7 +344,16 @@
         "lean/Subtail/TerminalRealization.lean",
         "lean/Subtail/TerminalRealizationModel.lean",
         "lean/Subtail/TerminalRealizationAudit.lean",
-        "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c030-certification.md"
+        "https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-19-c030-certification.md",
+        "lean/Subtail/TerminalBudgetPilot.lean",
+        "lean/Subtail/TerminalBudgetStarts.lean",
+        "lean/Subtail/TerminalBudgetAudit.lean",
+        "notes/2026-12-15-c030-budgets.md",
+        "supplements/proof.md",
+        "supplements/Audit.lean",
+        "supplements/replay.py",
+        "supplements/check_budgets.py",
+        ".github/workflows/lean-c030.yml"
       ],
       "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/73"
     },
