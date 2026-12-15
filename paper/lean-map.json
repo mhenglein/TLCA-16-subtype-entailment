@@ -24,8 +24,12 @@
     {
       "id": "Theorem 1.2",
       "statement": "Unconditional finite-expression entailment over finite trees",
-      "source_revision": "4159c58bd3ff683d837d23b3eb4c18eef82e8d4d",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
       "declarations": [
+        [
+          "PaperModels",
+          "finite_iff_listed"
+        ],
         [
           "FiniteTreeDecision",
           "entailsCheck_correct"
@@ -46,6 +50,10 @@
       "declarations": [
         [
           "ExpressionNormalization",
+          "representative_correct"
+        ],
+        [
+          "ExpressionNormalization",
           "extend_models"
         ],
         [
@@ -57,7 +65,8 @@
           "normalize_entails_iff"
         ]
       ],
-      "legacy_id": "P2"
+      "legacy_id": "P2",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c"
     },
     {
       "id": "Lemma 3.1",
@@ -83,6 +92,10 @@
       "statement": "Minimum-stack factorization and finite reachability",
       "declarations": [
         [
+          "StackReachability",
+          "Normal"
+        ],
+        [
           "StackSummary",
           "balancedCheck_correct"
         ],
@@ -99,12 +112,17 @@
           "controlReachCheck_correct"
         ]
       ],
-      "legacy_id": "P4"
+      "legacy_id": "P4",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c"
     },
     {
       "id": "Lemma 3.3",
       "statement": "Exact ordered-cut summary bridge",
       "declarations": [
+        [
+          "CanonicalReachability",
+          "separationCheck_correct"
+        ],
         [
           "SummaryBridge",
           "prefix_reaches_iff_cut"
@@ -122,7 +140,8 @@
           "not_entails_iff_witness"
         ]
       ],
-      "legacy_id": "P5"
+      "legacy_id": "P5",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c"
     },
     {
       "id": "Lemma 4.1",
@@ -194,8 +213,28 @@
     },
     {
       "id": "Lemma 6.1",
-      "statement": "First-return generator and exact coloured graph surgery",
+      "statement": "Labelled generator in both directions for safe references, and exact coloured graph surgery",
       "declarations": [
+        [
+          "PaperPaths",
+          "Generated"
+        ],
+        [
+          "PaperPaths",
+          "generator_iff"
+        ],
+        [
+          "RankQuerySound",
+          "extRef_safe"
+        ],
+        [
+          "RankQueryCoverage",
+          "extRef_traceOf_word"
+        ],
+        [
+          "RankQueryCoverage",
+          "extRef_traceOf_label"
+        ],
         [
           "FirstReturnGenerator",
           "generator_first_hit_iff"
@@ -222,7 +261,7 @@
         ]
       ],
       "legacy_id": "P10",
-      "source_revision": "f5e7ab0479ecc42b804604e70adbf53aeae3e1a3"
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c"
     },
     {
       "id": "Theorem 7.1",
@@ -318,6 +357,10 @@
       "statement": "Finite reverse-monitor language equivalence",
       "declarations": [
         [
+          "PaperPaths",
+          "accepted_path_iff_goodPrefix"
+        ],
+        [
           "PeriodicTail",
           "eventually_sameSuffix_iff"
         ],
@@ -326,12 +369,29 @@
           "accepted_path_iff"
         ]
       ],
-      "legacy_id": "P15"
+      "legacy_id": "P15",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c"
     },
     {
       "id": "Lemma 10.2",
-      "statement": "Periodic good prefix and original finite witness",
+      "statement": "Safe run and periodic suffix condition from a witness at its endpoint, and finite extraction under the cycle hypotheses",
       "declarations": [
+        [
+          "PaperPaths",
+          "GoodPrefix"
+        ],
+        [
+          "PaperPaths",
+          "goodPrefix_of_witness"
+        ],
+        [
+          "PeriodicRun",
+          "PrefixGood"
+        ],
+        [
+          "PeriodicRun",
+          "witness_safeRun"
+        ],
         [
           "PeriodicRun",
           "infWitness_of_prefix_good"
@@ -341,7 +401,8 @@
           "prefixGood_of_witness"
         ]
       ],
-      "legacy_id": "P16"
+      "legacy_id": "P16",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c"
     },
     {
       "id": "Theorem 10.3",
@@ -363,10 +424,136 @@
       "legacy_id": "P17"
     },
     {
-      "id": "Lemma 13.1",
-      "statement": "No consuming reverse-pop cycle gives word length below the number of controls",
-      "source_revision": "4159c58bd3ff683d837d23b3eb4c18eef82e8d4d",
+      "id": "Corollary 11.1",
+      "statement": "Computable bound on some witness in each positive terminal instance, by an explicit formula",
+      "evidence": "../research/conjectures/Q004.md",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
       "declarations": [
+        [
+          "RankQueryLengthBound",
+          "witnessBound"
+        ],
+        [
+          "RankQueryLengthBound",
+          "terminal_witness_bounded"
+        ]
+      ]
+    },
+    {
+      "id": "Proposition 12.1",
+      "statement": "Guarded reduction for bottom-free inputs after expression naming",
+      "evidence": "../notes/2026-09-19-post-c081-extensions.md",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "declarations": [
+        [
+          "PaperGuards",
+          "omega_equation"
+        ],
+        [
+          "PaperGuards",
+          "guard_iff"
+        ],
+        [
+          "PaperGuards",
+          "Target"
+        ],
+        [
+          "PaperGuards",
+          "constant_free"
+        ]
+      ],
+      "ordinary_scope": "Polynomial encoding cost and the cited PSPACE upper bound are ordinary arguments."
+    },
+    {
+      "id": "Proposition 12.2",
+      "statement": "Effective regular countermodels and equivalence of arbitrary/regular entailment",
+      "evidence": "../notes/2026-09-19-post-c081-extensions.md",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "declarations": [
+        [
+          "PaperModels",
+          "RegularTree"
+        ],
+        [
+          "PaperModels",
+          "RegularExprEntails"
+        ],
+        [
+          "PaperModels",
+          "regular_countermodel"
+        ],
+        [
+          "PaperModels",
+          "entails_iff_regular_entails"
+        ],
+        [
+          "RegularCountermodelProducer",
+          "produce"
+        ],
+        [
+          "RegularCountermodelProducer",
+          "produce_complete"
+        ],
+        [
+          "RegularCountermodelProducer",
+          "produce_sound"
+        ]
+      ]
+    },
+    {
+      "id": "Theorem 12.3",
+      "statement": "Binary all-final automata with epsilon edges to satisfiable depth-two bottom/product premises, arbitrary and regular entailment",
+      "evidence": "../notes/2026-09-20-hr-topfree-transfer-70.md",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "declarations": [
+        [
+          "PaperAutomata",
+          "Reads"
+        ],
+        [
+          "PaperAutomata",
+          "premises"
+        ],
+        [
+          "PaperAutomata",
+          "size"
+        ],
+        [
+          "PaperAutomata",
+          "depth_two"
+        ],
+        [
+          "PaperAutomata",
+          "models"
+        ],
+        [
+          "PaperAutomata",
+          "regular_model"
+        ],
+        [
+          "PaperAutomata",
+          "reduction"
+        ],
+        [
+          "PaperAutomata",
+          "regular_reduction"
+        ]
+      ],
+      "ordinary_scope": "The logspace construction on encoded inputs and hardness of the source problem are ordinary arguments. No finite-tree transfer."
+    },
+    {
+      "id": "Lemma 13.1",
+      "statement": "Reverse-pop words have length strictly below the control count without growth. The seed depth estimate (13.2) follows.",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "declarations": [
+        [
+          "PaperModels",
+          "acyclic_word_bound"
+        ],
+        [
+          "PaperModels",
+          "depth_bound"
+        ],
         [
           "FiniteTreeDecision",
           "growthCheck_correct"
@@ -378,10 +565,6 @@
         [
           "PopAcyclic",
           "pop_length_lt_of_no_nonempty_loop"
-        ],
-        [
-          "FiniteTreeDecision",
-          "growthCheck_false_bound"
         ]
       ]
     },
@@ -406,9 +589,13 @@
     },
     {
       "id": "Theorem 13.3",
-      "statement": "Finite entailment is growth or arbitrary entailment; assembled from the checked positive and negative branches",
-      "source_revision": "4159c58bd3ff683d837d23b3eb4c18eef82e8d4d",
+      "statement": "Finite entailment iff growth or arbitrary entailment for normalized constraints",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
       "declarations": [
+        [
+          "PaperModels",
+          "finite_entails_iff_growth_or_entails"
+        ],
         [
           "FiniteTreeReduction",
           "finiteEntails_iff_entails_of_uniform_reverse_pop"
@@ -432,10 +619,94 @@
       ]
     },
     {
-      "id": "Lemma 14.1",
-      "statement": "Order and realization of covering pairs on totalized labelled trees. The paper also describes pruning to the actual domain.",
-      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
+      "id": "Corollary 13.4",
+      "statement": "Finite satisfiability iff arbitrary satisfiability without consuming growth, with a Boolean decision",
+      "evidence": "../notes/2026-09-20-finite-tree-reduction.md",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
       "declarations": [
+        [
+          "PaperModels",
+          "finite_satisfiable_iff_satisfiable_and_no_growth"
+        ],
+        [
+          "PaperModels",
+          "finiteSatCheck"
+        ],
+        [
+          "PaperModels",
+          "finiteSatCheck_correct"
+        ],
+        [
+          "CanonicalReachability",
+          "satCheck_correct"
+        ]
+      ]
+    },
+    {
+      "id": "Lemma 14.1",
+      "statement": "Partial trees and persistent labellings are order-isomorphic. Both observation pairs determine a unique tree.",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
+      "declarations": [
+        [
+          "PaperTrees",
+          "Tree"
+        ],
+        [
+          "PaperTrees",
+          "closed"
+        ],
+        [
+          "PaperTrees",
+          "totalize"
+        ],
+        [
+          "PaperTrees",
+          "prune"
+        ],
+        [
+          "PaperTrees",
+          "prune_totalize"
+        ],
+        [
+          "PaperTrees",
+          "totalize_prune"
+        ],
+        [
+          "PaperTrees",
+          "RootRule"
+        ],
+        [
+          "PaperTrees",
+          "Below"
+        ],
+        [
+          "PaperTrees",
+          "below_iff"
+        ],
+        [
+          "PaperTrees",
+          "prune_below_iff"
+        ],
+        [
+          "PaperTrees",
+          "observations"
+        ],
+        [
+          "PaperTrees",
+          "below_ph"
+        ],
+        [
+          "PaperTrees",
+          "below_pq"
+        ],
+        [
+          "PaperTrees",
+          "realize_ph"
+        ],
+        [
+          "PaperTrees",
+          "realize_pq"
+        ],
         [
           "TLCA16",
           "Tree"
@@ -530,9 +801,61 @@
     },
     {
       "id": "Theorem 14.4",
-      "statement": "Executable decision for finite expressions with explicit top over arbitrary labelled trees",
-      "source_revision": "a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1",
+      "statement": "Explicit-top decision on arbitrary partial trees, including infinite trees, by four top-free queries",
+      "source_revision": "44cb48b70bb9668da80fba28cb64963de99d6a6c",
       "declarations": [
+        [
+          "PaperTrees",
+          "entailsCheck_correct"
+        ],
+        [
+          "PaperTrees",
+          "Entails"
+        ],
+        [
+          "PaperTrees",
+          "eval"
+        ],
+        [
+          "PaperTrees",
+          "totalize_eval"
+        ],
+        [
+          "PaperTrees",
+          "prune_eval"
+        ],
+        [
+          "PaperTrees",
+          "Models"
+        ],
+        [
+          "PaperTrees",
+          "models_iff"
+        ],
+        [
+          "PaperTrees",
+          "entails_iff"
+        ],
+        [
+          "PaperTrees",
+          "questions"
+        ],
+        [
+          "PaperTrees",
+          "ask"
+        ],
+        [
+          "PaperTrees",
+          "combine"
+        ],
+        [
+          "PaperTrees",
+          "four_calls"
+        ],
+        [
+          "EntailmentFast",
+          "entailsCheck_eq"
+        ],
         [
           "ExplicitTopDecision",
           "Expr"
@@ -578,33 +901,6 @@
           "entailsCheck_correct"
         ]
       ]
-    }
-  ],
-  "ordinary_results": [
-    {
-      "id": "Corollary 11.1",
-      "statement": "Uniform computable terminal witness bound by finite instance enumeration",
-      "evidence": "../research/conjectures/Q004.md"
-    },
-    {
-      "id": "Proposition 12.1",
-      "statement": "Guarded constant-free transfer to the NP99 PSPACE procedure",
-      "evidence": "../notes/2026-09-19-post-c081-extensions.md"
-    },
-    {
-      "id": "Proposition 12.2",
-      "statement": "Effective regular countermodels and equivalence of arbitrary/regular entailment",
-      "evidence": "../notes/2026-09-19-post-c081-extensions.md"
-    },
-    {
-      "id": "Corollary 13.4",
-      "statement": "Finite satisfiability is arbitrary satisfiability without consuming growth; no separate Lean finite-SAT Boolean theorem",
-      "evidence": "../notes/2026-09-20-finite-tree-reduction.md"
-    },
-    {
-      "id": "Theorem 12.3",
-      "statement": "Logspace PSPACE hardness for arbitrary and regular bottom/product trees; no finite-tree transfer",
-      "evidence": "../notes/2026-09-20-hr-topfree-transfer-70.md"
     }
   ]
 }

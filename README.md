@@ -1,10 +1,10 @@
 # TLCA 16 · Subtype entailment
 
-[Read the paper (PDF)](output/pdf/subtail-paper.pdf) · [LaTeX source](output/pdf/subtail-paper.tex) · [Source ZIP](output/pdf/subtail-paper-source.zip) · [Lean theorem](lean/Subtail/TLCA16.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem16.pdf)
+[Read the paper (PDF)](output/pdf/subtail-paper.pdf) · [LaTeX source](output/pdf/subtail-paper.tex) · [Source ZIP](output/pdf/subtail-paper-source.zip) · [Lean theorem](lean/Subtail/PaperTrees.lean#L382) · [Original question](https://tlca.di.unito.it/opltlca/problem16.pdf)
 
 **Can we decide whether a finite set of subtype inequalities implies another inequality?** Yes, for bottom, top and one covariant binary product. Variables may denote arbitrary trees, including infinite trees with infinitely many distinct subtrees.
 
-The decision procedure reduces the case with top to at most four tests without top. For the latter, it replaces the search for a separating address of unknown length with two finite tests. Lean checks the result against the tree semantics.
+The decision procedure reduces the case with top to at most four tests without top. For the latter, it replaces the search for a separating address of unknown length with two finite tests. Lean proves the decision directly for the paper’s trees, including the [conversion between actual nodes and total labels](notes/2026-12-15-paper-correspondence.md).
 
 Jakob Rehof posed the problem in 1996. The starting approach dates to Paweł Urzyczyn in 2003. [Sources and credits](paper/credits.md) describe the contributions of Fritz Henglein, Jakob Rehof, Marcus Henglein and others.
 
@@ -22,6 +22,7 @@ With [Lean 4.33.1](lean/lean-toolchain) and Lake, run these commands from the re
 cd lean
 lake build
 lake env leanchecker Subtail
+lake env lean PaperAudit.lean
 lake env lean Examples16.lean
 lake env lean --run ../paper/example.lean
 ```

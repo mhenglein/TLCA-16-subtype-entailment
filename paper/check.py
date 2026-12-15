@@ -13,7 +13,7 @@ PAPER = ROOT / "paper"
 
 def declaration_line(module, name):
     path = ROOT / "lean" / "Subtail" / (module + ".lean")
-    pattern = re.compile(r"\b(?:theorem|def|abbrev|structure|inductive)\s+" + re.escape(name) + r"\b")
+    pattern = re.compile(r"^(?:@\[[^]]+\]\s+)?(?:noncomputable\s+)?(?:theorem|def|abbrev|structure|inductive)\s+" + re.escape(name) + r"\b")
     for i, line in enumerate(path.read_text().splitlines(), 1):
         if pattern.search(line):
             return path, i
@@ -25,9 +25,12 @@ def render_map(data):
              "Generated from `lean-map.json` by `python3 paper/check.py --write`.", "",
              f"Default mathematical source checkpoint: `{data['source_revision']}`.",
              "Each result's links use its explicitly recorded revision; the source of every linked declaration is checked against its pin.",
-             "The manuscript gives ordinary proofs; this map identifies checked dependencies.",
+             "Links show file and declaration names. A row can combine several declarations.",
+             "All linked modules belong to the default build. See the [statement review](review.md) for the scope of the comparison.",
              "A source/link check is not a new kernel replay or an independent mathematical review.", "",
              "| Paper result | Statement | Definitions and declarations |", "|---|---|---|"]
+    default = {}
+    imports("Subtail", default)
     hashes = {}
     for row in data["entries"]:
         refs = []
@@ -35,6 +38,8 @@ def render_map(data):
         if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
             raise ValueError(f"Expected an immutable full source revision: {revision}")
         for module, name in row["declarations"]:
+            if "Subtail." + module not in default:
+                raise ValueError(f"Not in the default build: {module}")
             path, line = declaration_line(module, name)
             rel = path.relative_to(ROOT).as_posix()
             pinned = subprocess.run(["git", "show", f"{revision}:{rel}"], cwd=ROOT,
@@ -45,23 +50,20 @@ def render_map(data):
             url = f"https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/{revision}/{rel}#L{line}"
             refs.append(f"[{module}.{name}]({url})")
         lines.append(f"| {row['id']} | {row['statement']} | {'; '.join(refs)} |")
-    lines += ["", "## Ordinary consequences", "",
-              "These results have ordinary proofs in the manuscript; they are not new Lean declarations.", "",
-              "| Paper result | Statement | Earlier proof record |", "|---|---|---|"]
-    for row in data.get("ordinary_results", []):
-        if not (PAPER / row["evidence"]).is_file():
-            raise ValueError(f"Missing ordinary-proof record: {row['evidence']}")
-        lines.append(f"| {row['id']} | {row['statement']} | [Record]({row['evidence']}) |")
+    lines += ["", "## Scope and earlier proofs", "",
+              "The semantic results below have Lean proofs. Complexity arguments remain separate.", ""]
+    for row in data["entries"]:
+        if "ordinary_scope" in row:
+            lines.append(f"- **{row['id']}**. {row['ordinary_scope']}")
+    lines += ["", "Earlier arguments for results previously listed only as ordinary proofs", ""]
+    for row in data["entries"]:
+        if "evidence" in row:
+            if not (PAPER / row["evidence"]).is_file():
+                raise ValueError(f"Missing proof record: {row['evidence']}")
+            lines.append(f"- [{row['id']}]({row['evidence']})")
     lines += ["", "## Source identities", "", "These hashes let a reader detect source drift from the mapped checkpoint.", "", "```text"]
     lines += [f"{value}  {key}" for key, value in sorted(hashes.items())]
     lines += ["```", "", "The stronger numerical conjunct of `RankQuery.ClosureFor` is deliberately", "not a premise of Theorems 7.1, 9.2 or 1.1, or Lemma 9.1. A conditional theorem referring to it", "does not establish the concrete compiler's old numerical bound.", ""]
-    lines += ["Theorem 13.3 is assembled from the listed checked obstruction and bounded-transfer",
-              "branches; Theorem 1.2 maps directly to the final finite-expression Boolean theorem.",
-              "The displayed estimate (13.2) is an ordinary derivation from the minimum-stack",
-              "factorization and Lemma 13.1, not a separately exported numerical Lean theorem.", ""]
-    lines += ["Explicit-top Lemmas 14.2 and 14.3 map to arbitrary predicate-language statements.",
-              "Theorem 14.4 checks finite expressions on labelled trees with persistent leaf labels.",
-              "The paper also gives the conversion between total labellings and partial tree domains.", ""]
     return "\n".join(lines)
 
 
@@ -81,15 +83,18 @@ def render_imports():
     visited = {}
     imports("Subtail.EntailmentDecision", visited)
     arbitrary_count = len(visited)
-    imports("Subtail.TLCA16", visited)
+    imports("Subtail.PaperTrees", visited)
     top_count = len(visited)
     imports("Subtail.FiniteTreeDecision", visited)
+    union_count = len(visited)
+    imports("Subtail", visited)
     lines = ["# Arbitrary- and finite-tree source import closure", "", "Generated by `python3 paper/check.py --write` from the current checked-source files.", "",
              "This is a module import graph, not a theorem-dependency or axiom audit.",
              "Some modules also contain unused conditional quantitative theorems; importing", "them does not add their hypotheses to C081. Use the declaration audits for that.", "",
              f"The bottom/product entry point reaches {arbitrary_count} Subtail source modules.",
-             f"The explicit-top decision reaches {top_count} modules.",
-             f"The union with the finite-tree entry point reaches {len(visited)} modules (including all three entry points).", "",
+             f"The explicit-top decision on partial trees reaches {top_count} modules.",
+             f"The union with the finite-tree entry point reaches {union_count} modules (including all three entry points).",
+             f"The full default build reaches {len(visited)} modules including the [root](../lean/Subtail.lean).", "",
              "| Module | Direct Subtail imports |", "|---|---|"]
     for module, deps in sorted(visited.items()):
         links = [f"[{d.removeprefix('Subtail.')}]({ '../lean/' + d.replace('.', '/') + '.lean'})" for d in deps]
@@ -173,7 +178,7 @@ def check_latex(data):
         items = re.findall(r"\\begin\{(theorem|lemma|proposition|corollary)\}", body)
         for number, kind in enumerate(items, 1):
             results.append(f"{kind.title()} {section}.{number}")
-    mapped = [entry["id"] for entry in data["entries"] + data.get("ordinary_results", [])]
+    mapped = [entry["id"] for entry in data["entries"]]
     if sorted(results) != sorted(mapped):
         raise ValueError(f"Results differ from the declaration map: {set(results) ^ set(mapped)}")
 
@@ -214,7 +219,8 @@ def main():
             raise SystemExit(f"Stale map {dest}; run python3 paper/check.py --write and review drift")
     check_latex(data)
     literal_examples()
-    print(f"PASS: {len(data['entries'])} mapped results, {len(data.get('ordinary_results', []))} ordinary results, LaTeX source, maps, bibliography and literal examples")
+    partial = sum("ordinary_scope" in entry for entry in data["entries"])
+    print(f"PASS: {len(data['entries'])} mapped results, {partial} with ordinary complexity arguments, LaTeX source, maps, bibliography and literal examples")
     print("Lean build/kernel replay: NOT RUN by this documentation check")
 
 

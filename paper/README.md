@@ -6,7 +6,7 @@
 
 Start with the example in Section 1. Section 14 proves the result with top by reducing it to the bottom/product decision of Theorem 1.1. For the core argument, read Sections 2–4 on separation, Sections 5–9 on finite paths and Section 10 on infinite continuations. Section 13 treats finite trees separately.
 
-[Theorem 14.4 in Lean](../lean/Subtail/TLCA16.lean) uses total address labellings. Once a path reaches a leaf, all longer paths have that label. Section 14.1 shows how to recover the usual domain by pruning below leaves. The proof map separates the checked statements from five ordinary results, including the PSPACE lower bound.
+[Theorem 14.4 in Lean](../lean/Subtail/PaperTrees.lean#L382) quantifies over partial trees. Totalization repeats the last leaf label on extensions. Pruning recovers the original nodes. Lean checks both identities, the order and the four-query decision. The [statement review](../notes/2026-12-15-paper-correspondence.md) covers all 30 numbered results. In Section 12 the semantic reductions are checked and the complexity arguments are written proofs.
 
 The closing complexity table uses [the infinite-tree transfer](../notes/2026-12-14-space-70.md) and [the finite-tree proof](../notes/2026-12-14-finite-70.md). These are written arguments. [Lean](../lean/Subtail/Complexity70.lean) checks selected reductions and the short counterexample description.
 

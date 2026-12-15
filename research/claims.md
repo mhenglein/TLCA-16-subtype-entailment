@@ -1365,6 +1365,9 @@ belongs to the left tree but not the right. The [language construction](../lean/
 preserves the chosen word. Cycles are allowed. See the [ordinary proof](../notes/2026-09-20-regular-producer-68.md),
 [independent review](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/68#issuecomment-5750970300)
 and [reproduction steps](../lean/README.md#produce-a-countermodel).
+The default build includes this producer. [PaperModels](../lean/Subtail/PaperModels.lean)
+uses the graph to prove both statements of Proposition 12.2, including the
+equivalence of regular and arbitrary entailment.
 
 **Limits.** This producer does not construct the expression map or simulation
 relation required by `check`. The Python extractor has a separate ordinary
@@ -1410,9 +1413,10 @@ remains. `growthCheck_correct` connects the cached Boolean to an actual
 reverse-pop return word. A positive test supplies a forced nonempty loop;
 a negative test excludes all nonempty loops. `PopAcyclic` then proves every
 consumed word has length less than the number of controls, discharging the
-uniform-bound hypothesis below. The separate normalized satisfiability
-equivalence above retains its independently reviewed `WRITTEN PROOF + REPRO`
-status; this update does not add a separate finite-SAT Boolean theorem.
+uniform-bound hypothesis below. [PaperModels](../lean/Subtail/PaperModels.lean)
+proves the exact path bound, the strict n+d depth estimate, both normalized
+equivalences above and `finiteSatCheck_correct`. It also proves that bounded
+depth is equivalent to having a finite list of all product addresses.
 
 The earlier checked semantic components in `FiniteTreeReduction` remain:
 
@@ -1499,6 +1503,10 @@ under one common assignment and extension. The F bridge extracts an actual
 retained diagram and applies bounded joint reconstruction; it does not infer
 a length bound from clause weight alone.
 
+The default build also imports [RankQueryLengthBound](../lean/Subtail/RankQueryLengthBound.lean).
+Its explicit `witnessBound` establishes the existence statement of Corollary 11.1.
+It need not agree with the maximum obtained by the paper’s enumeration proof.
+
 **Evidence.** [Compiler proof and checker](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-smaller-compiler-astra.md),
 [F proof and alternative route](../notes/2026-09-20-f-only-astra.md),
 [independent submission review](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/a5c437e80e41108f77f3498bc3599bc877476d4f/notes/2026-09-20-submission-review.md),
@@ -1527,7 +1535,11 @@ m+1 premises, a variable query and product depth at most two. Every produced
 premise system is satisfiable in both domains. Thus both entailment problems
 are PSPACE-hard, with no regularity promise in the arbitrary-tree direction.
 
-**Status.** `WRITTEN PROOF + INDEPENDENT REVIEW + REPRO`; no new Lean theorem.
+**Status.** The complexity result has a written proof, independent review
+and reproduction evidence. [PaperAutomata](../lean/Subtail/PaperAutomata.lean)
+proves the semantic equivalences, satisfiability in both domains and the edge
+count to premise count and depth bounds. Logspace cost and the source hardness
+theorem remain outside Lean.
 Use H(X,Y)=(X*Y)*bottom, code 0 as 00 and 1 as 01, and reference
 K=c({0,1}*){epsilon,0}. The premise H(b,b)<=b forces K into every b value.
 Universality bounds every satisfying x_initial value by K, including values
@@ -1561,8 +1573,13 @@ infinite and nonregular trees. There is a direct reduction
 to at most four calls to C081. There is no satisfiability promise; inconsistent
 premises entail every query.
 
-**Status.** Lean checks the [labelled-tree theorem](../lean/Subtail/TLCA16.lean)
-and the [finite expression compiler](../lean/Subtail/ExplicitTopDecision.lean).
+**Status.** Lean proves the [partial-tree theorem](../lean/Subtail/PaperTrees.lean#L382)
+using the [total labellings](../lean/Subtail/TLCA16.lean)
+and [finite expression compiler](../lean/Subtail/ExplicitTopDecision.lean).
+The [correspondence proof](../notes/2026-12-15-paper-correspondence.md)
+checks both inverses, subtyping, evaluation, satisfaction, universal validity
+and equality with the four-query reduction. [PaperGuards](../lean/Subtail/PaperGuards.lean)
+uses this order to verify the constant-free semantic reduction of Proposition 12.1.
 See the [statement comparison and review](../paper/review.md).
 
 Totalized observations give P=non-bottom and H=top, with Q=complement(H).

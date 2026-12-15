@@ -60,20 +60,20 @@ flowchart TD
   T -->|finite-preserving exact naming| F[Theorem 1.2 / C085 finite-expression decision]
 ```
 
-Theorem 1.2 has an unconditional Boolean endpoint. Theorem 13.3 assembles the
-checked obstruction and bounded-transfer branches. Corollary 13.4 (finite
-satisfiability) is an ordinary consequence, not a separate checked finite-SAT
-Boolean. The bound on a seeded closure depends on the supplied seed word, so
+Theorem 1.2 has an unconditional Boolean endpoint. [PaperModels](../lean/Subtail/PaperModels.lean)
+states Theorem 13.3 and Corollary 13.4 directly and checks the normalized
+finite satisfiability decision. The bound on a seeded closure depends on the supplied seed word, so
 this graph implies no new global shortest-witness estimate.
 
 ## Explicit-top decision and hardness
 
-[Theorem 14.4](../lean/Subtail/TLCA16.lean) uses totalized labelled trees.
+[Theorem 14.4](../lean/Subtail/PaperTrees.lean#L382) uses the paper’s partial trees.
 Each step below has a checked proof.
 
 ```mermaid
 flowchart TD
-  L[Arbitrary labelled bottom/product/top trees] -->|Lemma 14.1| P[Covering prefix-closed language pairs]
+  R[Partial bottom/product/top trees] <-->|Totalize and prune| L[Persistent labels]
+  L -->|Lemma 14.1| P[Covering prefix-closed language pairs]
   E[Finite explicit-top expressions] -->|Compile both projections| S[Positive and negative top-free systems]
   S --> H[Least forced-top languages]
   H -->|Lemma 14.2; Lean language core| I[Right ideals, containment and exclusion]
@@ -93,6 +93,8 @@ by logspace marker coding to the bottom/product problem (Theorem 12.3). Its
 positive direction covers all valuations; its negative direction constructs
 one regular countermodel. It gives no finite-tree hardness because every
 reference model is infinite, and no full-input PSPACE upper bound.
+[PaperAutomata](../lean/Subtail/PaperAutomata.lean) checks the reduction on
+edge lists. The logspace cost and source hardness are separate arguments.
 
 ## Reading paths
 

@@ -1,15 +1,15 @@
 # Results and open questions
 
-[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) has a positive answer for one covariant binary constructor. The [Lean theorem](../lean/Subtail/TLCA16.lean) and [paper](../output/pdf/subtail-paper.pdf#page=28) cover arbitrary labelled trees, including infinite nonregular trees.
+[TLCA 16](https://tlca.di.unito.it/opltlca/problem16.pdf) has a positive answer for one covariant binary constructor. The [Lean theorem](../lean/Subtail/PaperTrees.lean#L382) and [paper](../output/pdf/subtail-paper.pdf#page=28) cover arbitrary partial trees, including infinite nonregular trees.
 
 | Result | Scope |
 |---|---|
-| [C088](claims.md#c088) | Bottom, explicit top and product. At most four bottom/product decisions. |
-| [C081](claims.md#c081) and [C085](claims.md#c085) | Bottom and product, with separate arbitrary-tree and finite-tree decisions. |
-| [C084](claims.md#c084) | Lean checks supplied certificates. A separate [producer](../lean/README.md#produce-a-countermodel) constructs a graph and separating word for failed bottom/product queries. |
+| [C088](claims.md#c088) | Bottom, explicit top and product. Lean checks the [partial-tree correspondence](../notes/2026-12-15-paper-correspondence.md) and four top-free queries. |
+| [C081](claims.md#c081) and [C085](claims.md#c085) | Bottom and product, with arbitrary and finite entailment decisions and a normalized finite satisfiability test. |
+| [C084](claims.md#c084) | Lean checks supplied certificates and proves regular and arbitrary entailment equivalent. A [producer](../lean/README.md#produce-a-countermodel) constructs a graph and separating word for failed bottom/product queries. |
 | [C030](claims.md#c030) | For terminal accepting states, Lean checks the direct realization, both budget tests and least successful totals. [Simultaneous starts](../notes/2026-12-15-c030-budgets.md#a-set-of-starts) require all ordered pairs. |
 | [C086](claims.md#c086) | Terminal witness bound. The earlier concrete compiler estimate remains refuted. |
-| [C087](claims.md#c087) | The paper's PSPACE lower bound covers arbitrary and regular bottom/product trees. |
+| [C087](claims.md#c087) | Lean checks the reduction for arbitrary and regular bottom/product trees. The PSPACE hardness argument also uses written complexity results. |
 | [C092](claims.md#c092) and [C094](claims.md#c094) | [Entailment is coNEXPTIME-complete](../notes/2026-12-14-space-70.md) over arbitrary and regular trees with or without top. Existence of an infinitely extendable witness is PSPACE-complete. The terminal branch is NEXPTIME-complete. |
 | [C093](claims.md#c093) | [Finite bottom/product entailment is coNP-complete](../notes/2026-12-14-finite-70.md). With explicit top the finite case is coNEXPTIME-complete. |
 | [C089](claims.md#c089), [C090](claims.md#c090) and [C091](claims.md#c091) | Fixed arity, graph preimages and an obstruction for function types. These have separate hypotheses. |

@@ -1,10 +1,10 @@
 # TLCA 16 theorem review
 
-[Checked proof revision](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1) · [Manuscript revision](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/8ef571f3957df62366cd53282f838b997ac9b00c) · [Original problem](https://tlca.di.unito.it/opltlca/problem16.pdf)
+[Partial-tree proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/44cb48b70bb9668da80fba28cb64963de99d6a6c) · [Earlier labelled-tree proof](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1) · [Earlier manuscript](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/8ef571f3957df62366cd53282f838b997ac9b00c) · [Original problem](https://tlca.di.unito.it/opltlca/problem16.pdf)
 
 ## Statement comparison
 
-Rehof asks whether a finite conjunction of inequalities implies another inequality for every assignment. The [exported theorem](../lean/Subtail/TLCA16.lean) has this form.
+Rehof asks whether a finite conjunction of inequalities implies another inequality for every assignment. The [exported theorem](../lean/Subtail/PaperTrees.lean#L382) has this form.
 
 ```lean
 theorem entailsCheck_correct (G : Input n) (s t : Expr n) :
@@ -17,12 +17,18 @@ theorem entailsCheck_correct (G : Input n) (s t : Expr n) :
 | Finite terms | `Expr n` has variables, bottom, top and a binary product. |
 | Finite conjunction | `Input n` lists pairs of terms. The premise holds for every list member, so duplicates have no effect. |
 | Nonstructural order | `RootRule` permits bottom on the left, top on the right or products ordered in both children. `Below` takes the greatest such relation. |
-| Infinite trees | `Tree.label` accepts every finite address. Leaf labels persist on extensions. Pruning below leaves recovers the usual domain. No regularity assumption appears. |
+| Infinite trees | `Tree.node` assigns one label to each actual node. The root exists and each child exists exactly for products. There is no depth, regularity or computability assumption. |
 | Validity | `Entails` universally quantifies valuations. Inconsistent premises imply every query. |
 
 The binary constructor is covariant in both arguments, as in the product interpretation of the problem. Finite expressions do not restrict the size of the trees assigned to variables.
 
-## Independent checks
+## Correspondence with the manuscript
+
+The [comparison of all 30 numbered statements](../notes/2026-12-15-paper-correspondence.md#correspondence-review) follows Andy Gordon’s review. The [default library](../lean/Subtail.lean) now includes the terminal bound and the regular model producer. The [declaration map](lean-map.md) distinguishes the semantic proofs from the complexity arguments in Section 12.
+
+The new theorem uses `PaperTrees.Entails`. The checked inverses `prune_totalize` and `totalize_prune` give a bijection with the earlier total labellings. `below_iff` transports the independent root order. Evaluation and satisfaction commute with the conversion. `four_calls` proves equality with the executable test for the two inconsistency questions and both comparisons. The noncomputable conversion appears only in proofs. The test runs on finite syntax.
+
+## Earlier independent checks
 
 Separate automated reviewers examined the mathematical argument and the Lean definitions. These were targeted reviews, not external peer review.
 
@@ -30,7 +36,7 @@ Separate automated reviewers examined the mathematical argument and the Lean def
 - The first Lean review identified a missing connection between pairs of predicates and labelled trees. The second inspection confirmed the repair. `below_iff` relates the root rule to pointwise order. `realize` constructs a labelled tree from any covering pair. `eval_below` and `entails_iff` transport evaluation and universal validity. Section 14.1 gives the separate pruning argument for partial domains.
 - The reviews distinguished the [finite-tree result](../lean/Subtail/FiniteTreeDecision.lean) from the explicit-top result and checked that neither the fallback nor the consistency tests require a bound from the caller.
 
-## Simplification and controls
+## Earlier simplification and controls
 
 [Baseline](https://github.com/mhenglein/TLCA-16-subtype-entailment/tree/7df2216127d065e952e6b639a4074608df78ba7c) and final builds used Lean 4.33.1. The reference and gated solvers now share the shortcut logic. One induction gives both bounds on raw marks. The dual lifting proofs use the same projection argument in both directions.
 

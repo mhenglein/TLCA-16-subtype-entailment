@@ -7,18 +7,24 @@ Some modules also contain unused conditional quantitative theorems; importing
 them does not add their hypotheses to C081. Use the declaration audits for that.
 
 The bottom/product entry point reaches 41 Subtail source modules.
-The explicit-top decision reaches 48 modules.
-The union with the finite-tree entry point reaches 51 modules (including all three entry points).
+The explicit-top decision on partial trees reaches 49 modules.
+The union with the finite-tree entry point reaches 52 modules (including all three entry points).
+The full default build reaches 71 modules including the [root](../lean/Subtail.lean).
 
 | Module | Direct Subtail imports |
 |---|---|
+| [Subtail](../lean/Subtail.lean) | [Basic](../lean/Subtail/Basic.lean); [Truncation](../lean/Subtail/Truncation.lean); [SandwichPredicates](../lean/Subtail/SandwichPredicates.lean); [Boundary](../lean/Subtail/Boundary.lean); [TwoState](../lean/Subtail/TwoState.lean); [Conditional](../lean/Subtail/Conditional.lean); [Examples](../lean/Subtail/Examples.lean); [TerminalRank](../lean/Subtail/TerminalRank.lean); [RankMilestones](../lean/Subtail/RankMilestones.lean); [FirstReturnColours](../lean/Subtail/FirstReturnColours.lean); [RankQueryFirstReturn](../lean/Subtail/RankQueryFirstReturn.lean); [RankQueryCompiler](../lean/Subtail/RankQueryCompiler.lean); [RankQuerySound](../lean/Subtail/RankQuerySound.lean); [RankQueryUnwind](../lean/Subtail/RankQueryUnwind.lean); [RankQueryEnumeration](../lean/Subtail/RankQueryEnumeration.lean); [RankQueryEnumerationAudit](../lean/Subtail/RankQueryEnumerationAudit.lean); [RankQueryCoverage](../lean/Subtail/RankQueryCoverage.lean); [RankQuerySemanticUnwind](../lean/Subtail/RankQuerySemanticUnwind.lean); [RankQueryFinishFacts](../lean/Subtail/RankQueryFinishFacts.lean); [RankQueryFinishTrace](../lean/Subtail/RankQueryFinishTrace.lean); [RankWitnessReference](../lean/Subtail/RankWitnessReference.lean); [RankQueryDecision](../lean/Subtail/RankQueryDecision.lean); [TreeSemantics](../lean/Subtail/TreeSemantics.lean); [CanonicalModel](../lean/Subtail/CanonicalModel.lean); [CanonicalModelAudit](../lean/Subtail/CanonicalModelAudit.lean); [StackSummary](../lean/Subtail/StackSummary.lean); [StackReachability](../lean/Subtail/StackReachability.lean); [CanonicalReachability](../lean/Subtail/CanonicalReachability.lean); [StackSummaryAudit](../lean/Subtail/StackSummaryAudit.lean); [SummaryBridge](../lean/Subtail/SummaryBridge.lean); [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean); [AbsorbingTerminal](../lean/Subtail/AbsorbingTerminal.lean); [SubtypeTerminalBridge](../lean/Subtail/SubtypeTerminalBridge.lean); [PeriodicTail](../lean/Subtail/PeriodicTail.lean); [InfiniteCycle](../lean/Subtail/InfiniteCycle.lean); [InfiniteWitness](../lean/Subtail/InfiniteWitness.lean); [FiniteSearch](../lean/Subtail/FiniteSearch.lean); [PeriodicRun](../lean/Subtail/PeriodicRun.lean); [PeriodicRotation](../lean/Subtail/PeriodicRotation.lean); [PeriodicGood](../lean/Subtail/PeriodicGood.lean); [PeriodicMonitor](../lean/Subtail/PeriodicMonitor.lean); [PeriodicMonitorComplete](../lean/Subtail/PeriodicMonitorComplete.lean); [InfiniteDecision](../lean/Subtail/InfiniteDecision.lean); [ExpressionNormalization](../lean/Subtail/ExpressionNormalization.lean); [EntailmentDecision](../lean/Subtail/EntailmentDecision.lean); [TLCA16](../lean/Subtail/TLCA16.lean); [FiniteTreeDecision](../lean/Subtail/FiniteTreeDecision.lean); [RankQueryLengthBound](../lean/Subtail/RankQueryLengthBound.lean); [RegularCountermodelProducer](../lean/Subtail/RegularCountermodelProducer.lean); [PaperTrees](../lean/Subtail/PaperTrees.lean); [PaperGuards](../lean/Subtail/PaperGuards.lean); [PaperModels](../lean/Subtail/PaperModels.lean); [PaperAutomata](../lean/Subtail/PaperAutomata.lean); [PaperPaths](../lean/Subtail/PaperPaths.lean) |
 | [AbsorbingTerminal](../lean/Subtail/AbsorbingTerminal.lean) | [Basic](../lean/Subtail/Basic.lean); [TerminalRank](../lean/Subtail/TerminalRank.lean) |
 | [Basic](../lean/Subtail/Basic.lean) | None |
+| [Boundary](../lean/Subtail/Boundary.lean) | [Basic](../lean/Subtail/Basic.lean); [SandwichPredicates](../lean/Subtail/SandwichPredicates.lean) |
 | [CanonicalModel](../lean/Subtail/CanonicalModel.lean) | [TreeSemantics](../lean/Subtail/TreeSemantics.lean) |
+| [CanonicalModelAudit](../lean/Subtail/CanonicalModelAudit.lean) | [CanonicalModel](../lean/Subtail/CanonicalModel.lean) |
 | [CanonicalReachability](../lean/Subtail/CanonicalReachability.lean) | [CanonicalModel](../lean/Subtail/CanonicalModel.lean); [StackReachability](../lean/Subtail/StackReachability.lean) |
 | [CanonicalReachabilityFast](../lean/Subtail/CanonicalReachabilityFast.lean) | [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean); [FiniteSearch](../lean/Subtail/FiniteSearch.lean); [StackSummaryFast](../lean/Subtail/StackSummaryFast.lean) |
+| [Conditional](../lean/Subtail/Conditional.lean) | [Basic](../lean/Subtail/Basic.lean) |
 | [EntailmentDecision](../lean/Subtail/EntailmentDecision.lean) | [ExpressionNormalization](../lean/Subtail/ExpressionNormalization.lean); [SubtypeTerminalBridge](../lean/Subtail/SubtypeTerminalBridge.lean); [InfiniteDecision](../lean/Subtail/InfiniteDecision.lean) |
 | [EntailmentFast](../lean/Subtail/EntailmentFast.lean) | [TerminalDecisionLazy](../lean/Subtail/TerminalDecisionLazy.lean); [CanonicalReachabilityFast](../lean/Subtail/CanonicalReachabilityFast.lean) |
+| [Examples](../lean/Subtail/Examples.lean) | [Truncation](../lean/Subtail/Truncation.lean) |
 | [ExplicitTopDecision](../lean/Subtail/ExplicitTopDecision.lean) | [EntailmentFast](../lean/Subtail/EntailmentFast.lean); [ExplicitTopDualProjection](../lean/Subtail/ExplicitTopDualProjection.lean) |
 | [ExplicitTopDualProjection](../lean/Subtail/ExplicitTopDualProjection.lean) | None |
 | [ExpressionNormalization](../lean/Subtail/ExpressionNormalization.lean) | [TreeSemantics](../lean/Subtail/TreeSemantics.lean) |
@@ -31,6 +37,11 @@ The union with the finite-tree entry point reaches 51 modules (including all thr
 | [InfiniteCycle](../lean/Subtail/InfiniteCycle.lean) | [AbsorbingTerminal](../lean/Subtail/AbsorbingTerminal.lean) |
 | [InfiniteDecision](../lean/Subtail/InfiniteDecision.lean) | [InfiniteCycle](../lean/Subtail/InfiniteCycle.lean); [PeriodicRun](../lean/Subtail/PeriodicRun.lean); [PeriodicMonitorComplete](../lean/Subtail/PeriodicMonitorComplete.lean); [RankQueryEnumeration](../lean/Subtail/RankQueryEnumeration.lean); [FiniteSearch](../lean/Subtail/FiniteSearch.lean) |
 | [InfiniteWitness](../lean/Subtail/InfiniteWitness.lean) | [AbsorbingTerminal](../lean/Subtail/AbsorbingTerminal.lean); [PeriodicTail](../lean/Subtail/PeriodicTail.lean) |
+| [PaperAutomata](../lean/Subtail/PaperAutomata.lean) | [PaperModels](../lean/Subtail/PaperModels.lean) |
+| [PaperGuards](../lean/Subtail/PaperGuards.lean) | [PaperTrees](../lean/Subtail/PaperTrees.lean) |
+| [PaperModels](../lean/Subtail/PaperModels.lean) | [FiniteTreeDecision](../lean/Subtail/FiniteTreeDecision.lean); [RegularCountermodelProducer](../lean/Subtail/RegularCountermodelProducer.lean) |
+| [PaperPaths](../lean/Subtail/PaperPaths.lean) | [RankQueryCoverage](../lean/Subtail/RankQueryCoverage.lean); [PeriodicMonitorComplete](../lean/Subtail/PeriodicMonitorComplete.lean) |
+| [PaperTrees](../lean/Subtail/PaperTrees.lean) | [TLCA16](../lean/Subtail/TLCA16.lean) |
 | [PeriodicGood](../lean/Subtail/PeriodicGood.lean) | [PeriodicRotation](../lean/Subtail/PeriodicRotation.lean) |
 | [PeriodicMonitor](../lean/Subtail/PeriodicMonitor.lean) | [PeriodicRotation](../lean/Subtail/PeriodicRotation.lean); [PeriodicRun](../lean/Subtail/PeriodicRun.lean); [PeriodicGood](../lean/Subtail/PeriodicGood.lean); [InfiniteWitness](../lean/Subtail/InfiniteWitness.lean); [RankQueryEnumeration](../lean/Subtail/RankQueryEnumeration.lean) |
 | [PeriodicMonitorComplete](../lean/Subtail/PeriodicMonitorComplete.lean) | [PeriodicMonitor](../lean/Subtail/PeriodicMonitor.lean); [PeriodicGood](../lean/Subtail/PeriodicGood.lean) |
@@ -45,16 +56,24 @@ The union with the finite-tree entry point reaches 51 modules (including all thr
 | [RankQueryCoverage](../lean/Subtail/RankQueryCoverage.lean) | [RankQueryEnumeration](../lean/Subtail/RankQueryEnumeration.lean) |
 | [RankQueryDecision](../lean/Subtail/RankQueryDecision.lean) | [RankQueryFinishTrace](../lean/Subtail/RankQueryFinishTrace.lean); [RankQuerySemanticUnwind](../lean/Subtail/RankQuerySemanticUnwind.lean); [RankWitnessReference](../lean/Subtail/RankWitnessReference.lean) |
 | [RankQueryEnumeration](../lean/Subtail/RankQueryEnumeration.lean) | [RankQuerySound](../lean/Subtail/RankQuerySound.lean) |
+| [RankQueryEnumerationAudit](../lean/Subtail/RankQueryEnumerationAudit.lean) | [RankQueryEnumeration](../lean/Subtail/RankQueryEnumeration.lean) |
 | [RankQueryFinishFacts](../lean/Subtail/RankQueryFinishFacts.lean) | [RankQuery](../lean/Subtail/RankQuery.lean) |
 | [RankQueryFinishTrace](../lean/Subtail/RankQueryFinishTrace.lean) | [RankQueryFinishFacts](../lean/Subtail/RankQueryFinishFacts.lean); [RankQueryFirstReturn](../lean/Subtail/RankQueryFirstReturn.lean) |
 | [RankQueryFirstReturn](../lean/Subtail/RankQueryFirstReturn.lean) | [FirstReturnColours](../lean/Subtail/FirstReturnColours.lean); [RankQueryPaths](../lean/Subtail/RankQueryPaths.lean) |
+| [RankQueryLengthBound](../lean/Subtail/RankQueryLengthBound.lean) | [RankQueryWeightBound](../lean/Subtail/RankQueryWeightBound.lean); [RankQueryDecision](../lean/Subtail/RankQueryDecision.lean) |
 | [RankQueryPaths](../lean/Subtail/RankQueryPaths.lean) | [RankQuery](../lean/Subtail/RankQuery.lean) |
 | [RankQuerySemanticUnwind](../lean/Subtail/RankQuerySemanticUnwind.lean) | [RankQueryCoverage](../lean/Subtail/RankQueryCoverage.lean); [RankQueryUnwind](../lean/Subtail/RankQueryUnwind.lean) |
 | [RankQuerySound](../lean/Subtail/RankQuerySound.lean) | [RankQueryCompiler](../lean/Subtail/RankQueryCompiler.lean) |
 | [RankQueryUnwind](../lean/Subtail/RankQueryUnwind.lean) | [RankQuery](../lean/Subtail/RankQuery.lean) |
+| [RankQueryWeightBound](../lean/Subtail/RankQueryWeightBound.lean) | [RankQueryCoverage](../lean/Subtail/RankQueryCoverage.lean); [RankQueryUnwind](../lean/Subtail/RankQueryUnwind.lean) |
 | [RankWitnessReference](../lean/Subtail/RankWitnessReference.lean) | [RankQuery](../lean/Subtail/RankQuery.lean) |
+| [RegularCountermodelProducer](../lean/Subtail/RegularCountermodelProducer.lean) | [RegularLanguageGraph](../lean/Subtail/RegularLanguageGraph.lean); [CanonicalReachability](../lean/Subtail/CanonicalReachability.lean); [StackSummaryFast](../lean/Subtail/StackSummaryFast.lean); [EntailmentDecision](../lean/Subtail/EntailmentDecision.lean) |
+| [RegularLanguageGraph](../lean/Subtail/RegularLanguageGraph.lean) | [RegularTreeCertificate](../lean/Subtail/RegularTreeCertificate.lean); [StackSummary](../lean/Subtail/StackSummary.lean) |
+| [RegularTreeCertificate](../lean/Subtail/RegularTreeCertificate.lean) | [ExpressionNormalization](../lean/Subtail/ExpressionNormalization.lean) |
+| [SandwichPredicates](../lean/Subtail/SandwichPredicates.lean) | [Truncation](../lean/Subtail/Truncation.lean) |
 | [StackReachability](../lean/Subtail/StackReachability.lean) | [StackSummary](../lean/Subtail/StackSummary.lean) |
 | [StackSummary](../lean/Subtail/StackSummary.lean) | [Basic](../lean/Subtail/Basic.lean) |
+| [StackSummaryAudit](../lean/Subtail/StackSummaryAudit.lean) | [CanonicalReachability](../lean/Subtail/CanonicalReachability.lean); [CanonicalModelAudit](../lean/Subtail/CanonicalModelAudit.lean) |
 | [StackSummaryFast](../lean/Subtail/StackSummaryFast.lean) | [StackSummary](../lean/Subtail/StackSummary.lean); [FiniteSearch](../lean/Subtail/FiniteSearch.lean) |
 | [SubtypeTerminalBridge](../lean/Subtail/SubtypeTerminalBridge.lean) | [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean); [AbsorbingTerminal](../lean/Subtail/AbsorbingTerminal.lean); [RankQueryDecision](../lean/Subtail/RankQueryDecision.lean) |
 | [SummaryAutomaton](../lean/Subtail/SummaryAutomaton.lean) | [SummaryBridge](../lean/Subtail/SummaryBridge.lean) |
@@ -63,3 +82,5 @@ The union with the finite-tree entry point reaches 51 modules (including all thr
 | [TerminalDecisionLazy](../lean/Subtail/TerminalDecisionLazy.lean) | [EntailmentDecision](../lean/Subtail/EntailmentDecision.lean) |
 | [TerminalRank](../lean/Subtail/TerminalRank.lean) | [Basic](../lean/Subtail/Basic.lean) |
 | [TreeSemantics](../lean/Subtail/TreeSemantics.lean) | [Basic](../lean/Subtail/Basic.lean) |
+| [Truncation](../lean/Subtail/Truncation.lean) | [Basic](../lean/Subtail/Basic.lean) |
+| [TwoState](../lean/Subtail/TwoState.lean) | [Boundary](../lean/Subtail/Boundary.lean) |

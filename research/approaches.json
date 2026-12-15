@@ -179,8 +179,8 @@
       "status": "tried",
       "outcome": "supported",
       "owner": null,
-      "updated": "2026-12-13",
-      "summary": "C081, C085 and C088 have executable Lean decisions. C088 includes explicit top on arbitrary labelled trees. C087 is an ordinary PSPACE lower bound for the bottom/product fragment.",
+      "updated": "2026-12-15",
+      "summary": "Lean checks the arbitrary and finite decisions, normalized finite satisfiability and the four-query explicit-top decision on partial trees. C087 has a checked semantic reduction and a written PSPACE hardness argument.",
       "next_step": "Check multiple constructor labels and function-only entailment separately. See C089–C091 for the existing results and limits.",
       "record": "research/approaches/A010.md",
       "evidence": [
@@ -308,7 +308,10 @@
         "results/function-only-transfer.json",
         "lean/Subtail/TLCA16.lean",
         "lean/Subtail/ExplicitTopDecision.lean",
-        "paper/review.md"
+        "paper/review.md",
+        "notes/2026-12-15-paper-correspondence.md",
+        "lean/Subtail/PaperTrees.lean",
+        "lean/PaperAudit.lean"
       ],
       "issue": "https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/72"
     },

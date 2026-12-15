@@ -6,6 +6,7 @@ The [toolchain](lean-toolchain) pins Lean 4.33.1. There are no third-party Lean 
 cd lean
 lake build
 lake env leanchecker Subtail
+lake env lean PaperAudit.lean
 lake env lean Examples16.lean
 lake env lean --run ../paper/example.lean
 ```
@@ -14,14 +15,14 @@ The ten checks in [Examples16](Examples16.lean) fail if a Boolean answer changes
 
 ## Read the theorem
 
-[TLCA16](Subtail/TLCA16.lean) defines trees, expression evaluation and subtyping independently of the solver. A label is bottom, product or top. Once a path reaches a leaf, every extension records the same label. A relation respects the root rule if each related pair starts with bottom on the left, top on the right, or two products with related children. `Below` takes the union of all such relations.
+[PaperTrees](Subtail/PaperTrees.lean) defines the actual nodes of each tree independently of the solver. Every tree has a root. Only products have children, always two. Bottom and top are leaves. A relation respects the root rule if each related pair starts with bottom on the left, top on the right, or two products with related children. `Below` takes the union of all such relations.
 
 ```lean
 theorem entailsCheck_correct (G : Input n) (s t : Expr n) :
     ExplicitTopDecision.entailsCheck G s t = true ↔ Entails G s t
 ```
 
-1. [Labelled trees](Subtail/TLCA16.lean) correspond to two prefix-closed sets covering all addresses. One records non-bottom labels and the other non-top labels.
+1. Totalization repeats a leaf label on every extension. Pruning and totalization are inverse and preserve and reflect subtyping. [Total labelled trees](Subtail/TLCA16.lean) correspond to two prefix-closed sets covering all addresses. One records non-bottom labels and the other non-top labels.
 2. [Projection](Subtail/ExplicitTopDecision.lean) translates finite syntax twice. [Lifting](Subtail/ExplicitTopDualProjection.lean) shows why a countermodel for one projection suffices when both projections have models.
 3. [Bottom/product entailment](Subtail/EntailmentDecision.lean) combines [normalization](Subtail/ExpressionNormalization.lean), [separation](Subtail/SubtypeTerminalBridge.lean), [terminal witnesses](Subtail/RankQueryDecision.lean) and [infinite continuations](Subtail/InfiniteDecision.lean). The [faster entry point](Subtail/EntailmentFast.lean) proves equality to the reference Boolean.
 4. [Finite-tree entailment](Subtail/FiniteTreeDecision.lean) uses a separate growth test for the bottom/product signature.
@@ -36,6 +37,8 @@ python3 scripts/check_entailment_decision.py
 python3 scripts/check_explicit_top.py
 python3 scripts/check_finite_tree_decision.py
 ```
+
+[PaperAudit](PaperAudit.lean) also checks the default imports, leaf and infinite-tree examples, seven modules and ten executable definitions. [PaperModels](Subtail/PaperModels.lean) proves the regular and finite transfers. [PaperPaths](Subtail/PaperPaths.lean) checks labelled first returns and safe prefixes. [PaperGuards](Subtail/PaperGuards.lean) and [PaperAutomata](Subtail/PaperAutomata.lean) check the semantic reductions in Section 12. Encoding costs and complexity classifications use written arguments.
 
 These decision audits check transitive axiom dependencies. Proofs may use `propext`, `Quot.sound` and `Classical.choice`. The audited decision functions exclude choice. [Paper correspondence](../paper/lean-map.md) · [Independent review](../paper/review.md)
 
@@ -61,7 +64,7 @@ These optional modules leave the default decision proof unchanged.
 
 ## Produce a countermodel
 
-For bottom and product, the optional [producer](Subtail/RegularCountermodelProducer.lean)
+For bottom and product, the [producer](Subtail/RegularCountermodelProducer.lean)
 returns `none` exactly when the query follows. Otherwise it returns a finite
 graph, variable roots and a separating word. A cycle can represent an infinite
 tree. The [certificate checker](Subtail/RegularTreeCertificate.lean) also
