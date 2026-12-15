@@ -141,6 +141,9 @@ jobs:
           lake build +Subtail.StackSummaryAudit
           lake build +Subtail.StackSummaryFast
           lake build +Subtail.ExpressionNormalizationAudit
+      - name: Check the paper statements and executable dependencies
+        working-directory: lean
+        run: lake env lean PaperAudit.lean
       - name: Replay the whole library through the kernel
         working-directory: lean
         run: |

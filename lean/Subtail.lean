@@ -45,3 +45,10 @@ import Subtail.ExpressionNormalization
 import Subtail.EntailmentDecision
 import Subtail.TLCA16
 import Subtail.FiniteTreeDecision
+import Subtail.RankQueryLengthBound
+import Subtail.RegularCountermodelProducer
+import Subtail.PaperTrees
+import Subtail.PaperGuards
+import Subtail.PaperModels
+import Subtail.PaperAutomata
+import Subtail.PaperPaths
