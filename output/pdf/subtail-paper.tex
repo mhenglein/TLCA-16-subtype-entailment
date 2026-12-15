@@ -1643,12 +1643,47 @@ expression. Conversely, the guards in a target model ensure that each
 named value is top-free. Restriction therefore gives a source model; the
 product equations preserve all expression values and the query. Both
 model maps preserve any failure of the query as well as its truth.
-Rename only the variables that occur in the input. There is at most one
-new name and one equation per product occurrence, and one guard per
-name. The construction is polynomial in the concrete input length,
-including variable indices; it does not enumerate an unused ambient
-variable carrier. The PSPACE upper bound follows from the cited
-restricted entailment theorem.
+We give concrete bounds for the reduction. Use a fixed alphabet of
+sixteen symbols, each represented by four bits. Delimit binary variable
+names at both ends. Write products in postfix order and terminate each
+pair of expressions by an inequality or query symbol, with the unique
+query last. A first pass checks the delimiters and the stack height.
+It rejects constants and missing operands.
+Each comparison must consume exactly two expressions and leave none.
+This check takes linear space. A malformed word can be replaced by the
+fixed false query \(x\le y\) on two distinct variables with no premises.
+
+On valid input, name each subexpression by its own code and reserve
+the empty code for \(\omega\). Reading a term backwards determines its
+last constructor and then its children, so distinct terms have distinct
+names. Repetitions may share a name and repeat its defining constraints.
+Write each target atom as an operation followed by its names, each
+terminated by a fresh delimiter. Scan the input from left to right.
+Keep a stack of completed terms and at most one unfinished identifier.
+At each product, replace the two top words by their concatenation in
+source order followed by the product symbol. Emit the equation and
+guard while both words are available. Emit a variable guard at the end
+of each identifier, a comparison for each premise and the equation for
+\(\omega\) just before the query.
+
+Let \(N\) be the input length in symbols and \(s_i\) the stack size
+just before symbol \(i\), counting one delimiter per word. Each step
+adds at most two cells. The product step copies each operand three
+times and adds nine fixed symbols, including the guard and equation
+markers. No other step needs more copies or fixed symbols. Thus
+\[
+  s_i\le 2N,\qquad
+  \sum_{i=1}^N (s_i+1)\le N(2N+1),\qquad
+  |\text{output}|\le 9N(2N+1).
+\]
+A fixed number of scans per step suffices. No unused variable index is
+enumerated. The target has a nonempty conjunction, even when the source
+has none. Its order compares labels on common addresses, with
+\(\bot<{\times}<\top\), equivalently the root rule above. Indeed, the
+root comparison either settles the question at a leaf or passes both
+child comparisons on to the common suffixes. The cited polynomial-space
+bound applied to the stored output therefore gives a polynomial bound
+in \(N\).
 \end{proof}
 
 This proposition concerns inputs without bottom literals. It does not
@@ -1849,11 +1884,29 @@ therefore gives exactly the displayed \(X_i\) at every address. There
 are only finitely many subsets and graph nodes.
 
 We have proved equivalence with universality under both arbitrary and
-regular semantics. The translation scans the input transitions, emits a
-constant-size premise per edge, and uses logarithmic counters for state
-identifiers. It is therefore a deterministic logspace reduction.
-CLOSED-UNIV is PSPACE-hard over the fixed binary alphabet by the source
-result, proving the theorem.
+regular semantics. In the word encoding of \Cref{proposition:constant-free},
+reserve the empty binary name for \(b\), the one-bit name \(0\) for
+\(z\), and prefix each state name by \(1\). Encode the automaton by a
+header, an edge list and a marked initial state followed by the query
+symbol. Each record consists of a delimited source, a label, a delimited
+destination and an end marker. The header emits the reference premise.
+For each edge a transducer copies the names with their new prefix. On
+a \(1\)-edge it inserts \(z\) before the destination, on a \(0\)-edge
+after it. The end marker completes the postfix expression and the
+inequality. A silent edge needs only the inequality after the two names.
+The initial state gives the left side of the query.
+
+The transducer remembers only the three possibilities for the label.
+The header writes ten symbols for the reference premise, and no other
+step writes more.
+Compose it with a deterministic logspace reduction to binary
+CLOSED-UNIV by passing each output block directly through this finite
+control. A block may end inside a name. The work tape and input head
+of the first reduction are unchanged. Its output length bound grows by
+at most a factor of ten. The cited hardness result suffices already for
+automata without silent edges. Every output satisfies the restrictions,
+regardless of the answer. This proves hardness both with those
+restrictions and for the full languages.
 \end{proof}
 
 For example, one accepting state with a \(0\)-loop and no
@@ -2435,13 +2488,41 @@ estimate \eqref{eq:depth}, the equivalence of \Cref{theorem:finite-model-transfe
 and a decision for the normalized systems in
 \Cref{corollary:finite-satisfiability}.
 
-For \Cref{proposition:constant-free}, the formal result is the equivalence
-of entailment before and after guarding the named variables.
-For \Cref{theorem:hardness}, it is the equivalence of automaton
-universality and entailment on arbitrary and on regular trees, with
-satisfiable premises of depth at most two. The encoding costs and the
-complexity results for the problems used in these reductions are
-separate mathematical arguments.
+\subsection{Space bounds in the formalization}
+The
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/8f844ce302f7317fb572bf7e7bf063383e4327d4/lean/Subtail/Section12.lean\#L69}{upper-bound proof}
+for \Cref{proposition:constant-free} takes the restricted polynomial-space
+bound of Niehren and Priesnitz as its hypothesis. The
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/8f844ce302f7317fb572bf7e7bf063383e4327d4/lean/Subtail/Section12.lean\#L99}{restricted}
+and
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/8f844ce302f7317fb572bf7e7bf063383e4327d4/lean/Subtail/Section12.lean\#L92}{unrestricted}
+hardness proofs for \Cref{theorem:hardness} take the logspace hardness
+of binary CLOSED-UNIV from Henglein and Rehof as their hypothesis.
+Lean checks the reductions, resource bounds and compositions on the
+word encodings above. The two cited results are external premises.
+
+The formal model uses deterministic finite control, a two-way read-only
+input, a stack of words and append-only output. A transition sees the
+input symbol, the heads of the top two words and end tests, including
+whether a third word exists. It may pop a fixed number of words and
+push fixed concatenations of literals, the two words or their tails.
+For polynomial space, a fixed sequence of stages may store outputs as
+inputs to the next stage. A single polynomial in the original
+length bounds each input, work store and output. A logspace transducer
+on \(n\) symbols has work bound \(c(1+\lfloor\log_2(n+1)\rfloor)\)
+for a constant \(c\). It emits only literals and has a write-only
+output stream of polynomial length, excluded from the work bound.
+
+The comparison with the usual tape model is an ordinary argument.
+Lean proves that the transitions admit a finite table and that the old
+store, replacement words and output block together take at most a
+constant times one plus the store size. Thus scans of a work tape
+implement each instruction within that space bound. Conversely, two
+words represent a work tape split at its head, with the left part
+reversed. A move transfers one symbol between the words, supplying a
+blank at the boundary. Fixed alphabet changes cost a constant factor.
+These bounds concern the reductions. They give no running-time estimate
+for the decision procedures of the preceding sections.
 
 \subsection{Checking the formal results}
 The three main declarations are linked in the following table. In each
@@ -2473,7 +2554,7 @@ dependencies and check ten examples.
     lake env lean Examples16.lean
 \end{verbatim}
 The
-\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/0626a79166aa4f8bd068c415bbe383c253a1ff0e/paper/lean-map.md}{declaration map}
+\href{https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/76ec93e1567a6fac39a8748356f1c4bdfe994672/paper/lean-map.md}{declaration map}
 lists the supporting results and specifies the scope of each proof. The three correctness proofs use propositional
 extensionality, quotient soundness and classical choice. The three
 Boolean tests do not depend on classical choice.
