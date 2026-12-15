@@ -1,6 +1,6 @@
 # First returns by finite local fixed points
 
-A018, #37, #67. Alternative argument on top of the graph surgery in [Section 6](../output/pdf/subtail-paper.pdf#page=9). This note concerns the terminal decision. It does not claim a new proof for the full query language of Theorem 7.1.
+A018, #37, #67. Alternative argument on top of the graph surgery in [Section 6](../output/pdf/subtail-paper.pdf#page=10). This note concerns the terminal decision. It does not claim a new proof for the full query language of Theorem 7.1.
 
 ## The question
 

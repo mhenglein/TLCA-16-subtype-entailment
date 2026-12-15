@@ -28,6 +28,14 @@ The [comparison of all 30 numbered statements](../notes/2026-12-15-paper-corresp
 
 The new theorem uses `PaperTrees.Entails`. The checked inverses `prune_totalize` and `totalize_prune` give a bijection with the earlier total labellings. `below_iff` transports the independent root order. Evaluation and satisfaction commute with the conversion. `four_calls` proves equality with the executable test for the two inconsistency questions and both comparisons. The noncomputable conversion appears only in proofs. The test runs on finite syntax.
 
+### Checks on the 15 December revision
+
+Separate automated readings compared the tree definitions and both directions of the reductions with the manuscript. One reader questioned the final letter in the proof of Theorem 12.3. A run reading just the prefix can stop at a state with no outgoing edge. Universality supplies a run on the prefix **followed by zero**. The prefix of that run gives the required state with an outgoing edge, exactly as in [`excludes`](../lean/Subtail/PaperAutomata.lean#L104). The revised proof makes the split explicit.
+
+The local Lean 4.33.1 build at [44cb48b](https://github.com/mhenglein/TLCA-16-subtype-entailment/commit/44cb48b70bb9668da80fba28cb64963de99d6a6c) passed. The bundled kernel checker replayed each of the 71 default modules. [PaperAudit](../lean/PaperAudit.lean) checked 505 declarations across seven modules and excluded classical choice for ten executable definitions. Both the partial-tree decision theorem and the four-query proof use `propext`, `Quot.sound` and `Classical.choice`. The executable decision uses only the first two.
+
+The [revised source](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/30a19e5d6a00be6d3af8796a467fc594dc6a58a8/output/pdf/subtail-paper.tex) preserves all 30 numbered result statements, labels, citations and bibliography. Rebuilding the standalone source with Tectonic 0.17.0 reproduced the distributed PDF byte for byte. See [issue 82](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/82) for integration and test evidence.
+
 ## Earlier independent checks
 
 Separate automated reviewers examined the mathematical argument and the Lean definitions. These were targeted reviews, not external peer review.
