@@ -34,6 +34,10 @@ The [proof revision](https://github.com/mhenglein/TLCA-16-subtype-entailment/com
 
 The local Lean 4.33.1 build passed. The bundled kernel checker replayed each of the 84 default modules. [PaperAudit](../lean/PaperAudit.lean) checked 1,605 declarations across 20 modules and excluded choice from 23 executable definitions. The three complexity declarations use only `propext`, `Quot.sound` and `Classical.choice`. The evidence of regular satisfiability in `Lower.translate` uses choice. `Lower.feed_input` identifies its word with the output of the executable filter, which does not use choice.
 
+An independent automated reader compared the [revised manuscript](https://github.com/mhenglein/TLCA-16-subtype-entailment/blob/e4042569b70bf6cb10fc5a01c323ace1122549e6/output/pdf/subtail-paper.tex) with the new Lean definitions, the automata semantics and all three Section 12 map entries. The reader checked both tree domains, the external hypotheses, rejection of malformed inputs, the two output bounds and the logarithmic cap. The review found no discrepancy. It compared the given arguments and did not independently prove the cited results.
+
+The revised paper retains all 30 numbered statements, 107 labels, 25 citation commands and the bibliography. The standalone ZIP reproduced the 36-page PDF byte for byte. All pages were inspected. The [integration record](https://github.com/mhenglein/TLCA-16-subtype-entailment/issues/83) gives the revisions and test results.
+
 ### Partial-tree checks on 15 December
 
 Separate automated readings compared the tree definitions and both directions of the reductions with the manuscript. One reader questioned the final letter in the proof of Theorem 12.3. A run reading just the prefix can stop at a state with no outgoing edge. Universality supplies a run on the prefix **followed by zero**. The prefix of that run gives the required state with an outgoing edge, exactly as in [`excludes`](../lean/Subtail/PaperAutomata.lean#L104). The revised proof makes the split explicit.
