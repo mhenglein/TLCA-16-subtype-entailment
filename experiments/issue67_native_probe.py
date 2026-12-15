@@ -21,7 +21,9 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1'
+# Keep the original dependency list. Use the proof reviewed in #81 for its contents.
+INVENTORY = 'a3c4cf7fbab9cd8fb36ad0ede6923d628e07aad1'
+BASE = 'f5e7ab0479ecc42b804604e70adbf53aeae3e1a3'
 DRIVER = ROOT / 'lean/Issue67NativeProbe.lean'
 
 
@@ -214,13 +216,17 @@ def selected(mode):
         ['lazy', '3', 'plain'], ['lazy', '3', 'ordered'], ['phases', '3', 'plain']]
 
 
-def protected_source_changes(root, base, paths):
-    """Allow additive modules while retaining every pre-existing dependency pin."""
+def protected_source_changes(root, base, paths, *, inventory):
+    """Check the original files against the reviewed snapshot, allowing later additions."""
     names = subprocess.check_output(
-        ['git', 'ls-tree', '-r', '--name-only', '-z', base, '--', *paths], cwd=root)
+        ['git', 'ls-tree', '-r', '--name-only', '-z', inventory, '--', *paths], cwd=root)
     files = [p.decode() for p in names.split(b'\0') if p]
     if not files:
         raise ValueError('Protected base contains no source files')
+    pinned = subprocess.check_output(
+        ['git', 'ls-tree', '-r', '--name-only', '-z', base, '--', *files], cwd=root)
+    if pinned != names:
+        raise ValueError('Reviewed revision must retain every protected source')
     changed = subprocess.check_output(
         ['git', 'diff', '--name-only', '-z', base, '--', *files], cwd=root)
     return [p.decode() for p in changed.split(b'\0') if p]
@@ -230,11 +236,12 @@ def provenance():
     from issue67_independent_fixtures import source_receipt
     old = source_receipt()
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    subprocess.run(['git', 'merge-base', '--is-ancestor', INVENTORY, BASE], cwd=ROOT, check=True)
     subprocess.run(['git', 'merge-base', '--is-ancestor', BASE, head], cwd=ROOT, check=True)
     protected = ['lean/Subtail', 'scripts/subtail.py',
                  'experiments/issue67_independent_fixtures.py',
                  'tests/fixtures/issue67-independent/cases.json']
-    changed = protected_source_changes(ROOT, BASE, protected)
+    changed = protected_source_changes(ROOT, BASE, protected, inventory=INVENTORY)
     if changed:
         raise ValueError('Protected source differs from pinned base: ' + ', '.join(changed))
     sources = [DRIVER, Path(__file__).resolve(), ROOT / 'lean/lean-toolchain',
@@ -243,7 +250,7 @@ def provenance():
                ROOT / 'experiments/issue67_independent_fixtures.py',
                ROOT / 'tests/fixtures/issue67-independent/cases.json',
                *sorted((ROOT / 'lean/Subtail').rglob('*.lean'))]
-    return {'base_revision': BASE, 'checkout_revision': head,
+    return {'base_revision': BASE, 'inventory_revision': INVENTORY, 'checkout_revision': head,
             'protected_source_diff': changed, 'E061_dependency_pins': old,
             'source_sha256': {str(p.relative_to(ROOT)): sha(p) for p in sources}}
 

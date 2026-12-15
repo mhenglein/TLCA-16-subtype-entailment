@@ -29,8 +29,9 @@ class ProvenanceTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(['git', *args], cwd=self.root, text=True)
 
-    def changes(self):
-        return PROBE.protected_source_changes(self.root, self.base, ['lean/Subtail'])
+    def changes(self, reviewed=None):
+        return PROBE.protected_source_changes(
+            self.root, reviewed or self.base, ['lean/Subtail'], inventory=self.base)
 
     def test_committed_addition_is_allowed(self):
         (self.root / 'lean/Subtail/Additional.lean').write_text('new optional module\n')
@@ -44,9 +45,30 @@ class ProvenanceTests(unittest.TestCase):
         self.original.unlink()
         self.assertEqual(self.changes(), ['lean/Subtail/Original.lean'])
 
+    def test_reviewed_edit_keeps_the_old_scope_and_checks_new_contents(self):
+        optional = self.original.with_name('Additional.lean')
+        optional.write_text('new module\n')
+        self.original.write_text('reviewed dependency\n')
+        self.git('add', '.')
+        self.git('commit', '-qm', 'review one edit and one addition')
+        reviewed = self.git('rev-parse', 'HEAD').strip()
+        optional.write_text('later optional change\n')
+        self.assertEqual(self.changes(reviewed), [])
+        for text in ('original dependency\n', 'unreviewed edit\n'):
+            self.original.write_text(text)
+            self.assertEqual(self.changes(reviewed), ['lean/Subtail/Original.lean'])
+        self.original.unlink()
+        self.assertEqual(self.changes(reviewed), ['lean/Subtail/Original.lean'])
+
+    def test_reviewed_revision_cannot_drop_a_dependency(self):
+        self.git('rm', '-q', 'lean/Subtail/Original.lean')
+        self.git('commit', '-qm', 'remove original')
+        with self.assertRaisesRegex(ValueError, 'retain every protected source'):
+            self.changes(self.git('rev-parse', 'HEAD').strip())
+
     def test_empty_protected_scope_is_rejected(self):
         with self.assertRaises(ValueError):
-            PROBE.protected_source_changes(self.root, self.base, ['missing'])
+            PROBE.protected_source_changes(self.root, self.base, ['missing'], inventory=self.base)
 
 
 if __name__ == '__main__':
