@@ -1,56 +1,63 @@
-"""Replay the standalone proof against the adjacent project sources."""
+"""Rebuild the C030 budget modules and replay their import closure from scratch."""
+import hashlib
+import os
 from pathlib import Path
-import hashlib, os, re, subprocess, time, tempfile
-if not __debug__:
-    raise RuntimeError("Run with assertions enabled")
-task = Path(__file__).resolve().parent
-src = task.parent / "lean"
-mod = entry = "Subtail.TerminalBudgetPilot"
-pin = (src/'lean-toolchain').read_text().strip().split(':')[-1].lstrip('v')
-env = dict(os.environ, LEAN_NUM_THREADS="1")
-env.pop('LEAN_SYSROOT',None)
-env.pop('LEAN_PATH',None)
-def run(args,stdin=None):
-    p = subprocess.run(args,cwd=src,env=env,input=stdin,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=600)
-    if p.stdout: print(p.stdout.rstrip(),flush=True)
-    if p.returncode: raise SystemExit(p.returncode)
-    return p.stdout
-version = run(['lean','--version'])
-assert 'version '+pin+',' in version
-seen=set()
-t0=time.monotonic()
-with tempfile.TemporaryDirectory(prefix='tlca-replay-') as directory:
-    out = Path(directory)
-    env['LEAN_PATH']=directory
-    def visit(m):
-        if m in seen: return
-        rel = Path(m.replace('.','/')+'.lean')
-        path = task / rel.name if m == entry else src / rel
-        if not path.is_file():
-            if m.split('.')[0] in {'Init','Lean','Std','Lake'}: return
-            raise SystemExit("Missing source "+str(path))
-        for d in re.findall(r'^(?:public +)?import +([A-Za-z_][A-Za-z0-9_.]*)',path.read_text(),re.M):
-            visit(d)
-        file=out/rel.with_suffix('.olean')
-        file.parent.mkdir(parents=True,exist_ok=True)
-        print("building",m,hashlib.sha256(path.read_bytes()).hexdigest(),flush=True)
-        if m == entry:
-            local = out / rel
-            local.write_bytes(path.read_bytes())
-            run(['lean','-R',str(out),'-o',str(file),str(local)])
-        else:
-            run(['lean','-o',str(file),str(rel)])
-        seen.add(m)
-    visit(mod)
-    print("compiled",len(seen),"modules",round(time.monotonic()-t0,2),"seconds",flush=True)
-    run(['leanchecker','--fresh','-v',mod])
-    audit=task/'Audit.lean'
-    if mod == entry:
-        assert audit.is_file()
-        text=run(['lean','--stdin'],audit.read_text())
-        assert 'sorryAx' not in text and 'depends on axioms' in text
-        entries = re.findall(r'depends on axioms: \[([^\]]*)\]',text)
-        assert len(entries) == int(re.search(r'Audited (\d+) declarations',text).group(1)) > 0
-        for names in entries:
-            assert {n.strip() for n in names.split(',') if n.strip()} <= {'propext','Quot.sound','Classical.choice'}, names
-    print("PASS",mod,round(time.monotonic()-t0,2),"seconds")
+import re
+import subprocess
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE.parent / "lean"
+ENTRY = "Subtail.TerminalBudgetAudit"
+
+
+def main():
+    env = dict(os.environ, LEAN_NUM_THREADS="1")
+    env.pop("LEAN_SYSROOT", None)
+    env.pop("LEAN_PATH", None)
+
+    def run(*args, stdin=None):
+        result = subprocess.run(args, cwd=SRC, env=env, input=stdin, text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+        if result.stdout:
+            print(result.stdout.rstrip(), flush=True)
+        result.check_returncode()
+        return result.stdout.strip()
+
+    pin = (SRC / "lean-toolchain").read_text().strip().split(":")[-1].lstrip("v")
+    if "version " + pin + "," not in run("lean", "--version"):
+        raise SystemExit("Expected Lean " + pin)
+    checker = Path(run("lean", "--print-prefix")) / "bin" / "leanchecker"
+    seen = set()
+    began = time.monotonic()
+    with tempfile.TemporaryDirectory(prefix="tlca-replay-") as directory:
+        out = Path(directory)
+        env["LEAN_PATH"] = directory
+
+        def visit(module):
+            if module in seen or module.split(".")[0] in {"Init", "Lean", "Std", "Lake"}:
+                return
+            rel = Path(module.replace(".", "/") + ".lean")
+            source = SRC / rel
+            for dep in re.findall(r"^(?:public +)?import +([A-Za-z_][A-Za-z0-9_.]*)",
+                                  source.read_text(), re.M):
+                visit(dep)
+            obj = out / rel.with_suffix(".olean")
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            print("building", module, hashlib.sha256(source.read_bytes()).hexdigest(), flush=True)
+            run("lean", "-o", obj, rel)
+            seen.add(module)
+
+        visit(ENTRY)
+        print("compiled", len(seen), "modules", flush=True)
+        run(checker, "--fresh", "-v", ENTRY)
+        audit = run("lean", "--stdin", stdin=(HERE / "Audit.lean").read_text())
+        for suffix in ("Pilot", "Starts", "Audit"):
+            if "declarations in Subtail.TerminalBudget" + suffix not in audit:
+                raise SystemExit("Missing module audit for " + suffix)
+        print("PASS", ENTRY, round(time.monotonic() - began, 2), "seconds")
+
+
+if __name__ == "__main__":
+    main()

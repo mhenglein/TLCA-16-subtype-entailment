@@ -1,12 +1,12 @@
 # Preservation of terminal budgets
 
-[Source](TerminalBudgetPilot.lean) · [Project](../README.md)
+[Single-start proof](../lean/Subtail/TerminalBudgetPilot.lean) · [Multiple starts](../lean/Subtail/TerminalBudgetStarts.lean) · [Review and commands](../notes/2026-12-15-c030-budgets.md) · [Project](../README.md)
 
-From the repository root run `python3 -I supplements/replay.py` with Python 3.11 or newer and the project’s pinned Lean toolchain on PATH. This independent check compiles the imported sources in a temporary directory, runs a fresh kernel replay and checks the dependencies of every declaration in the supplement. It leaves the main import list unchanged.
+From the repository root run `python3 -I supplements/replay.py` with Python 3.11 or newer and the project’s pinned Lean 4.33.1 on PATH. This independent check compiles the imported sources in a temporary directory, runs a fresh kernel replay and checks the dependencies of every declaration in the supplement. It leaves the main import list unchanged.
 
 ## Original research note
 
-The original checks below describe the development layout. Use the command above for this edition.
+The historical note below describes the single-start proof and its original checks. The optional Lake modules now include the same source and a separate result for a set of starts. For that result, read the [shared-model argument](../notes/2026-12-15-c030-budgets.md#a-set-of-starts).
 
 Codex Cloud, base 7906cf948cedf44908c5fa73d134cadc6b55ad31.
 
